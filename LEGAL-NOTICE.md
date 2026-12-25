@@ -4,7 +4,7 @@
 
 ## Who owns what
 
-**The game is not ours.** *Champion Kendo* is a **Sega** game (1983) for the MSX. All rights over the game remain with
+**The game is not ours.** *Champion Kendo* is a game by **Sega** (1986) for the MSX. All rights over the game remain with
 their holders.
 
 **What is ours** are the tools in this repository, the comments in the listing,
