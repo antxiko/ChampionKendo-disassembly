@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Champion Kendo - desensamblado comentado</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Champion Kendo">
+  <p class="claim">Kendo, la esgrima japonesa. Los luchadores andan solos, y t&uacute; decides <b>cu&aacute;ndo y c&oacute;mo golpear</b>: aqu&iacute; est&aacute; a qu&eacute; distancia punt&uacute;a cada golpe. Y sus secretos: <b>un rat&oacute;n, un gato y un perro</b> que multiplican los puntos, <b>un combate a oscuras</b> que los multiplica por diez, y qui&eacute;n hay a veces debajo del casco.</p>
+  <p class="ficha">Sega - <b>(c) 1986</b> - editado por <b>Pony Canyon</b> - <b>32 KB</b> - <b>MSX</b> - Volcado <b>f9e9a6e5...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>Aqu&iacute; no hay capturas de otro emulador.</b> Cada imagen sale de <b>leer la ROM</b> o de <b>ejecutarla</b> en un emulador nuestro. Los combates est&aacute;n jugados solo con las teclas.</p>
+<nav><a href="EL-JUEGO.html">El juego</a><a href="LOS-GOLPES.html">Los golpes</a><a href="EL-RIVAL.html">El rival</a><a href="LOS-DIBUJOS.html">Los dibujos</a><a href="EL-SONIDO.html">El sonido</a><a href="LOS-TEXTOS.html">Los textos</a><span style="opacity:.35">|</span><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a><span style="opacity:.35">|</span><a href="POR-DENTRO.html">Por dentro</a><a href="../" style="margin-left:auto;color:var(--oro)">In English</a></nav>
+<section id="numbers">
+  <h2>El cartucho en cifras</h2>
+  <div class="cifras"><div class="cifra"><b>100 %</b><span>del binario explicado</span></div><div class="cifra"><b>827</b><span>rutinas y etiquetas</span></div><div class="cifra"><b>51,6 %</b><span>del listado comentado</span></div><div class="cifra"><b>14.440</b><span>bytes de código</span></div><div class="cifra"><b>18.328</b><span>bytes de datos</span></div><div class="cifra"><b>0</b><span>bytes sin identificar</span></div></div>
+</section>
+<section id="pages"><h2>Lo que hay dentro</h2><div class="hall"><h3>El juego</h3><ul><li><a href="EL-JUEGO.html">El juego</a>: las cuatro partidas, los controles y la energ&iacute;a.</li><li><a href="LOS-GOLPES.html">Los golpes</a>: cu&aacute;nto vale cada uno, desde d&oacute;nde llega y c&oacute;mo se para.</li><li><a href="EL-RIVAL.html">El rival</a>: c&oacute;mo pelea el ordenador y qu&eacute; cambia con el nivel.</li><li><a href="LOS-DIBUJOS.html">Los dibujos</a>: la sala, los luchadores, el juez y el p&uacute;blico.</li><li><a href="EL-SONIDO.html">El sonido</a>: las cuatro m&uacute;sicas y los efectos, en MP3.</li><li><a href="LOS-TEXTOS.html">Los textos</a>: todos, en japon&eacute;s y traducidos.</li></ul></div><div class="hall"><h3>Curiosidades</h3><ul><li><a href="SECRETOS-Y-FALLOS.html">Secretos y fallos</a>: los tres animales, el combate a oscuras, la chica que no sale y un byte equivocado.</li></ul></div><div class="hall"><h3>Por dentro</h3><ul><li><a href="POR-DENTRO.html">Por dentro</a>: rehacer la ROM, las cifras y la memoria.</li></ul></div></section>
+<footer><p>Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Sega, y la imagen del cartucho no se distribuye.</p></footer>

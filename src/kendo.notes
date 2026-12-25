@@ -1,0 +1,5092 @@
+# Notas del listado de Champion Kendo. L nombre, C comentario, B cabecera, D datos, F ancho de fila.
+B 0x4000 =====  Cabecera del cartucho y arranque  =====
+D 0x4000 0x4010 cabecera  Cabecera del cartucho: "AB" e INIT en 0x4010
+L 0x4010 arranque    INIT: pila, gancho de la interrupcion, variables, VDP y la otra mitad del cartucho
+D 0x4066 0x4076 valores_vdp  Ocho parejas (valor, 0x80 + registro): SCREEN 2, nombres en 0x3800, patrones en 0, colores en 0x2000, atributos de sprite en 0x3B00, patrones de sprite en 0x1800 y borde negro; sprites de 16 x 16
+F 0x4066 2
+L 0x4076 cambia_pausa    STOP: si no hay pausa, la pone; si la hay, la quita
+B 0x4090 =====  La vuelta de fuera: rotulo de Sega, titulo, eleccion o muestra, y partida  =====
+L 0x4090 enciende_interrupciones    Bit 5 del registro 1 y a la vuelta de fuera
+L 0x40A8 vuelve_al_rotulo    Aqui se vuelve al acabar una partida o una muestra
+B 0x4111 =====  Un jugador, individual: se sigue mientras se gana  =====
+L 0x4111 partida_1_individual    Combates contra el ordenador, uno detras de otro
+L 0x4122 otro_combate_1i    Entra otro rival
+L 0x4131 vuelta_1i    El combate; Z si ha acabado
+L 0x417B premio_1i    Puntos por ganar, un nivel mas y otro rival
+L 0x41CC fin_de_partida    El rotulo del ganador, y vuelta al rotulo de Sega
+B 0x420F =====  Dos jugadores, individual: un solo combate  =====
+L 0x420F partida_2_individual    Un combate a energia
+L 0x421F vuelta_2i    El combate
+L 0x4249 gana_uno_2i    Hay ganador
+B 0x426F =====  Un jugador, por equipos: cinco contra cinco  =====
+L 0x426F partida_1_equipos    Cada equipo, cinco luchadores; el que pierde se va y entra otro
+L 0x4278 otro_equipo    Un equipo nuevo del ordenador
+L 0x427E otro_combate_1e    Un combate a dos puntos
+L 0x4287 sigue_1e    A sus sitios y "hajime"
+L 0x4291 vuelta_1e    El combate
+L 0x42B1 acaba_1e    Hay ganador
+L 0x4311 gana_al_equipo    Premio por el equipo, y otro mas duro
+L 0x4353 pierde_uno_1e    Pierde el jugador
+L 0x4386 pierde_equipo    Se acabo
+B 0x438C =====  Dos jugadores, por equipos  =====
+L 0x438C partida_2_equipos    Cinco contra cinco
+L 0x438F otro_combate_2e    Un combate a dos puntos
+L 0x4398 sigue_2e    A sus sitios y "hajime"
+L 0x43A2 vuelta_2e    El combate
+L 0x43C2 acaba_2e    Hay ganador
+L 0x4402 gana_izq_2e    Ha ganado el de la izquierda
+L 0x440E queda_gente    Al quinto se acaba
+L 0x441E gana_equipo_2e    Premio por el equipo y final
+B 0x4431 =====  Una vuelta del combate  =====
+L 0x4431 vuelta_de_combate    Espera un cuadro, mira las teclas y mueve a los dos. NZ si sigue
+L 0x444F cambia_1    Solo cuentan en el cuadro en que cambian
+L 0x4455 mira_2    Lo mismo con las del jugador 2
+L 0x446C cambia_2    Teclas nuevas
+L 0x446F mueve    La interrupcion puede tocar el reloj solo mientras se espera
+L 0x4495 muestra    En las muestras tambien el de la derecha lo lleva el programa
+L 0x4498 mira_pausa    Con la pausa puesta no se hace nada mas
+L 0x44A6 mueve_a_los_dos    El ordenador, el paso, los golpes y como se resuelven
+L 0x44B8 sube_hasta_10    Suma 1 a (HL), con 10 de tope
+L 0x44C1 quita_puntos    Los puntos de los dos a cero, con el reloj parado
+L 0x44D6 entran    Entran, saludan y "hajime": combate individual
+L 0x44F1 empieza_equipos    Los dos equipos enteros
+L 0x4517 entran_equipos    Reloj a 2:00 y entran los que faltan
+L 0x4526 nadie_se_cubre    Quita las dos paradas
+L 0x452F de_fabrica    56 variables con su valor inicial
+L 0x453B borra_fichas    Las de los luchadores y las variables de detras de los puntos
+B 0x4555 =====  La interrupcion: 60 veces por segundo  =====
+L 0x4555 interrupcion    H.TIMI: teclado, reloj, lo que cruza la sala, barras, estrella, rotulo, puestos, pantalla y musica
+L 0x4587 sin_pausa    Lo de siempre
+L 0x459C pantalla_y_musica    La pantalla se enciende aqui, tras apagarla 0x581D
+L 0x45A2 cierra    Y se vuelve a pedir la interrupcion
+L 0x45B2 vuelta_corta    Quita lo que la BIOS ha guardado y vuelve al programa: no se ejecuta el resto de la interrupcion de la BIOS
+B 0x45C3 =====  Dibujos a la VRAM  =====
+L 0x45C3 carga_dibujos    Sprites, letras en los tres tercios, barras y puestos
+L 0x45D2 letras_1    Tercio de arriba
+L 0x45E6 letras_2    El de en medio
+L 0x45FA letras_3    El de abajo, solo cifras y letras
+L 0x460E carga_sprites    Los dibujos de la espada, la estrella y las banderas
+L 0x465F dibujos_pared    La pared, las esquinas y el suelo, en los tres tercios
+L 0x4695 carga_barras    La barra de energia de cada uno y los rotulos de los puestos
+L 0x46C8 puestos_de_un_equipo    Diez dibujos de 16 x 16
+L 0x46CA un_puesto    Cinco puestos, dos caracteres japoneses cada uno
+L 0x46E4 color_puestos    Todos en negro sobre blanco
+L 0x46EF dibujos_titulo    Las letras grandes del titulo, en dos tercios
+L 0x4717 dibujos_juez    El juez y su espejo
+L 0x4769 dibujos_sala    Todo lo de la sala
+L 0x4784 colores_gritos    Los del bocadillo
+L 0x478D espera_b    B vueltas de unos seis cuadros sin hacer nada
+B 0x4799 =====  Rotulo de Sega, titulo y eleccion  =====
+L 0x4799 presentacion    Devuelve Z si hay que hacer la muestra; NZ, a jugar
+L 0x47C8 espera_rotulo    Mientras cambia de color
+L 0x47E9 rotulo_sigue    0xE040 vale 1 a los 128 cuadros
+L 0x47F0 titulo    El titulo
+L 0x482C espera_titulo    1 o un boton del mando 1, un jugador; 2 o uno del mando 2, dos
+L 0x4857 titulo_sigue    Los colores del titulo y el tiempo
+L 0x4866 elige_1    Eleccion para un jugador
+L 0x48A8 vuelta_del_menu    Arriba y abajo cambian; un boton confirma
+L 0x48D1 menu_de_dos    A dos jugadores manda cualquiera
+L 0x48DB hay_teclas    Alguna direccion o boton
+L 0x48E1 arriba_o_abajo    Los dos hacen lo mismo en la clase de combate
+L 0x48F3 mueve_flecha_clase    La flecha de arriba
+L 0x48F4 mueve_flecha    A dice cual, y espera un poco
+L 0x48FE otro_nivel    Del 1 al 6, y da la vuelta
+L 0x490C pon_nivel    Lo guarda y mueve la flecha
+L 0x4913 nivel_abajo    El siguiente
+L 0x491B boton_del_menu    Confirma
+L 0x492E a_elegir_nivel    Fijada la clase, se enciende la lista de niveles
+L 0x4941 elige_2    Eleccion para dos jugadores
+L 0x4985 se_acaba_el_tiempo    Se queda con lo que marca la flecha
+L 0x4995 nivel_elegido    La clase al bit 3 de 0xE000
+L 0x499D por_equipos_1    Por equipos
+L 0x499F luz_y_nivel    El nivel elegido cambia de color
+L 0x49B5 clase_elegida_2    Dos jugadores: con la clase basta
+L 0x49CA por_equipos_2    Por equipos
+L 0x49CC a_jugar    NZ
+L 0x49CF luz_clase    La flecha y la clase, en rojo claro
+L 0x49E5 luz_nivel_elegido    Magenta
+L 0x49E9 luz_nivel_apagada    Invisible
+L 0x49ED luz_nivel_encendida    Blanco
+L 0x49EF luz_nivel    El color de la flecha pequena
+L 0x4A02 pinta_flecha    A = 0, la de la clase; si no, la del nivel
+L 0x4A10 borra_flechas    Quita la que hubiera
+L 0x4A13 borra_una    Un blanco en cada fila
+L 0x4A31 flecha_clase    Dos filas de un caracter
+L 0x4A3A flecha_nivel    La fila del nivel
+L 0x4A44 baja_filas    Tantas como el nivel
+L 0x4A4B pon_flecha    El caracter 2E
+B 0x4A53 =====  La muestra: dos luchadores del programa  =====
+L 0x4A53 hace_muestra    Combate de demostracion, hasta que acabe o alguien toque un boton
+L 0x4AB1 vuelta_de_muestra    Tras cada punto se cambian los papeles
+L 0x4AC6 muestra_sigue    Hasta que acabe
+L 0x4ACB de_fabrica_combate    40 variables de una partida, con su valor inicial
+B 0x4AD7 =====  El reloj  =====
+L 0x4AD7 cuenta_cuadro    Un cuadro mas; cada 60, un segundo
+L 0x4B0E reloj_parado    El reloj no corre: se prepara a 2:00, o a 0:00 en la prorroga
+L 0x4B18 dos_minutos    Lo que dura un combate
+L 0x4B1A pon_reloj    Minutos, segundos y cuadros
+L 0x4B22 descansa    Cada cinco segundos los dos recuperan 2 de energia
+L 0x4B2E un_segundo    Ha pasado un segundo
+L 0x4B39 corre    Baja el reloj, o sube en la prorroga
+L 0x4B59 baja_segundo    En BCD
+L 0x4B83 prorroga    El reloj sube
+L 0x4B8E pon_segundos    Y al llegar a sesenta, un minuto mas
+B 0x4B9D =====  Escribir en el marcador  =====
+L 0x4B9D escribe_reloj    Minutos y segundos
+L 0x4BB2 minutos    La unidad
+L 0x4BD6 tiempo_acabado    Fuera los bits 5 y 6
+L 0x4BDF pinta_titulo    Champion Kendo en japones, como empezar y la firma
+L 0x4C15 menu_de_uno    "1 PLAY SELECT", los seis niveles y la firma
+L 0x4C42 menu_de_dos_jugadores    "2 PLAY SELECT" y la firma
+L 0x4C6F pinta_sala    La sala vacia
+L 0x4C72 publico_y_rotulos    El publico y el marcador
+L 0x4C9F sala_de_fabrica    La primera muestra: nadie ha jugado
+L 0x4CA2 pinta_sala_de_muestra    La de la ultima partida, con sus puntos
+L 0x4CE6 record_o_puntos    Lo de la izquierda
+L 0x4CEC reloj_2_00    Escribe "2:00"
+L 0x4CF8 dos_puntos    Solo los dos puntos
+L 0x4D04 rotulos    "TIME", los nombres y dos ceros
+L 0x4D56 rotulos_de_dos    "PLAYER 2" y "PLAYER 1"
+L 0x4D6E rotulos_equipos    "2UP" y "1UP", encima de los circulos
+L 0x4D8A rotulos_equipos_1    "CPU" y "PLYR"
+L 0x4DA2 pared    La pared, los ventanales y el suelo
+L 0x4EA4 esquina_izq    La raya blanca de la izquierda, que el luchador tapa al entrar
+L 0x4EB0 esquina_der    La de la derecha
+B 0x4EBC =====  Cuando acaba un combate  =====
+L 0x4EBC fin_de_muestra    La muestra acaba a los 31 segundos... o sin energia
+L 0x4EC9 sin_energia    Z si a alguno no le queda
+L 0x4ED2 ha_acabado    Z si el combate ha acabado
+L 0x4EED sin_tiempo    O el reloj a 0:00
+L 0x4EF7 acaba    "Sore made": a sus sitios
+L 0x4F0F dos_puntos_ganan    Por equipos gana quien haga dos puntos
+L 0x4F1D fin_de_prorroga    La prorroga
+L 0x4F29 prorroga_larga    A los dos minutos se para y empieza otra
+L 0x4F34 prorroga_individual    Sin energia
+B 0x4F3B =====  Saludo, "hajime" y "sore made"  =====
+L 0x4F3B saluda    De pie, media reverencia y de pie
+L 0x4F75 saluda_y_empieza    Saludo, "hajime" y en guardia
+L 0x4F8E en_guardia_los_dos    Postura 3
+L 0x4FA0 espera_y_calla    Un rato con el bocadillo, y se quita
+L 0x4FA8 grita_hajime    Palabra 5
+L 0x4FAD grita_sore_made    Palabra 4
+L 0x4FB6 reloj_a_2_00    El reloj a 2:00, sin escribirlo
+L 0x4FCF pinta_barras    Las dos barras de energia y sus nombres
+L 0x501C colores_estrella    Los dos sprites de la estrella cambian de color al azar en cada cuadro
+L 0x502C color_estrella_1    Al primer sprite
+L 0x5042 color_estrella_2    Al segundo
+B 0x504A =====  Los puntos de ganar un combate  =====
+L 0x504A premio_individual    Tiempo, energia y mil puntos por ronda, a la vez que se ven bajar
+L 0x5063 suma_rondas    Tantas veces como diga el multiplicador
+L 0x506F premio_dos    A dos jugadores no hay premio por la ronda
+L 0x5081 premio_equipo_1    Un jugador: solo cobra si gana el
+L 0x5087 premio_equipo_der    Gana el de la derecha
+L 0x5094 premio_por_puntos    3.000 por ganar 2 a 0, 2.000 por 2 a 1 y 1.000 en la prorroga
+L 0x50A2 paga_premio    Por el multiplicador
+L 0x50A7 paga_una_vez    Y repite
+L 0x50B6 premio_equipo_2    Dos jugadores
+L 0x50CC premio_por_equipo    Por acabar con los cinco: mas cuantos menos se han perdido
+L 0x50D7 premio_equipo_izq    Los que ha perdido el de la izquierda
+L 0x50DA cuanto_por_equipo    La tabla, en miles de puntos y BCD
+L 0x50EF puntos_en_contra_der    Los que le han hecho
+L 0x50F2 sin_un_punto    20.000 si no le han hecho ninguno
+L 0x50F7 paga_equipo    Al que ha ganado
+L 0x50FE cuenta_energia    La energia que le queda al ganador, a puntos
+L 0x510C gasta_energia    De uno en uno
+L 0x5119 energia_izq    La de la izquierda
+L 0x511C queda_energia    Cero: ya esta
+L 0x5127 gasta_izq    Bit 7: la de la izquierda
+L 0x5129 paga_energia    Cinco cuadros por punto
+L 0x5142 cuenta_tiempo    El tiempo que sobra, a puntos
+L 0x5152 gasta_tiempo    Cinco cuadros por segundo
+L 0x516D quita_segundo    Uno menos; Z si no queda nada
+L 0x5173 resta_en_bcd    Y a la pantalla
+L 0x517A segundo_escrito    NZ: aun quedaba
+L 0x5184 quita_minuto    Un minuto menos
+L 0x5191 quedan_minutos    Si hay minutos, los segundos pasan a 59
+L 0x5199 borra_circulos    Las ocho casillas de aciertos, encima del juez
+L 0x51A7 juez_quieto    Las banderas abajo; a oscuras, sin cuerpo
+L 0x51BA juez_a_oscuras    Solo se ven las banderas
+L 0x51C6 pon_juez    Con luz
+L 0x51D2 cuerpo_del_juez    Cinco filas de tres
+L 0x51DE color_titulo    Cada diez cuadros las letras del titulo cambian de color
+L 0x51F7 otro_color    Cuatro, por turno
+L 0x5211 parpadea_puesto    El puesto de los dos que luchan se invierte cada segundo
+L 0x522C puesto_normal    Negro sobre blanco
+L 0x522E color_del_puesto    64 bytes de color por puesto, en orden inverso
+L 0x5264 quita_espada_der    Dos sprites fuera
+L 0x526F quita_espada_izq    Dos sprites fuera
+L 0x527A nombres_de_clases    Combate por equipos y combate individual, en japones
+L 0x5292 puntos_a_cero    Los dos marcadores
+L 0x52A0 vencedor    "SHOUBU ARI!!" en el lado que queda libre
+L 0x52C2 vencedor_a_oscuras    Azul claro
+L 0x52C4 pon_vencedor    Tres filas de trece
+L 0x52D3 vencedor_izq    Lo mismo, a la izquierda
+L 0x52ED vencedor_izq_a_oscuras    Azul claro
+L 0x52EF pon_vencedor_izq    Tres filas de trece
+L 0x52FE espera_al_animal    Si algo cruza la sala, que salga antes de seguir
+L 0x530F que_se_vaya    La interrupcion lo mueve
+L 0x5319 multiplicador    1, 2, 3, 5 o 10
+B 0x5327 =====  Lo que cruza la sala y multiplica los puntos  =====
+L 0x5327 a_mitad_de_combate    Justo a 1:00: segun como se gano el combate anterior
+L 0x5345 cual_cruza    El gato o el perro
+L 0x534D sale_el_perro    Vale por 5
+L 0x535E perro_por_la_derecha    Bit 6: hacia la izquierda
+L 0x5360 perro_en_marcha    Bit 7: cruzando
+L 0x5364 sale_el_gato    Vale por 3
+L 0x537A gato_por_la_derecha    Hacia la izquierda
+L 0x537C gato_en_marcha    Cruzando
+L 0x5380 sale_el_raton    Vale por 2
+L 0x539F raton_nuevo    De que lado
+L 0x53AA raton_por_la_derecha    Hacia la izquierda
+L 0x53AC raton_en_marcha    Cruzando
+L 0x53B0 publico_sentado    Dos filas de publico
+L 0x53BF escribe_ronda    La ronda es la dureza mas uno
+L 0x53D4 suma_ronda    En BCD: de 99 pasa a 0
+L 0x53DA pinta_ronda    "RD." y dos cifras
+L 0x53F4 cifras_de_ronda    Las dos
+L 0x5409 mira_stop    STOP recien apretada: pausa
+D 0x541A 0x541D texto_ronda  "RD."
+D 0x541D 0x5423 lista_animales  Donde esta cada uno: el raton en 0xE24A, el gato en 0xE249 y el perro en 0xE248
+F 0x541D w3
+D 0x5423 0x5428 multiplicadores  Segun 0xE052: 1, 2, 3, 5 y 10
+D 0x5428 0x542C colores_titulo  Rosa, rojo claro, blanco y verde
+D 0x542C 0x543C banderas_quietas  Cuatro sprites: linea, columna, dibujo y color. Bandera blanca, bandera roja y los dos palos
+F 0x542C 4
+D 0x543C 0x5474 valores_de_fabrica  Los 56 primeros bytes de las variables. El record empieza en 0. Desde 0x5447 se repone al acabar cada partida y desde 0x544C al dejar una muestra
+F 0x543C 11,5,16
+D 0x5474 0x5479 premios_por_equipo  Miles de puntos, en BCD, segun los luchadores perdidos: 10.000, 8.000, 7.000, 6.000 y 5.000
+D 0x5479 0x5481 tabla_partidas  Donde empieza cada partida: dos jugadores por equipos, uno por equipos, dos individual y uno individual
+F 0x5479 w4
+D 0x5481 0x5485 texto_time  "TIME"
+D 0x5485 0x5489 texto_reloj  "2:00"
+D 0x5489 0x548E texto_score  "SCORE"
+D 0x548E 0x5491 texto_hi  "HI-", seguido de SCORE
+D 0x5491 0x5495 texto_plyr  "PLYR"
+D 0x5495 0x5498 texto_1up  "1UP"
+D 0x5498 0x549B texto_2up  "2UP"
+D 0x549B 0x549E texto_cpu  "CPU"
+D 0x549E 0x54AA nombres_esquina  Los caracteres de la esquina izquierda de la pared, seis filas de dos
+F 0x549E 2
+D 0x54AA 0x54AC nombres_esquina_der  Y los de la derecha
+D 0x54AC 0x54B8 nombres_ventanal  Un ventanal, dos filas de seis
+F 0x54AC 6
+D 0x54B8 0x54C1 nombres_raya_izq  La raya del suelo, a la izquierda
+F 0x54B8 3
+D 0x54C1 0x54CA nombres_raya_der  Y a la derecha
+F 0x54C1 3
+D 0x54CA 0x551A nombres_puestos  Los puestos de los dos equipos, cuatro filas de dos cada uno: taishou, fukushou, chuuken, jihou y senpou
+F 0x54CA 8
+D 0x551A 0x5522 texto_player_1  "PLAYER 1"
+D 0x5522 0x552A texto_player_2  "PLAYER 2"
+D 0x552A 0x5532 texto_computer  "COMPUTER"
+D 0x5532 0x5534 nombres_flecha  La flecha del menu, dos filas
+D 0x5534 0x553C listones  Dos sprites blancos delante de la pared
+F 0x5534 4
+D 0x553C 0x5550 dibujos_puestos  Los diez caracteres japoneses de los puestos; el segundo se repite en taishou y fukushou, y el ultimo en jihou y senpou
+F 0x553C w2
+B 0x5550 =====  El azar  =====
+L 0x5550 azar    Un byte al azar: revuelve 0xE01E y le mezcla el registro R
+L 0x5567 con_r    El contador de refresco del Z80
+L 0x556F palabra_de_tabla    HL = (HL + 2 x A)
+L 0x5579 direccion_vram    HL a la VRAM, para escribir
+L 0x5586 escribe_registro    Escribe B en el registro C del VDP y lo apunta en 0xE030 + C. No la llama nadie
+B 0x55A0 =====  Escribir en la VRAM  =====
+L 0x55A0 copia    BC bytes de DE a la VRAM HL; no toca los registros
+L 0x55AB copia_byte    Uno
+L 0x55B8 copia_rep    Datos con repeticiones: n y dos bytes, n veces; o 0x80 + n y uno, 2n veces; 0 acaba
+L 0x55BE otra_tanda    Cuantas
+L 0x55CF tanda_de_uno    El mismo en los dos
+L 0x55D6 repite    Pareja a pareja
+L 0x55E2 copia_rep_rival    Lo mismo, con la ropa del rival: la cifra F cambia segun las victorias
+L 0x55F3 ropa_2    Magenta
+L 0x55FB ropa_3    Amarilla
+L 0x5603 ropa_4    Verde claro
+L 0x5605 con_ropa    El color, al otro juego de registros
+L 0x5608 rival_tanda    Como 0x55BE
+L 0x5619 rival_de_uno    El mismo en los dos
+L 0x5620 rival_cambia    Mira las cuatro cifras de la pareja
+L 0x5630 rival_cifra_2    La baja del primer byte
+L 0x563F rival_cifra_3    La alta del segundo
+L 0x5651 rival_cifra_4    La baja del segundo
+L 0x5660 rival_junta    La pareja ya cambiada
+L 0x5664 rival_repite    A la VRAM
+L 0x5670 copia_rep_a_oscuras    Lo mismo, y la E (gris, el suelo) pasa a 1 (negro)
+L 0x567B oscuras_tanda    Como 0x55BE
+L 0x568C oscuras_de_uno    El mismo en los dos
+L 0x5693 oscuras_cambia    Las cuatro cifras
+L 0x56A3 oscuras_cifra_2    La baja del primero
+L 0x56B2 oscuras_cifra_3    La alta del segundo
+L 0x56C4 oscuras_cifra_4    La baja del segundo
+L 0x56D3 oscuras_junta    La pareja
+L 0x56D7 oscuras_repite    A la VRAM
+L 0x56E3 copia_rep_blanco    Lo mismo, y todo lo que no es blanco pasa a negro: los bocadillos a oscuras
+L 0x56EE blanco_tanda    Como 0x55BE
+L 0x56FF blanco_de_uno    El mismo en los dos
+L 0x5706 blanco_cambia    Las cuatro cifras
+L 0x5716 blanco_cifra_2    La baja del primero
+L 0x5725 blanco_cifra_3    La alta del segundo
+L 0x5737 blanco_cifra_4    La baja del segundo
+L 0x5746 blanco_junta    La pareja
+L 0x574A blanco_repite    A la VRAM
+L 0x5756 bloque    B filas de C caracteres, de DE a la pantalla HL
+L 0x5767 llena    BC veces A en la VRAM HL
+L 0x5771 llena_byte    Uno
+L 0x577B llena_filas    B filas de C caracteres con A
+L 0x577E llena_fila    Una
+L 0x578C copia_vuelto    B caracteres mirando al otro lado
+L 0x578F copia_vuelto_seguido    Donde estuviera la VRAM: HL se ha quedado sin poner (0x4728, 0x4748)
+L 0x5792 vuelto_caracter    Ocho lineas
+L 0x5795 vuelto_linea    Los bits, al reves
+L 0x579A vuelto_bit    Uno
+L 0x57A8 sprite_segun    El primer byte dice si va vuelto; despues, la direccion
+L 0x57B3 copia_sprites    C sprites de 32 bytes
+L 0x57C1 sprite_vuelto    Lee la direccion
+L 0x57C7 vuelve_sprites    C sprites de DE, mirando al otro lado: cambia las mitades y da la vuelta a los bits
+L 0x57E9 a_la_vram    Desde 0xE260
+L 0x57F0 vuelve_mitad    Dieciseis lineas
+L 0x57F2 vuelve_linea    Una
+L 0x57F9 vuelve_bit    Un bit
+L 0x5806 borra_pantalla    Sprites fuera y todo en blanco
+L 0x581D apaga_pantalla    Bit 6 del registro 1 a cero
+L 0x5833 enciende_pantalla    Cuando 0xE048 llega a cero
+L 0x584E puerto_vdp    El puerto de escritura del VDP, de la BIOS
+L 0x5855 pinta_textos    Lista de textos: cuantos, y de cada uno donde, cuantas letras y las letras
+L 0x5857 un_texto    Uno
+B 0x5869 =====  Teclado y mandos  =====
+L 0x5869 lee_mandos    A 0xE020 lo del jugador 1 y a 0xE021 lo del 2
+L 0x5885 guarda_2    Los del jugador 2
+L 0x5889 guarda_1    Los del jugador 1
+L 0x588E lee_teclas    B, jugador 1; C, jugador 2. Bits 0 a 3, arriba, abajo, izquierda y derecha; 4, cubrirse; 5, atacar; 7, STOP
+L 0x589D tecla_abajo    Flecha abajo
+L 0x58A3 tecla_arriba    Flecha arriba
+L 0x58A9 tecla_izquierda    Flecha izquierda
+L 0x58AF tecla_espacio    Espacio: atacar
+L 0x58B5 fila_7    La fila 7
+L 0x58C1 tecla_tab    TAB: atacar el jugador 2
+L 0x58C7 fila_6    La fila 6
+L 0x58D3 tecla_ctrl    CTRL: cubrirse el jugador 2
+L 0x58D9 fila_5    La fila 5
+L 0x58E5 tecla_s    S: izquierda
+L 0x58EB fila_3    La fila 3
+L 0x58F7 tecla_e    E: arriba
+L 0x58FD mando_1    El mando del puerto 1, por el PSG
+L 0x5937 tecla_1    Tecla 1: como los dos botones del 1
+L 0x593F teclas_listas    Lo que ha salido
+B 0x5942 =====  Puntos  =====
+L 0x5942 suma_puntos    BC (BCD, en decenas) al marcador A: 0, el de la derecha; 1, el de la izquierda. Y el record
+L 0x594E suma_a    A cual
+L 0x595F suma_bcd    Tres bytes
+L 0x5978 pinta_der    El de la derecha
+L 0x597B mira_record    Se compara de arriba abajo
+L 0x598F igual_arriba    El segundo byte
+L 0x5998 igual_en_medio    El tercero
+L 0x599F record_nuevo    El marcador pasa a ser el record
+L 0x59A3 copia_record    Tres bytes
+L 0x59AE pinta_record    A la izquierda, cuando juega uno
+L 0x59B7 pinta_puntos_der    Los del jugador 1
+L 0x59C0 pinta_puntos_izq    Los del jugador 2
+L 0x59C6 seis_cifras    Tres bytes BCD, de la ultima cifra a la primera
+L 0x59CE dos_cifras    Un byte
+L 0x59F0 quita_ceros    Los de delante
+L 0x5A03 un_blanco    En su sitio
+L 0x5A0B hay_puntos    Z si los tres bytes son cero
+L 0x5A15 vdp_listo    C, el puerto de ordenes; lee el estado para que la proxima direccion empiece bien
+L 0x5A1C puerto_en_c    C, el puerto de datos. FALLO: quien escribe puntos lo hace con las interrupciones abiertas; si llega una aqui, la direccion que se acababa de dar se pierde y la cifra cae en otro sitio
+B 0x5A21 =====  Entrar, irse y borrar a los luchadores  =====
+L 0x5A21 entran_andando    Los dos a la vez, hasta las columnas 21 y 8
+L 0x5A34 entra_un_paso    Un paso cada ocho cuadros
+L 0x5A4D llega_der    Ya esta
+L 0x5A51 pinta_entra_der    Y el otro
+L 0x5A63 llega_izq    Ya esta
+L 0x5A67 pinta_entra_izq    A la pantalla
+L 0x5A6A espera_entrar    Hasta que lleguen los dos
+L 0x5A8B pinta_a_los_dos    Derecha e izquierda
+L 0x5A91 borra_a_los_dos    Derecha e izquierda
+L 0x5A97 borra_izq    Suelo donde estaba el de la izquierda
+L 0x5AA3 recorta_izq    Lo que esta fuera de la pantalla no se borra
+L 0x5AAB borra_izq_visible    Columnas a la vista
+L 0x5AD5 borra_der    Lo mismo con el de la derecha
+L 0x5AE5 recorta_der    Por la derecha
+L 0x5AEE borra_der_visible    Columnas a la vista
+L 0x5B0F fuera    No se ve nada
+L 0x5B11 figura_entera    Seis filas
+B 0x5B16 =====  Pintar a los luchadores  =====
+L 0x5B16 pinta_izq    La espada en dos sprites y el cuerpo en caracteres
+L 0x5B24 cuerpo_izq    Que dibujo: dos por postura
+L 0x5B3C cuerpo_izq_a_oscuras    Las posturas de la silueta
+L 0x5B4B elige_dibujo_izq    El de esta postura y este paso
+L 0x5B4E figura_izq    HL: ancho y direccion de los nombres
+L 0x5B54 recorta_figura_izq    Las columnas que no han entrado
+L 0x5B5C figura_izq_visible    Donde va
+L 0x5B7C ancho_izq    Las que faltan por la izquierda
+L 0x5B8C fila_izq    Una fila
+L 0x5BA5 pinta_figura_der    Lo mismo con el de la derecha
+L 0x5BB3 cuerpo_der    Que dibujo
+L 0x5BC5 figura_der    HL: ancho y direccion de los nombres
+L 0x5BD1 recorta_figura_der    Cuenta como si todos fueran de cuatro columnas
+L 0x5BDA figura_der_visible    Donde va
+L 0x5BF9 ancho_der    Las que sobran por la derecha
+L 0x5C09 fila_der    Una fila
+B 0x5C20 =====  Andar solos, atacar y cubrirse  =====
+L 0x5C20 mueve_luchadores    Primero el de la izquierda y luego el de la derecha
+L 0x5C30 anda_der    Nadie los lleva: andan solos, un paso cada ocho cuadros
+L 0x5C59 avanza_der    Hacia la izquierda
+L 0x5C62 duda_der    A media distancia, al azar
+L 0x5C70 sortea_der    Un bit cualquiera del numero
+L 0x5C75 retrocede_der    Hacia la derecha
+L 0x5C7E junta_pies_der    El dibujo entero, para el momento del golpe
+L 0x5C88 junta_pies_izq    Lo mismo a la izquierda
+L 0x5C92 mueve_izq    El de la izquierda
+L 0x5C9F anda_izq    Solo
+L 0x5CD7 junto_al_borde    Diez pasos empujando hacia dentro
+L 0x5CE0 harto_del_borde    Bit 7: ya no insiste
+L 0x5CE4 a_la_izquierda    Entre la 3 y la 8
+L 0x5CF3 en_el_centro    Entre la 9 y la 13
+L 0x5CF7 duda_izq    Al azar
+L 0x5D01 sortea_izq    Un bit cualquiera
+L 0x5D08 a_la_derecha    Entre la 14 y la 20
+L 0x5D15 harto_de_la_derecha    Ya no insiste
+L 0x5D19 muy_a_la_derecha    Mas alla
+L 0x5D24 avanza_izq    Hacia la derecha, si no esta en la 21
+L 0x5D43 retrocede_izq    Hacia la izquierda, si no esta en la 2
+L 0x5D52 boton_der    Que ha apretado el jugador 1
+L 0x5D66 cubre_der    Bit 4: cubrirse
+L 0x5D6E que_guardia_der    La primera direccion apretada
+L 0x5D74 guardia_der    0 a 3, con el bit 6
+L 0x5D87 ataca_der    Con los dos botones, se cubre
+L 0x5D97 que_golpe_der    La primera direccion apretada
+L 0x5D9D golpe_der    0, men; 1, do; 2, kote; 3, tsuki; con el bit 7
+L 0x5DAE boton_izq    Lo mismo con el jugador 2 o el ordenador
+L 0x5DC2 cubre_izq    Bit 4
+L 0x5DCA que_guardia_izq    La primera direccion
+L 0x5DD0 guardia_izq    0 a 3, con el bit 6
+L 0x5DE3 ataca_izq    Con los dos botones, se cubre
+L 0x5DF3 que_golpe_izq    La primera direccion
+L 0x5DF9 golpe_izq    0 a 3, con el bit 7
+L 0x5E0A paso_atras_en_columna    Medio paso a la izquierda: HL apunta al paso; la columna va delante
+L 0x5E11 paso_a_la_izquierda    Lo mismo, cambiando de columna en el otro medio
+L 0x5E18 paso_a_la_derecha    Medio paso a la derecha
+B 0x5E1F =====  Volver a su sitio e irse  =====
+L 0x5E1F a_sus_sitios    Tras "sore made", andando a las columnas 21 y 8
+L 0x5E42 vuelve_un_paso    Uno cada ocho cuadros
+L 0x5E5D vuelve_der_por_la_izquierda    Se habia quedado corto
+L 0x5E62 en_su_sitio_der    Ya esta
+L 0x5E66 pinta_vuelve_der    Y el otro
+L 0x5E7A vuelve_izq_por_la_izquierda    Se habia quedado corto
+L 0x5E7F en_su_sitio_izq    Ya esta
+L 0x5E83 pinta_vuelve_izq    A la pantalla
+L 0x5E86 espera_volver    Hasta que lleguen los dos
+L 0x5EAA se_va_el_ganador    El jugador ha ganado al equipo entero: se va andando
+L 0x5EC0 se_va_el_perdedor    Saludan y el que ha perdido se marcha; el publico salta
+L 0x5EEA sale_der    Por la derecha
+L 0x5EF1 sale_der_paso    Hasta salir de la pantalla
+L 0x5EFE sale_der_anda    Un paso
+L 0x5F12 sale_izq    Por la izquierda
+L 0x5F32 sale_izq_paso    Hasta la columna -4
+L 0x5F3F sale_izq_anda    Un paso
+L 0x5F53 puestos_tras_perder_der    Fuera de la sala: su puesto se apaga y se enciende el que entra
+L 0x5F7D puestos_tras_perder_izq    Lo mismo a la izquierda
+L 0x5FA7 color_puesto_der    El puesto L, de color A
+L 0x5FB6 color_puesto_izq    El puesto L, de color A
+L 0x5FC5 por_64    Los bytes de color de un puesto
+L 0x5FCC desaparece_izq    A oscuras se quita sin mas
+B 0x5FD5 =====  El golpe: treinta cuadros  =====
+L 0x5FD5 golpe_de_der    El de la derecha
+L 0x6011 no_atraviesa    Si se ha pasado de largo, tendria que retroceder; no lo hace (vease 0x601F)
+L 0x6018 pinta_golpe_der    En su sitio nuevo
+L 0x601E frena    Quiso ser una columna menos de avance
+L 0x6025 empieza_golpe_der    El primer dibujo: la espada arriba
+L 0x6058 parada_de_der    Cubrirse dura sesenta cuadros
+L 0x606A sigue_parada_der    Mueve los pies cada ocho
+L 0x6081 golpe_de_izq    El de la izquierda
+L 0x60BE pinta_golpe_izq    En su sitio nuevo
+L 0x60CF empieza_golpe_izq    El primer dibujo
+L 0x6101 men_a_oscuras    La silueta
+L 0x6110 parada_de_izq    Sesenta cuadros
+L 0x6122 sigue_parada_izq    Mueve los pies cada ocho
+B 0x6144 =====  El final: quien habia debajo del casco  =====
+L 0x6144 ensena_ganador    Espera y se quita el casco, con el rotulo cambiando de color
+L 0x6151 brilla_a_oscuras    A oscuras no se ve a nadie
+L 0x6173 brilla_mas    Otros 128
+L 0x6178 brilla_mas_a_oscuras    Lo mismo
+L 0x6199 color_rotulo_der    33 caracteres
+L 0x61A2 color_rotulo_izq    33 caracteres
+L 0x61AB casco_fuera    Los dibujos del que se quita el casco
+L 0x61EA gana_izq    El de la izquierda: de frente, con el casco
+L 0x61F6 gana_izq_espera    128 cuadros
+L 0x6218 quien_es    Chico o chica
+L 0x6231 es_ella    Postura 12
+L 0x6233 sin_casco_izq    Postura 11 o 12
+L 0x6236 sonrie_izq    Dos dibujos cada 16 cuadros
+L 0x6268 otros_128_izq    Mas tiempo
+L 0x626D sonrie_izq_mas    Hasta el final
+L 0x629E gana_der    El de la derecha: siempre chico
+L 0x62CB gana_der_espera    De frente, con el casco
+L 0x62ED sin_casco_der    Postura 12
+L 0x62F2 sonrie_der    Dos dibujos cada 16 cuadros
+L 0x6324 otros_128_der    Mas tiempo
+L 0x6329 sonrie_der_mas    Hasta el final
+B 0x635A =====  Gritos  =====
+L 0x635A grita_der    El nombre del golpe, en un bocadillo a la derecha
+L 0x6364 grita_izq    A la izquierda
+L 0x6369 grita_ahi    La palabra A
+L 0x636C pinta_grito    Tres filas de siete
+L 0x6379 tras_un_punto    Vuelven a la distancia de empezar
+L 0x6381 se_separan    Andando, hasta que haya nueve columnas
+L 0x63A2 se_apartan_los_dos    Cada uno hacia su lado
+L 0x63C7 a_nueve_columnas    Ya hay bastante
+L 0x63D4 espera_apartar    Un cuadro
+L 0x63E2 al_borde_derecho    Los dos hacia la izquierda
+L 0x640D espera_borde_derecho    Un cuadro
+L 0x641B al_borde_izquierdo    Los dos hacia la derecha
+L 0x6446 espera_borde_izquierdo    Un cuadro
+L 0x6454 a_su_sitio_y_en_guardia    Por equipos, tras cada punto
+L 0x645F un_respiro    Seis cuadros
+B 0x6467 =====  La espada, en sprites  =====
+L 0x6467 espada_der    La de la postura y el paso
+L 0x6488 dos_sprites    B, la columna del luchador; DE, los datos; HL, donde: linea, columna, dibujo y color, dos veces
+L 0x649D columna_a_puntos    Por ocho
+L 0x64AB primer_sprite    La columna
+L 0x64BD linea_del_segundo    La linea del segundo
+L 0x64CD segundo_sprite    Lo mismo
+L 0x64D6 dibujo_y_color    Los dos ultimos bytes
+L 0x64E0 primero_fuera    Transparente
+L 0x64F0 segundo_fuera    Transparente
+L 0x64F8 espada_izq    La del de la izquierda
+B 0x651C =====  Los dibujos de los luchadores  =====
+L 0x651C dibujos_der    97 caracteres, del 00 al 60
+L 0x652E colores_der    A oscuras, sobre negro
+L 0x6539 repone_izq    Tras el men
+L 0x6544 dibujos_izq    92 caracteres, desde el 61
+L 0x6550 ropa_del_rival    Solo los colores
+L 0x6559 dibujos_se_va_der    Marchandose: 34 vueltos y 35 suyos
+L 0x6581 dibujos_se_va_izq    34 caracteres
+L 0x6596 espada_guardia_der    Cubriendose
+L 0x65A8 espada_guardia_izq    Cubriendose
+L 0x65B8 espada_de_tabla    A, la guardia; B, el paso; C, la columna; DE, donde
+L 0x65CF publico_salta    Salta el publico cuando se va el perdedor
+L 0x65DC publico_dos    Uno de los dos dibujos
+L 0x65F3 pon_publico    Dos filas de 32
+L 0x65F6 sube_espada    0 o 1 (vuelta), el dibujo y que pareja de sprites
+L 0x660B espada_vuelta    Dos sprites
+L 0x6612 espada_tal_cual    Lo mismo, sin volver
+L 0x6622 copia_espada    64 bytes
+B 0x69DF =====  Como piensa el ordenador  =====
+L 0x69DF piensa_por_el_otro    En las muestras: la misma cabeza lleva al de la derecha, con las fichas y las teclas cambiadas de sitio
+L 0x6A14 piensa    Que hace el ordenador en este cuadro
+L 0x6A21 mira_distancia    Columnas entre los dos
+L 0x6A2C cambia_distancia    Lleva la cuenta de cuadros a la misma distancia
+L 0x6A37 misma_distancia    Un cuadro mas
+L 0x6A45 toca_atacar    Segun la dureza
+L 0x6A55 sortea_ataque    Dureza de 0 a 9
+L 0x6A6C sortea_ataque_max    Dureza 10: 31 de 32
+L 0x6A73 que_golpe    El golpe sale de la distancia
+L 0x6A9D cualquiera    Uno de cuatro
+L 0x6AA9 se_lo_piensa    No ataca, y vuelve a contar diez cuadros
+L 0x6AB4 no_se_cubre    Se queda como esta
+L 0x6ABB ya_ha_decidido    En partida, una decision por golpe (bit 7)
+L 0x6AC3 le_atacan    El otro va por la mitad del golpe
+L 0x6AEB decide_cubrirse    Todas las durezas van al mismo sitio
+L 0x6AEF sortea_parada    Se da cuenta?
+L 0x6AFE con_la_dureza    De 0 a 10
+L 0x6B0D resto_de_parada    Restos: nadie llega
+L 0x6B14 acierta_parada    Acierta el golpe?
+L 0x6B2B se_cubre_bien    La misma direccion que el golpe
+L 0x6B39 pon_bit    La direccion, como tecla
+L 0x6B42 se_cubre_mal    La de al lado: no para nada
+L 0x6B51 pon_bit_malo    La direccion, como tecla
+L 0x6B56 teclas_del_ordenador    Escribe las teclas del 2
+L 0x6B5A hace_men    Atacar y arriba
+L 0x6B5E hace_do    Atacar y abajo
+L 0x6B62 hace_kote    Atacar e izquierda
+L 0x6B66 hace_tsuki    Atacar y derecha
+B 0x6B6D =====  El combate a oscuras  =====
+L 0x6B6D luz    Al entrar: apaga la luz si toca, o la enciende
+L 0x6BAE luz_otra_vez    Si venia de uno a oscuras
+L 0x6BD9 pared_negra    Los caracteres de la pared y del suelo, negros sobre negro
+L 0x6BFA pared_de_colores    Como estaban
+L 0x6C24 silueta    105 caracteres: el rival, solo la linea blanca
+B 0x6C8D =====  La energia  =====
+L 0x6C8D da_energia    A puntos: al de la derecha, o al de la izquierda si lleva el bit 7; 80 de tope
+L 0x6C9A quita_energia    A puntos, igual; no baja de cero
+L 0x6CA4 pon_energia    La guarda
+L 0x6CB4 energia_cambia    Bit 6 de 0xE01A: hay que pintar las barras
+L 0x6CBD energia_igual    No la toca
+L 0x6CC0 que_energia    Donde esta la del que dice el bit 7
+L 0x6CCC barras_de_energia    En cada cuadro
+L 0x6CF2 pinta_energia    Solo si ha cambiado
+L 0x6D0E barra_der    Diez caracteres de ocho puntos
+L 0x6D16 trozo_der    Lo que toca a este
+L 0x6D1F medio_der    Del 31 al 38
+L 0x6D21 pon_trozo_der    El siguiente vale ocho menos
+L 0x6D34 barra_izq    Lo mismo con los caracteres 40 a 48
+L 0x6D3C barra_izq_trozo    Uno
+L 0x6D44 trozo_izq    Lo que toca
+L 0x6D4D medio_izq    Del 41 al 48
+L 0x6D4F pon_trozo_izq    El siguiente
+L 0x6D62 color_energia_der    Azul de 40 para arriba, amarilla de 15 a 39 y roja por debajo
+L 0x6D73 pon_color_der    Solo si cambia
+L 0x6D8A color_energia_izq    Los mismos cortes
+L 0x6D9B pon_color_izq    Solo si cambia
+L 0x6DB2 poca_energia    Sonido 88, cada vez que cambia por debajo de 15
+L 0x6DD4 poca_energia_izq    La del 2, si juegan dos
+B 0x6DF0 =====  El rotulo de Sega  =====
+L 0x6DF0 rotulo_sega    24 caracteres, en tres filas de ocho
+L 0x6E08 anima_rotulo    Mueve los colores; a los 128 cuadros pone 0xE040 a 1
+L 0x6E15 colores_rotulo    72 vueltas distintas
+L 0x6E20 pon_colores_rotulo    A la VRAM
+L 0x6E33 fila_de_rotulo    Tres filas
+L 0x6E36 letra_de_rotulo    Ocho caracteres iguales
+L 0x6E3A color_de_rotulo    Ocho lineas
+B 0x7ADD =====  Como se resuelve cada golpe  =====
+L 0x7ADD quien_gana    A 0xE00D: 1, el de la derecha; 2, el de la izquierda; 0, empate, y queda puesta la prorroga
+L 0x7AFC gana_por_energia    Lo guarda
+L 0x7B0E gano_pronto    Con 1:30 o mas en el reloj
+L 0x7B1F empate_de_dos    Con la misma energia, prorroga; contra el ordenador gana el jugador
+L 0x7B24 gana_por_puntos    Por equipos
+L 0x7B37 empate    Bit 7: prorroga
+B 0x7B3C =====  Golpes y paradas  =====
+L 0x7B3C resuelve    En cada cuadro; a los treinta del golpe se decide
+L 0x7B54 no_puede_atacar_der    Mientras el otro da, desde el cuadro 10
+L 0x7B5E cuenta_izq    Lo mismo a la izquierda
+L 0x7B7D quien_ataca    Nadie, uno o los dos
+L 0x7B94 espera_der    Vuelve al cuadro del otro
+L 0x7B98 chocan    Los dos en el cuadro 30
+L 0x7BB1 solo_der    Ataca el de la derecha
+L 0x7BBB llega_der_golpe    Cuadro 30
+L 0x7BF1 punta_der    Kote y tsuki, a cinco
+L 0x7C03 solo_izq    Ataca el de la izquierda
+L 0x7C11 llega_izq_golpe    Cuadro 30
+L 0x7C47 punta_izq    Kote y tsuki, a seis
+L 0x7C59 da_der    El golpe llega: se ha cubierto?
+L 0x7CB1 punto_der    PUNTO del de la derecha
+L 0x7D25 resto_der    Restos: nadie llega
+L 0x7D2F no_vale_der    Suenan las espadas y se separan
+L 0x7D33 no_vale    Sin puntos ni cansancio
+L 0x7D53 falla_der    No llega: se cansa
+L 0x7D6F da_izq    El de la izquierda llega: se ha cubierto el otro?
+L 0x7DC9 punto_izq    PUNTO del de la izquierda
+L 0x7E2F resto_izq    Restos: nadie llega
+L 0x7E39 no_vale_izq    Suenan las espadas
+L 0x7E40 falla_izq    No llega: se cansa
+L 0x7E5C fallan_los_dos    Se cansan los dos
+L 0x7E86 comparan    A cinco o seis columnas gana un golpe a otro
+L 0x7EAD iguales    Los dos el mismo
+L 0x7EB2 golpes_cortos    Men y do: a cinco se tocan, a seis fallan
+L 0x7EBC men_o_kote    A cinco gana el men; a seis, el kote
+L 0x7EC6 decide    Z, el de la derecha
+L 0x7ECC gana_el_kote    El que lo haya dado
+L 0x7ED1 do_o_kote    A cinco gana el do; a seis, el kote
+L 0x7EDD men_o_tsuki    A cinco gana el men; a seis, el tsuki
+L 0x7EE9 gana_el_tsuki    El que lo haya dado
+L 0x7EEE do_o_tsuki    A cinco gana el do; a seis, el tsuki
+L 0x7EFA golpes_largos    Kote y tsuki: a seis se tocan
+L 0x7F02 se_tocan    Suenan las espadas
+L 0x7F1F nada    Lo mismo, con otro respiro
+L 0x7F3F guardia_nueva_izq    En guardia, sin golpe ni parada
+L 0x7F51 guardia_nueva    Los dos
+L 0x7F54 guardia_nueva_der    En guardia, sin golpe ni parada
+L 0x7F63 borra_gritos    Los dos bocadillos
+L 0x7F6C borra_grito    Pared y suelo
+L 0x7F75 cansancio    Lo que cuesta fallar
+L 0x7F80 duele_der    Lo que quita el golpe del de la izquierda
+L 0x7F9A duele_izq    Y el del de la derecha
+L 0x7FBA fuerza    25, 20, 15 o 30
+L 0x7FC5 circulo_der    Circulo al de la derecha y cruz al otro
+L 0x7FEA circulo_izq    Al reves
+L 0x800F bit_del_golpe    1, 2, 4 u 8
+L 0x8015 sube_bit    Tantas veces
+L 0x8019 nada_que_hacer    Un ret: 0x7B3C la llama igual
+L 0x801A bandera_del_ganador    El juez, al acabar
+L 0x8024 bandera_izq    Levanta la blanca
+L 0x804D bandera_der    Levanta la roja
+L 0x8076 estrella    Encima de quien recibe
+L 0x8082 quita_estrella    Dos sprites fuera
+L 0x808D dibujos_cartel    Los puntos y, si algo cruza, por cuanto se multiplican
+L 0x80A6 cartel_de_puntos    100, 200, 300, 500 o 1000
+L 0x80B9 quita_cartel    Dos sprites fuera
+L 0x80C4 cartel_der    A los pies del de la derecha
+L 0x80DF cartel_solo_der    Sin multiplicador
+L 0x80E5 cartel_izq    A los pies del de la izquierda
+L 0x8103 cartel_solo_izq    Sin multiplicador
+L 0x8106 un_sprite    Como 0x6488, uno solo
+L 0x811B un_sprite_columna    Por ocho
+L 0x8128 un_sprite_pon    La columna, el dibujo y el color
+L 0x813C por_el_multiplicador    BC (BCD) por 1, 2, 3, 5 o 10
+L 0x814F por_dos    BC x 2
+L 0x8151 mas_bc    HL + BC, en BCD
+L 0x815C por_tres    Dos veces mas una
+L 0x815D doble_mas_uno    x 2 + 1
+L 0x8163 por_cinco    Dos veces dos, mas una
+L 0x8169 por_diez    Cinco por dos
+L 0x816F kote_do_kote    SECRETO: tres puntos seguidos, kote, do y kote, y cruza el raton
+L 0x8191 toca_do    Do despues de un kote
+L 0x819B van_dos    Ya solo falta el ultimo kote
+L 0x819C pon_cuenta    Lo que lleva
+L 0x81A0 cuenta_a_cero    Vuelta a empezar
+L 0x81A5 se_acaba_la_racha    Por equipos: un punto en contra echa al que cruce
+L 0x81B7 echa_al_gato    Bit 5: que se vaya
+L 0x81BE echa_al_raton    Bit 5
+L 0x81C5 paradas_a_cero    Desde el principio
+L 0x81CA cuenta_paradas    SECRETO: por equipos, dos paradas, el raton; tres, el gato; cinco, el perro
+L 0x81E8 encoge_der    El de la derecha recibe: otra figura y la espada bailando
+L 0x8220 encoge_der_paso    Diez pasos
+L 0x8253 encoge_izq    El de la izquierda
+L 0x8289 encoge_izq_paso    Diez pasos
+B 0x83F7 =====  El raton, el gato y el perro cruzan la sala  =====
+L 0x83F7 mueve_animales    En cada cuadro: el perro manda sobre el gato y el gato sobre el raton
+L 0x841C hay_perro    Con otro ya en la sala, el perro se va
+L 0x842A perro_o_raton    Lo mismo con el raton
+L 0x8438 anda_perro    Cuatro puntos cada ocho cuadros
+L 0x8455 perro_paso_2    Alterna dos dibujos
+L 0x8457 pinta_perro    A los sprites F8 y FC
+L 0x847C perro_salta    Una linea o la otra
+L 0x847E perro_linea    Dos sprites, dos colores
+L 0x849D perro_en_el_borde    Si le han echado, sigue hasta salir
+L 0x84AF perro_izq    Lo mismo hacia la izquierda
+L 0x84B7 perro_izq_paso_2    El otro dibujo
+L 0x84B9 pinta_perro_izq    Vuelto
+L 0x84DE perro_izq_salta    Una linea o la otra
+L 0x84E0 perro_izq_linea    Dos sprites
+L 0x84FF perro_borde_izq    Si le han echado, sigue
+L 0x8510 hay_gato    Si tambien esta el raton, el gato se va
+L 0x851E anda_gato    Igual que el perro
+L 0x853B gato_paso_2    El otro dibujo
+L 0x853D pinta_gato    A los sprites F8 y FC
+L 0x8562 gato_salta    Una linea o la otra
+L 0x8564 gato_linea    Dos sprites
+L 0x8583 gato_en_el_borde    Si le han echado, sigue hasta salir
+L 0x8595 gato_izq    Hacia la izquierda
+L 0x859D gato_izq_paso_2    El otro dibujo
+L 0x859F pinta_gato_izq    Vuelto
+L 0x85C4 gato_izq_salta    Una linea o la otra
+L 0x85C6 gato_izq_linea    Dos sprites
+L 0x85E5 gato_borde_izq    Si le han echado, sigue
+L 0x85F6 hay_raton    Solo si no hay otro
+L 0x8613 raton_paso_2    El otro dibujo
+L 0x8615 pinta_raton    A los sprites F8 y FC
+L 0x863A raton_salta    Una linea o la otra
+L 0x863C raton_linea    Dos sprites
+L 0x865B raton_en_el_borde    Si le han echado, sigue hasta salir
+L 0x866D raton_izq    Hacia la izquierda
+L 0x8675 raton_izq_paso_2    El otro dibujo
+L 0x8677 pinta_raton_izq    Vuelto
+L 0x869C raton_izq_salta    Una linea o la otra
+L 0x869E raton_izq_linea    Dos sprites
+L 0x86BD raton_borde_izq    Si le han echado, sigue
+L 0x86CE entra_raton    1: puntos por dos
+L 0x86D8 entra_gato    2: por tres
+L 0x86E2 entra_perro    3: por cinco
+L 0x86EA entra_por_la_izq    Sus dos sprites
+L 0x86F6 entra_raton_der    Por la derecha
+L 0x8700 entra_gato_der    Por la derecha
+L 0x870A entra_perro_der    Por la derecha
+L 0x8712 entra_por_la_der    Sus dos sprites
+L 0x871E fuera_perro    Se acaba el premio
+L 0x8727 fuera_gato    Se acaba el premio
+L 0x8730 fuera_raton    Se acaba el premio
+L 0x8739 fuera_todos    Al acabar la partida
+L 0x8746 quita_animal    Sus sprites, a cero
+L 0x875E pon_animal    Dos sprites a la VRAM
+B 0x6F85 =====  El motor de sonido  =====
+L 0x6F85 suena    Una vez por cuadro: hasta cinco voces sobre los tres canales
+L 0x6F91 una_voz    Bit 7: esta sonando
+L 0x6FA2 quien_calla    Dos efectos, sobre las dos voces de dos fichas antes
+L 0x6FAC mira_efecto    Suena?
+L 0x6FBF calla_musica    Bit 2: la voz sigue, pero no se escribe
+L 0x6FC9 otro_efecto    El siguiente
+L 0x6FCE mira_peticion    0xE300: 80, nada; 81 a 8C, un sonido; cualquier otra cosa, silencio
+L 0x6FF0 prioridad    Las musicas cortan todo; un efecto, solo si vale tanto como el que suena
+L 0x6FFE prioridad_efecto    La tabla
+L 0x7013 entra_efecto    Y se apunta
+L 0x7018 no_entra    Se ignora
+D 0x701D 0x7025 prioridades  De los sonidos 85 a 8C
+D 0x7025 0x703F tabla_sonidos  La rutina de cada peticion, de la 80 a la 8C
+F 0x7025 w5
+L 0x703F pide_81    La musica del combate
+L 0x7045 pide_82    El final
+L 0x704B pide_83    El titulo
+L 0x7051 pide_84    La de 85 sin callar antes lo demas; no la pide nadie
+L 0x7057 pide_85    Se va el perdedor
+L 0x7060 pide_86    Un punto
+L 0x7066 pide_87    Falla
+L 0x706C pide_88    Poca energia
+L 0x7077 pide_89    Quedan segundos
+L 0x7082 pide_8A    Fin del combate
+L 0x7090 pide_8B    Se cuentan puntos
+L 0x709B pide_8C    Chocan las espadas
+L 0x70A1 a_las_musicas    Desde la primera ficha
+L 0x70A6 a_los_efectos    Desde la cuarta
+L 0x70AB al_ultimo_efecto    La quinta
+L 0x70AE carga_sonido    Cuantas voces, y nueve bytes de cada una
+L 0x70B0 carga_voz    Una
+L 0x70C1 limpia_voz    El resto a cero
+L 0x70C8 peticion_atendida    80: nada
+L 0x70CE toca_voz    Un cuadro de una voz
+L 0x70F8 con_nota    El tono de este cuadro
+L 0x710D palabra_menos_uno    HL = la entrada A de una tabla que empieza en 1
+L 0x7118 con_vibrato    Suma lo que diga la lista de vibrato
+L 0x7123 desliza    La parte que toca de la diferencia entre las dos notas
+L 0x7134 desliza_cuanto    Diferencia por cuadros, entre lo que dura
+L 0x714F desliza_pon    El periodo de ahora
+L 0x715F volumen    Fijo, o el de una lista
+L 0x716F volumen_de_lista    La lista
+L 0x717A al_psg    El periodo
+L 0x71A3 pon_volumen    Y el volumen
+D 0x71B3 0x71B7 reg_periodo_bajo  Registro del PSG de cada voz: 0, 2, 4 y el 6 del ruido
+D 0x71B7 0x71BB reg_periodo_alto  1, 3, 5 y 6
+D 0x71BB 0x71BF reg_volumen  8, 9 y 10; el ruido suena por el canal C
+L 0x71BF lista_vuelve    Desde el principio de la lista
+L 0x71C2 lee_lista_volumen    Dos valores por byte
+L 0x71E2 lista_se_calla    2: en silencio
+L 0x71E6 suma_volumen    El de la voz menos quince mas este
+L 0x71F1 volumen_cero    Mudo
+L 0x71F2 volumen_listo    Lo guarda
+L 0x71F6 vibrato_vuelve    Desde el principio
+L 0x71F9 lee_vibrato    Dos valores por byte
+L 0x721A resto_vibrato    Restos: nadie llega
+L 0x721D suma_vibrato    Lo que se resta al periodo
+L 0x722F lee_partitura    La nota o la orden que viene
+L 0x724D saca_periodo    De la tabla de notas
+L 0x727C sigue_duracion    La duracion
+L 0x727E pon_duracion    Por el compas
+L 0x728D empieza_nota    Las listas, desde el principio
+L 0x72A2 periodo_crudo    Dos bytes
+L 0x72BC misma_duracion    Si lo que viene es otra nota, dura como la anterior
+L 0x72C3 orden    De E0 a ED
+L 0x72D6 orden_hecha    El byte siguiente
+D 0x72DA 0x72F6 tabla_ordenes  Las catorce ordenes
+F 0x72DA w7
+L 0x72F6 orden_E0    El compas
+L 0x72FB orden_E1    El volumen
+L 0x7300 orden_E3    Pone el ruido en el canal C
+L 0x7307 orden_E4    La lista de volumen
+L 0x730C orden_ED    La lista de vibrato
+L 0x7311 orden_E5    Salta
+L 0x7317 orden_E6    A deslizar
+L 0x731D orden_E7    Sin deslizar
+L 0x7323 orden_E8    Periodos en crudo
+L 0x7329 orden_E9    Notas
+L 0x732F orden_E2    Fin de la voz
+L 0x7341 orden_EA    Llama a otro trozo
+L 0x735C orden_EB    Vuelve
+L 0x736F orden_EC    Repite: que cuenta, cuantas veces y donde
+L 0x737F repite_cuenta    Una menos
+L 0x7387 mezclador    El registro 7 con C
+L 0x7390 registro_de_voz    C, el registro que toca al canal
+L 0x739B calla_canal    Volumen cero. No la llama nadie
+L 0x73A4 escribe_psg    E al registro A, si la voz no esta callada
+L 0x73AE silencio    Las cinco fichas a cero
+L 0x73BB calla_psg    Tres volumenes a cero
+L 0x73BF calla_uno    Uno
+L 0x73CA calla_psg_vieja    Lo mismo que 0x73BB. No la llama nadie
+L 0x73CE calla_uno_vieja    Uno
+D 0x73D9 0x73DD bytes_sn76489  9F BF DF FF, que es como se calla el chip de sonido SN76489 de los ordenadores y maquinas de Sega; un MSX no lo tiene. No los lee nadie
+D 0x73DD 0x746F notas  Los periodos: la 0 es silencio y luego 72 notas, seis octavas desde el do mas grave
+F 0x73DD w1,w12
+L 0x746F multiplica    HL = H x E
+L 0x7474 multiplica_bit    Ocho bits
+L 0x7478 multiplica_sigue    El siguiente
+L 0x747B divide    HL / E, a A
+L 0x747D divide_bit    Ocho bits
+D 0x662A 0x663A tabla_guardia_der  La espada de quien se cubre, a la derecha: por golpe parado y paso
+F 0x662A w2
+D 0x663A 0x6646 guardia_der_men_0  Vuelta o no, dibujo, pareja de sprites; y dos sprites: linea, columna, dibujo y color
+F 0x663A 1,w1,1,4
+D 0x6646 0x6652 guardia_der_men_1  Vuelta o no, dibujo, pareja de sprites; y dos sprites: linea, columna, dibujo y color
+F 0x6646 1,w1,1,4
+D 0x6652 0x665E guardia_der_do_0  Vuelta o no, dibujo, pareja de sprites; y dos sprites: linea, columna, dibujo y color
+F 0x6652 1,w1,1,4
+D 0x665E 0x666A guardia_der_do_1  Vuelta o no, dibujo, pareja de sprites; y dos sprites: linea, columna, dibujo y color
+F 0x665E 1,w1,1,4
+D 0x666A 0x6676 guardia_der_kote_0  Vuelta o no, dibujo, pareja de sprites; y dos sprites: linea, columna, dibujo y color
+F 0x666A 1,w1,1,4
+D 0x6676 0x6682 guardia_der_kote_1  Vuelta o no, dibujo, pareja de sprites; y dos sprites: linea, columna, dibujo y color
+F 0x6676 1,w1,1,4
+D 0x6682 0x668E guardia_der_tsuki_0  Vuelta o no, dibujo, pareja de sprites; y dos sprites: linea, columna, dibujo y color
+F 0x6682 1,w1,1,4
+D 0x668E 0x669A guardia_der_tsuki_1  Vuelta o no, dibujo, pareja de sprites; y dos sprites: linea, columna, dibujo y color
+F 0x668E 1,w1,1,4
+D 0x669A 0x66AA tabla_guardia_izq  Lo mismo a la izquierda
+F 0x669A w2
+D 0x66AA 0x66B6 guardia_izq_men_0  Como las de la derecha
+F 0x66AA 1,w1,1,4
+D 0x66B6 0x66C2 guardia_izq_men_1  Como las de la derecha
+F 0x66B6 1,w1,1,4
+D 0x66C2 0x66CE guardia_izq_do_0  Como las de la derecha
+F 0x66C2 1,w1,1,4
+D 0x66CE 0x66DA guardia_izq_do_1  Como las de la derecha
+F 0x66CE 1,w1,1,4
+D 0x66DA 0x66E6 guardia_izq_kote_0  Como las de la derecha
+F 0x66DA 1,w1,1,4
+D 0x66E6 0x66F2 guardia_izq_kote_1  Como las de la derecha
+F 0x66E6 1,w1,1,4
+D 0x66F2 0x66FE guardia_izq_tsuki_0  Como las de la derecha
+F 0x66F2 1,w1,1,4
+D 0x66FE 0x670A guardia_izq_tsuki_1  Como las de la derecha
+F 0x66FE 1,w1,1,4
+D 0x670A 0x670E sprite_fuera  Lo que se escribe del sprite que se sale: nada
+F 0x670A 16
+D 0x670E 0x6712 avance_der  Columnas que avanza cada golpe del de la derecha: men 2, do 2, kote 1 y tsuki 3
+F 0x670E 16
+D 0x6712 0x6716 avance_izq  Y del de la izquierda: 1, 1, 0 y 2
+F 0x6712 16
+D 0x6716 0x6722 tabla_gritos  Men, do, kote, tsuki, sore made y hajime
+F 0x6716 w6
+D 0x6722 0x6752 tabla_figuras_izq  Que figura toca: doce posturas de dos pasos, a la izquierda
+F 0x6722 w2
+D 0x6752 0x6772 tabla_figuras_a_oscuras  Las ocho posturas de la silueta
+F 0x6752 w2
+D 0x6772 0x67A6 tabla_figuras_der  Trece posturas a la derecha; la 13, la chica del jugador, no la pide nadie
+F 0x6772 w2
+D 0x67A6 0x67DA tabla_espadas_der  La espada de cada postura y paso, a la derecha
+F 0x67A6 w2
+D 0x67DA 0x680A tabla_espadas_izq  Y a la izquierda
+F 0x67DA w2
+D 0x680A 0x6813 espada_der_de_frente_0  Dos sprites: linea, columna, dibujo y color
+F 0x680A 1,4
+D 0x6813 0x681C espada_der_entra_0  Dos sprites: linea, columna, dibujo y color
+F 0x6813 1,4
+D 0x681C 0x6825 espada_der_entra_1  Dos sprites: linea, columna, dibujo y color
+F 0x681C 1,4
+D 0x6825 0x682E espada_der_saluda_0  Dos sprites: linea, columna, dibujo y color
+F 0x6825 1,4
+D 0x682E 0x6837 espada_der_saluda_1  Dos sprites: linea, columna, dibujo y color
+F 0x682E 1,4
+D 0x6837 0x6840 espada_der_en_guardia_0  Dos sprites: linea, columna, dibujo y color
+F 0x6837 1,4
+D 0x6840 0x6849 espada_der_en_guardia_1  Dos sprites: linea, columna, dibujo y color
+F 0x6840 1,4
+D 0x6849 0x6856 espada_der_men_0  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x6849 1,1,w1,1,4
+D 0x6856 0x6863 espada_der_men_1  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x6856 1,1,w1,1,4
+D 0x6863 0x6870 espada_der_do_0  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x6863 1,1,w1,1,4
+D 0x6870 0x687D espada_der_do_1  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x6870 1,1,w1,1,4
+D 0x687D 0x688A espada_der_kote_0  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x687D 1,1,w1,1,4
+D 0x688A 0x6897 espada_der_kote_1  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x688A 1,1,w1,1,4
+D 0x6897 0x68A4 espada_der_tsuki_1  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x6897 1,1,w1,1,4
+D 0x68A4 0x68AD espada_der_se_va_0  Dos sprites: linea, columna, dibujo y color
+F 0x68A4 1,4
+D 0x68AD 0x68B6 espada_der_se_va_1  Dos sprites: linea, columna, dibujo y color
+F 0x68AD 1,4
+D 0x68B6 0x68BF espada_der_se_va_ganando_0  Dos sprites: linea, columna, dibujo y color
+F 0x68B6 1,4
+D 0x68BF 0x68C8 espada_der_se_va_ganando_1  Dos sprites: linea, columna, dibujo y color
+F 0x68BF 1,4
+D 0x68C8 0x68D1 espada_izq_saluda_0  Dos sprites: linea, columna, dibujo y color
+F 0x68C8 1,4
+D 0x68D1 0x68DA espada_izq_saluda_1  Dos sprites: linea, columna, dibujo y color
+F 0x68D1 1,4
+D 0x68DA 0x68E3 espada_izq_en_guardia_0  Dos sprites: linea, columna, dibujo y color
+F 0x68DA 1,4
+D 0x68E3 0x68EC espada_izq_en_guardia_1  Dos sprites: linea, columna, dibujo y color
+F 0x68E3 1,4
+D 0x68EC 0x68F9 espada_izq_men_0  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x68EC 1,1,w1,1,4
+D 0x68F9 0x6906 espada_izq_men_1  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x68F9 1,1,w1,1,4
+D 0x6906 0x6913 espada_izq_do_0  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x6906 1,1,w1,1,4
+D 0x6913 0x6920 espada_izq_do_1  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x6913 1,1,w1,1,4
+D 0x6920 0x692D espada_izq_kote_0  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x6920 1,1,w1,1,4
+D 0x692D 0x693A espada_izq_kote_1  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x692D 1,1,w1,1,4
+D 0x693A 0x6947 espada_izq_tsuki_1  Hay que subir el dibujo: vuelto o no, direccion y pareja; y dos sprites
+F 0x693A 1,1,w1,1,4
+D 0x6947 0x6950 espada_izq_se_va_0  Dos sprites: linea, columna, dibujo y color
+F 0x6947 1,4
+D 0x6950 0x6959 espada_izq_se_va_1  Dos sprites: linea, columna, dibujo y color
+F 0x6950 1,4
+D 0x6959 0x696E grito_men  Bocadillo de tres filas de siete: メーン!
+F 0x6959 7
+D 0x696E 0x6983 grito_do  Bocadillo de tres filas de siete: ドーウ!
+F 0x696E 7
+D 0x6983 0x6998 grito_kote  Bocadillo de tres filas de siete: コテ!
+F 0x6983 7
+D 0x6998 0x69AD grito_tsuki  Bocadillo de tres filas de siete: ツキ!
+F 0x6998 7
+D 0x69AD 0x69C2 grito_sore_made  Bocadillo de tres filas de siete: それまでっ
+F 0x69AD 7
+D 0x69C2 0x69D7 grito_hajime  Bocadillo de tres filas de siete: はじめっ
+F 0x69C2 7
+D 0x69D7 0x69DB colores_final_a_oscuras  Por los que pasa el rotulo del ganador, sobre negro
+F 0x69D7 16
+D 0x69DB 0x69DF colores_final  Lo mismo, sobre gris
+F 0x69DB 16
+D 0x6C38 0x6C40 tabla_cualquier_golpe  A nueve columnas: do, tsuki, kote o men
+F 0x6C38 w4
+D 0x6C40 0x6C56 tabla_ataque  Que rutina decide el ataque, segun la dureza: de 0 a 9 la misma y la 10 aparte
+F 0x6C40 w11
+D 0x6C56 0x6C61 se_da_cuenta  De cada 32 golpes, en cuantos intenta cubrirse, por dureza: 20, 20, 20, 25, 25, 25, 25, 25, 30, 30 y 30
+F 0x6C56 11
+D 0x6C61 0x6C6C se_anima  De cada 32 veces que puede atacar, en cuantas ataca: 16, 19, 19, 21, 23, 24, 26, 26, 29, 31 y 31
+F 0x6C61 11
+D 0x6C6C 0x6C82 tabla_parada  Que rutina decide la parada: la misma para las once durezas
+F 0x6C6C w11
+D 0x6C82 0x6C8D acierta  De cada 32 veces que se cubre, en cuantas acierta el golpe: 19, 19, 19, 23, 23, 23, 26, 26, 26, 29 y 31
+F 0x6C82 11
+D 0x6E4D 0x6E65 nombres_sega  Tres filas de ocho caracteres
+F 0x6E4D 8
+D 0x6E65 0x6EC5 colores_sega  La tira de colores que corre por las letras
+F 0x6E65 8
+D 0x6EC5 0x6F85 dibujos_sega  SEGA y la marca registrada
+F 0x6EC5 8
+D 0x9882 0x9942 fichas_de_figura  Ancho en caracteres y donde estan los nombres: primero las de la derecha, luego las de la izquierda y las de la silueta
+F 0x9882 1,w1,1,w1
+D 0x82BC 0x82C4 tabla_recibe_der  La figura del de la derecha al recibir cada golpe
+F 0x82BC w4
+D 0x82C4 0x82D0 fichas_recibe_der  Ancho y nombres
+F 0x82C4 1,w1
+D 0x82D0 0x82D8 tabla_recibe_izq  La del de la izquierda
+F 0x82D0 w4
+D 0x82D8 0x82E4 fichas_recibe_izq  Ancho y nombres
+F 0x82D8 1,w1
+D 0x9942 0x9954 figura_der_entra_0  Seis filas de 3
+F 0x9942 3
+D 0x9954 0x996C figura_der_entra_1  Seis filas de 4
+F 0x9954 4
+D 0x99C0 0x99D2 figura_der_saluda_0  Seis filas de 3
+F 0x99C0 3
+D 0x99D2 0x99E4 figura_der_saluda_1  Seis filas de 3
+F 0x99D2 3
+D 0x99E4 0x99F6 figura_der_en_guardia_0  Seis filas de 3
+F 0x99E4 3
+D 0x99F6 0x9A0E figura_der_en_guardia_1  Seis filas de 4
+F 0x99F6 4
+D 0x9A38 0x9A4A figura_der_men_0  Seis filas de 3
+F 0x9A38 3
+D 0x9A4A 0x9A62 figura_der_men_1  Seis filas de 4
+F 0x9A4A 4
+D 0x9A62 0x9A74 figura_der_do_0  Seis filas de 3
+F 0x9A62 3
+D 0x9A74 0x9A8C figura_der_do_1  Seis filas de 4
+F 0x9A74 4
+D 0x9A0E 0x9A20 figura_der_kote_0  Seis filas de 3
+F 0x9A0E 3
+D 0x9A8C 0x9AA4 figura_der_kote_1  Seis filas de 4
+F 0x9A8C 4
+D 0x9A20 0x9A38 figura_der_tsuki_1  Seis filas de 4
+F 0x9A20 4
+D 0x996C 0x997E figura_der_se_va_0  Seis filas de 3
+F 0x996C 3
+D 0x997E 0x9996 figura_der_se_va_1  Seis filas de 4
+F 0x997E 4
+D 0x9996 0x99A8 figura_der_se_va_ganando_0  Seis filas de 3
+F 0x9996 3
+D 0x99A8 0x99C0 figura_der_se_va_ganando_1  Seis filas de 4
+F 0x99A8 4
+D 0x9AA4 0x9AB6 figura_der_de_frente_0  Seis filas de 3
+F 0x9AA4 3
+D 0x9AB6 0x9AC8 figura_der_sin_casco_0  Seis filas de 3
+F 0x9AB6 3
+D 0x9AC8 0x9ADA figura_der_sin_casco_1  Seis filas de 3
+F 0x9AC8 3
+D 0x9ADA 0x9AEC figura_der_chica_0  Seis filas de 3
+F 0x9ADA 3
+D 0x9AEC 0x9AFE figura_der_chica_1  Seis filas de 3
+F 0x9AEC 3
+D 0x9AFE 0x9B10 figura_izq_entra_0  Seis filas de 3
+F 0x9AFE 3
+D 0x9B10 0x9B28 figura_izq_entra_1  Seis filas de 4
+F 0x9B10 4
+D 0x9B52 0x9B64 figura_izq_saluda_0  Seis filas de 3
+F 0x9B52 3
+D 0x9B64 0x9B76 figura_izq_saluda_1  Seis filas de 3
+F 0x9B64 3
+D 0x9B76 0x9B88 figura_izq_en_guardia_0  Seis filas de 3
+F 0x9B76 3
+D 0x9B88 0x9BA0 figura_izq_en_guardia_1  Seis filas de 4
+F 0x9B88 4
+D 0x9BCA 0x9BDC figura_izq_men_0  Seis filas de 3
+F 0x9BCA 3
+D 0x9BDC 0x9BF4 figura_izq_men_1  Seis filas de 4
+F 0x9BDC 4
+D 0x9BF4 0x9C06 figura_izq_do_0  Seis filas de 3
+F 0x9BF4 3
+D 0x9C06 0x9C1E figura_izq_do_1  Seis filas de 4
+F 0x9C06 4
+D 0x9BA0 0x9BB2 figura_izq_kote_0  Seis filas de 3
+F 0x9BA0 3
+D 0x9C1E 0x9C36 figura_izq_kote_1  Seis filas de 4
+F 0x9C1E 4
+D 0x9BB2 0x9BCA figura_izq_tsuki_1  Seis filas de 4
+F 0x9BB2 4
+D 0x9B28 0x9B3A figura_izq_se_va_0  Seis filas de 3
+F 0x9B28 3
+D 0x9B3A 0x9B52 figura_izq_se_va_1  Seis filas de 4
+F 0x9B3A 4
+D 0x9C36 0x9C48 figura_izq_de_frente_0  Seis filas de 3
+F 0x9C36 3
+D 0x9C48 0x9C5A figura_izq_sin_casco_0  Seis filas de 3
+F 0x9C48 3
+D 0x9C5A 0x9C6C figura_izq_sin_casco_1  Seis filas de 3
+F 0x9C5A 3
+D 0x9C6C 0x9C7E figura_izq_chica_0  Seis filas de 3
+F 0x9C6C 3
+D 0x9C7E 0x9C90 figura_izq_chica_1  Seis filas de 3
+F 0x9C7E 3
+D 0x9C90 0x9CA2 figura_oscuras_entra_0  Seis filas de 3
+F 0x9C90 3
+D 0x9CA2 0x9CBA figura_oscuras_entra_1  Seis filas de 4
+F 0x9CA2 4
+D 0x9D0E 0x9D20 figura_oscuras_saluda_0  Seis filas de 3
+F 0x9D0E 3
+D 0x9D20 0x9D32 figura_oscuras_saluda_1  Seis filas de 3
+F 0x9D20 3
+D 0x9CBA 0x9CCC figura_oscuras_en_guardia_0  Seis filas de 3
+F 0x9CBA 3
+D 0x9CCC 0x9CE4 figura_oscuras_en_guardia_1  Seis filas de 4
+F 0x9CCC 4
+D 0x9CE4 0x9CF6 figura_oscuras_men_0  Seis filas de 3
+F 0x9CE4 3
+D 0x9CF6 0x9D0E figura_oscuras_men_1  Seis filas de 4
+F 0x9CF6 4
+D 0x9D32 0x9D44 figura_oscuras_do_0  Seis filas de 3
+F 0x9D32 3
+D 0x9D44 0x9D5C figura_oscuras_do_1  Seis filas de 4
+F 0x9D44 4
+D 0x9D5C 0x9D6E figura_oscuras_kote_0  Seis filas de 3
+F 0x9D5C 3
+D 0x9D6E 0x9D86 figura_oscuras_kote_1  Seis filas de 4
+F 0x9D6E 4
+D 0x9D86 0x9D9E figura_oscuras_tsuki_1  Seis filas de 4
+F 0x9D86 4
+D 0xB408 0xB420 figura_der_recibe_men  Seis filas de 4
+F 0xB408 4
+D 0xB468 0xB480 figura_izq_recibe_men  Seis filas de 4
+F 0xB468 4
+D 0xB3D8 0xB3F0 figura_der_recibe_do  Seis filas de 4
+F 0xB3D8 4
+D 0xB438 0xB450 figura_izq_recibe_do  Seis filas de 4
+F 0xB438 4
+D 0xB3C0 0xB3D8 figura_der_recibe_kote  Seis filas de 4
+F 0xB3C0 4
+D 0xB420 0xB438 figura_izq_recibe_kote  Seis filas de 4
+F 0xB420 4
+D 0xB3F0 0xB408 figura_der_recibe_tsuki  Seis filas de 4
+F 0xB3F0 4
+D 0xB450 0xB468 figura_izq_recibe_tsuki  Seis filas de 4
+F 0xB450 4
+D 0x82E4 0x82F4 tabla_espada_recibe_der  La espada mientras recibe, por golpe y paso
+F 0x82E4 w2
+D 0x82F4 0x8300 espada_recibe_der_men_0  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x82F4 1,w1,1,4
+D 0x8300 0x830C espada_recibe_der_do_0  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x8300 1,w1,1,4
+D 0x830C 0x8318 espada_recibe_der_tsuki_0  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x830C 1,w1,1,4
+D 0x8318 0x8324 espada_recibe_der_kote_0  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x8318 1,w1,1,4
+D 0x8324 0x8330 espada_recibe_der_kote_1  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x8324 1,w1,1,4
+D 0x8330 0x8340 tabla_espada_recibe_izq  La espada mientras recibe, por golpe y paso
+F 0x8330 w2
+D 0x8340 0x834C espada_recibe_izq_men_0  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x8340 1,w1,1,4
+D 0x834C 0x8358 espada_recibe_izq_do_0  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x834C 1,w1,1,4
+D 0x8358 0x8364 espada_recibe_izq_tsuki_0  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x8358 1,w1,1,4
+D 0x8364 0x8370 espada_recibe_izq_kote_1  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x8364 1,w1,1,4
+D 0x8370 0x837C espada_recibe_izq_kote_0  Vuelta o no, dibujo, pareja; y dos sprites
+F 0x8370 1,w1,1,4
+D 0x837C 0x8384 tabla_por  Los dibujos de x2, x3, x5 y x10
+F 0x837C w4
+D 0x8384 0x838E tabla_carteles  Y los de 100, 200, 300, 500 y 1000
+F 0x8384 w5
+D 0x838E 0x8392 bandera_izq_arriba  Un sprite: linea, columna, dibujo y color
+F 0x838E 16
+D 0x8392 0x8396 palo_izq_arriba  Un sprite: linea, columna, dibujo y color
+F 0x8392 16
+D 0x8396 0x839A bandera_der_arriba  Un sprite: linea, columna, dibujo y color
+F 0x8396 16
+D 0x839A 0x839E palo_der_arriba  Un sprite: linea, columna, dibujo y color
+F 0x839A 16
+D 0x839E 0x83A2 cansa  Lo que cuesta fallar: men 3, do 2, kote 1 y tsuki 4
+F 0x839E 16
+D 0x83A2 0x83A6 duele  Lo que quita acertar: men 25, do 20, kote 15 y tsuki 30
+F 0x83A2 16
+D 0x83A6 0x83AA sprite_cartel  Los puntos, debajo de los pies
+F 0x83A6 16
+D 0x83AA 0x83B2 sprites_cartel_por  Los puntos y el multiplicador
+F 0x83AA 4
+D 0x83B2 0x83BA tabla_puntos  Los puntos de cada golpe
+F 0x83B2 w4
+D 0x83BA 0x83BD puntos_men  Que cartel y cuanto suma, en BCD y decenas: 500
+F 0x83BA 1,w1
+D 0x83BD 0x83C0 puntos_do  Que cartel y cuanto suma, en BCD y decenas: 500
+F 0x83BD 1,w1
+D 0x83C0 0x83C3 puntos_kote  Que cartel y cuanto suma, en BCD y decenas: 300
+F 0x83C0 1,w1
+D 0x83C3 0x83C6 puntos_tsuki  Que cartel y cuanto suma, en BCD y decenas: 1000
+F 0x83C3 1,w1
+D 0x83C6 0x83CE tabla_puntos_parada  Los puntos de parar cada golpe
+F 0x83C6 w4
+D 0x83CE 0x83D1 puntos_parar_men  Cartel y suma: 200
+F 0x83CE 1,w1
+D 0x83D1 0x83D4 puntos_parar_do  Cartel y suma: 200
+F 0x83D1 1,w1
+D 0x83D4 0x83D7 puntos_parar_kote  Cartel y suma: 300
+F 0x83D4 1,w1
+D 0x83D7 0x83DA puntos_parar_tsuki  Cartel y suma: 100
+F 0x83D7 1,w1
+D 0x83DA 0x83E2 sprites_estrella  Dos sprites sobre la cabeza
+F 0x83DA 4
+D 0x83E2 0x83F7 sin_bocadillo  Lo que hay detras: dos filas de pared y una de suelo
+F 0x83E2 7
+D 0x876A 0x876E tabla_perro  Sus dos dibujos
+F 0x876A w2
+D 0x876E 0x8771 ficha_perro_0  Vuelto o no, y donde esta
+F 0x876E 1,w1
+D 0x8771 0x8774 ficha_perro_1  Vuelto o no, y donde esta
+F 0x8771 1,w1
+D 0x8774 0x8778 tabla_perro_vuelto  Sus dos dibujos
+F 0x8774 w2
+D 0x8778 0x877B ficha_perro_vuelto_0  Vuelto o no, y donde esta
+F 0x8778 1,w1
+D 0x877B 0x877E ficha_perro_vuelto_1  Vuelto o no, y donde esta
+F 0x877B 1,w1
+D 0x877E 0x8782 tabla_gato  Sus dos dibujos
+F 0x877E w2
+D 0x8782 0x8785 ficha_gato_0  Vuelto o no, y donde esta
+F 0x8782 1,w1
+D 0x8785 0x8788 ficha_gato_1  Vuelto o no, y donde esta
+F 0x8785 1,w1
+D 0x8788 0x878C tabla_gato_vuelto  Sus dos dibujos
+F 0x8788 w2
+D 0x878C 0x878F ficha_gato_vuelto_0  Vuelto o no, y donde esta
+F 0x878C 1,w1
+D 0x878F 0x8792 ficha_gato_vuelto_1  Vuelto o no, y donde esta
+F 0x878F 1,w1
+D 0x8792 0x8796 tabla_raton  Sus dos dibujos
+F 0x8792 w2
+D 0x8796 0x8799 ficha_raton_0  Vuelto o no, y donde esta
+F 0x8796 1,w1
+D 0x8799 0x879C ficha_raton_1  Vuelto o no, y donde esta
+F 0x8799 1,w1
+D 0x879C 0x87A0 tabla_raton_vuelto  Sus dos dibujos
+F 0x879C w2
+D 0x87A0 0x87A3 ficha_raton_vuelto_0  Vuelto o no, y donde esta
+F 0x87A0 1,w1
+D 0x87A3 0x87A6 ficha_raton_vuelto_1  Vuelto o no, y donde esta
+F 0x87A3 1,w1
+D 0x87A6 0x87AE sprites_perro  Dos sprites: linea, columna, dibujo y color
+F 0x87A6 4
+D 0x87AE 0x87B6 sprites_perro_por_la_derecha  Dos sprites: linea, columna, dibujo y color
+F 0x87AE 4
+D 0x87B6 0x87BE sprites_gato  Dos sprites: linea, columna, dibujo y color
+F 0x87B6 4
+D 0x87BE 0x87C6 sprites_gato_por_la_derecha  Dos sprites: linea, columna, dibujo y color
+F 0x87BE 4
+D 0x87C6 0x87CE sprites_raton  Dos sprites: linea, columna, dibujo y color
+F 0x87C6 4
+D 0x87CE 0x87D6 sprites_raton_por_la_derecha  Dos sprites: linea, columna, dibujo y color
+F 0x87CE 4
+D 0x87D6 0x8955 letras  48 caracteres: cifras, signos y letras. 0x45D2 copia tambien los de las clases de combate, corridos un byte
+F 0x87D6 8
+D 0x8955 0x89F4 dibujos_clases  団体戦 (por equipos) y 個人戦 (individual)
+F 0x8955 8
+D 0x89F4 0x8A3C dibujos_barra  La barra de energia, de vacia a llena
+F 0x89F4 8
+D 0x8A3C 0x8A5B kanji_tai  大, cuatro caracteres; el ultimo byte es el primero del siguiente
+F 0x8A3C 8
+D 0x8A5B 0x8A7A kanji_shou  将, cuatro caracteres; el ultimo byte es el primero del siguiente
+F 0x8A5B 8
+D 0x8A7A 0x8A9A kanji_fuku  副, cuatro caracteres
+F 0x8A7A 8
+D 0x8A9A 0x8AB9 kanji_chuu  中, cuatro caracteres; el ultimo byte es el primero del siguiente
+F 0x8A9A 8
+D 0x8AB9 0x8AD8 kanji_ken  堅, cuatro caracteres; el ultimo byte es el primero del siguiente
+F 0x8AB9 8
+D 0x8AD8 0x8AF7 kanji_ji  次, cuatro caracteres; el ultimo byte es el primero del siguiente
+F 0x8AD8 8
+D 0x8AF7 0x8B17 kanji_hou  鋒, cuatro caracteres
+F 0x8AF7 8
+D 0x8B17 0x8B36 kanji_sen  先, cuatro caracteres; el ultimo byte es el primero del siguiente
+F 0x8B17 8
+D 0x8B36 0x8B5D nombres_vencedor_der  勝負あり!!, tres filas de trece, cuando el que gana esta a la izquierda
+F 0x8B36 13
+D 0x8B5D 0x8B84 nombres_vencedor_izq  Lo mismo con los caracteres del otro lado
+F 0x8B5D 13
+D 0x8B84 0x8C8C dibujos_vencedor  33 caracteres
+F 0x8B84 8
+D 0x8C8C 0x8D03 dibujos_pared  Con repeticiones: 24 caracteres
+F 0x8C8C 16
+D 0x8D03 0x8D36 colores_pared  Con repeticiones
+F 0x8D03 16
+D 0x8D36 0x8E7E dibujos_bocadillo  41 caracteres: el borde y las palabras
+F 0x8D36 8
+D 0x8E7E 0x8EA4 colores_bocadillo  Con repeticiones
+F 0x8E7E 16
+D 0x8EA4 0x8EE4 publico_quieto  Dos filas de 32
+F 0x8EA4 32
+D 0x8EE4 0x8F24 publico_salta_1  Cuando se va el perdedor
+F 0x8EE4 32
+D 0x8F24 0x8F64 publico_salta_2  El otro dibujo
+F 0x8F24 32
+D 0x8F64 0x90EC dibujos_publico  49 caracteres
+F 0x8F64 8
+D 0x90EC 0x91D4 colores_publico  Con repeticiones
+F 0x90EC 16
+D 0x91D4 0x91E3 nombres_juez_quieto  Cinco filas de tres
+F 0x91D4 3
+D 0x91E3 0x91F2 nombres_juez_derecha  Cinco filas de tres
+F 0x91E3 3
+D 0x91F2 0x9201 nombres_juez_izquierda  Cinco filas de tres
+F 0x91F2 3
+D 0x9201 0x9210 nombres_juez_a_oscuras  Cinco filas de tres
+F 0x9201 3
+D 0x9210 0x9230 dibujos_juez_cabeza  Cuatro caracteres
+F 0x9210 8
+D 0x9230 0x9288 dibujos_juez  Once caracteres, que se copian tambien vueltos
+F 0x9230 8
+D 0x9288 0x92A0 dibujos_juez_piernas  Tres caracteres
+F 0x9288 8
+D 0x92A0 0x934E colores_juez  Con repeticiones
+F 0x92A0 16
+D 0x934E 0x938F nombres_titulo_1  チャンピオン, cinco filas de trece
+F 0x934E 13
+D 0x938F 0x9416 nombres_titulo_2  剣道, nueve filas de quince
+F 0x938F 15
+D 0x9416 0x9882 dibujos_titulo_letras  Con repeticiones: 183 caracteres
+F 0x9416 16
+D 0x9D9E 0xA0A6 dibujos_luchador_der  97 caracteres
+F 0x9D9E 8
+D 0xA0A6 0xA386 dibujos_luchador_izq  92 caracteres
+F 0xA0A6 8
+D 0xA386 0xA573 colores_luchador_der  Con repeticiones; la E es el suelo
+F 0xA386 16
+D 0xA573 0xA75F colores_luchador_izq  Con repeticiones; la F es la ropa
+F 0xA573 16
+D 0xA75F 0xA86F dibujos_se_va_izq  34 caracteres: el que se marcha
+F 0xA75F 8
+D 0xA86F 0xA910 colores_se_va_izq  Con repeticiones
+F 0xA86F 16
+D 0xA910 0xAA28 dibujos_se_va_der_2  35 caracteres: el ganador al marcharse
+F 0xA910 8
+D 0xAA28 0xAB70 colores_se_va_der  Con repeticiones
+F 0xAA28 16
+D 0xAB70 0xAB8C colores_chica_der  Con repeticiones: los del segundo peinado cuando es el de la derecha
+F 0xAB70 16
+D 0xAB8C 0xACFC dibujos_sin_casco  46 caracteres: de frente, con casco y sin el
+F 0xAB8C 8
+D 0xACFC 0xAD86 colores_sin_casco  Con repeticiones
+F 0xACFC 16
+D 0xAD86 0xAE06 colores_sin_casco_rival  Con repeticiones; la F es la ropa del rival
+F 0xAD86 16
+D 0xAE06 0xB14E dibujos_silueta  105 caracteres: el rival a oscuras
+F 0xAE06 8
+D 0xB22C 0xB2BC dibujos_men  18 caracteres: los brazos arriba
+F 0xB22C 8
+D 0xB2BC 0xB310 colores_men  Con repeticiones
+F 0xB2BC 16
+D 0xB310 0xB338 colores_men_der  Con repeticiones: el resto, a la derecha
+F 0xB310 16
+D 0xB338 0xB3C0 dibujos_men_silueta  17 caracteres
+F 0xB338 8
+D 0xB480 0xB658 dibujos_recibe  59 caracteres: el que recibe un golpe
+F 0xB480 8
+D 0xB658 0xB772 colores_recibe  Con repeticiones
+F 0xB658 16
+D 0xB772 0xB815 colores_recibe_der  Con repeticiones: el resto, a la derecha
+F 0xB772 16
+D 0xB815 0xB855 sprites_banderas  El palo y el pano
+F 0xB815 16
+D 0xB855 0xB8B5 sprites_varios  El liston y la estrella
+F 0xB855 16
+D 0xB8B5 0xBB75 sprites_espada  22 trozos de espada
+F 0xB8B5 16
+D 0xBB75 0xBD4B sprites_espada_por_pasos  Las que se suben a los sprites 98 a A4 segun la postura
+F 0xBB75 16
+D 0xBD4B 0xBD66 cartel_x2  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBD4B 16
+D 0xBD66 0xBD81 cartel_x3  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBD66 16
+D 0xBD81 0xBD9C cartel_x5  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBD81 16
+D 0xBD9C 0xBDB7 cartel_x10  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBD9C 16
+D 0xBDB7 0xBDD2 cartel_100  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBDB7 16
+D 0xBDD2 0xBDED cartel_200  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBDD2 16
+D 0xBDED 0xBE08 cartel_300  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBDED 16
+D 0xBE08 0xBE23 cartel_500  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBE08 16
+D 0xBE23 0xBE43 cartel_1000  Un sprite; se copian 32 bytes y los cinco ultimos son del siguiente
+F 0xBE23 16
+D 0xBE43 0xBE63 sprite_espada_final  La espada de quien se quita el casco
+F 0xBE43 16
+D 0xBE63 0xBEA3 sprites_perro_1  La silueta y los rasgos
+F 0xBE63 16
+D 0xBEA3 0xBEE3 sprites_perro_2  La silueta y los rasgos
+F 0xBEA3 16
+D 0xBEE3 0xBF23 sprites_gato_1  La silueta y los rasgos
+F 0xBEE3 16
+D 0xBF23 0xBF63 sprites_gato_2  La silueta y los rasgos
+F 0xBF23 16
+D 0xBF63 0xBFA3 sprites_raton_1  La silueta y los rasgos
+F 0xBF63 16
+D 0xBFA3 0xBFE3 sprites_raton_2  La silueta y los rasgos
+F 0xBFA3 16
+D 0xBFE3 0xC000 relleno  29 bytes a FF
+F 0xBFE3 16
+D 0xB14E 0xB185 textos_titulo  Los tres del titulo: cuantos, y de cada uno donde, cuantas letras y las letras
+F 0xB14E 1,w1,1,17,w1,1,17,w1,1,11
+D 0xB185 0xB1F1 textos_un_jugador  Los del menu de un jugador: cuantos, y de cada uno donde, cuantas letras y las letras
+F 0xB185 1,w1,1,13,w1,1,12,w1,1,9,w1,1,7,w1,1,7,w1,1,7,w1,1,7,w1,1,7,w1,1,11
+D 0xB1F1 0xB210 textos_dos_jugadores  Los del menu de dos: cuantos, y de cada uno donde, cuantas letras y las letras
+F 0xB1F1 1,w1,1,13,w1,1,11
+D 0xB210 0xB21C nombres_individual  個人戦, dos filas de seis
+F 0xB210 6
+D 0xB21C 0xB22C nombres_equipos  団体戦 y la flecha, dos filas de ocho
+F 0xB21C 8
+D 0x748E 0x74AA ficha_81_combate  Sonido 81, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x748E 1,2,1,w1,4
+D 0x75FC 0x7618 ficha_82_final  Sonido 82, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x75FC 1,2,1,w1,4
+D 0x7683 0x769F ficha_83_titulo  Sonido 83, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x7683 1,2,1,w1,4
+D 0x7701 0x771D ficha_84_se_van  Sonido 84, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x7701 1,2,1,w1,4
+D 0x7900 0x7913 ficha_86_punto  Sonido 86, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x7900 1,2,1,w1,4
+D 0x7929 0x7933 ficha_87_falla  Sonido 87, 1 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x7929 1,2,1,w1,4
+D 0x7940 0x7953 ficha_88_poca_energia  Sonido 88, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x7940 1,2,1,w1,4
+D 0x7958 0x796B ficha_89_quedan_segundos  Sonido 89, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x7958 1,2,1,w1,4
+D 0x7982 0x799E ficha_8A_fin_del_combate  Sonido 8A, 3 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x7982 1,2,1,w1,4
+D 0x79CB 0x79D5 ficha_8B_cuenta_puntos  Sonido 8B, 1 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x79CB 1,2,1,w1,4
+D 0x79D8 0x79EB ficha_8C_espadas  Sonido 8C, 2 voces: marcas, canal, compas, partitura, transporte, vibrato, lista de volumen y volumen
+F 0x79D8 1,2,1,w1,4
+D 0x74AA 0x75FC partitura_81  La partitura del sonido 81
+F 0x74AA 2,1,1,2,2,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,1,1,2,2,1,1,1,2,2,1,1,2,2,1,2,2,1,2,1,2,1,1,2,1,1,1,2,1,1,2,2,2,2,1,1,2,5,2,1,1,1,1,1,1,1,2,2,1,2,2,2,2,1,1,1,1,1,1,1,2,2,1,2,2,2,1,1,2,3,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,2,2,2,2,2,3,3,3,3,2,2,2,2,1,2,1,3,3,3,3,3,3,3,3,3,5,3,3,3,3,5,3,2,2,2,2,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1
+D 0x7618 0x7683 partitura_82  La partitura del sonido 82
+F 0x7618 2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,1,1,1,2,1,2,2,2,2,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,1,1,1,2,2,2,2,1,2,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,2,2,2,2,2,1
+D 0x769F 0x7701 partitura_83  La partitura del sonido 83
+F 0x769F 2,1,1,2,2,1,1,1,1,2,2,2,1,2,1,2,2,1,1,2,2,1,1,1,1,2,2,2,2,2,2,2,1,1,1,2,2,1,2,1,2,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1
+D 0x771D 0x7900 partitura_84  La partitura del sonido 84
+F 0x771D 2,1,5,1,2,2,3,2,3,2,5,2,1,5,1,2,2,3,2,3,3,1,1,3,1,2,2,5,2,5,1,3,1,2,2,5,2,1,1,5,2,5,2,5,2,5,2,3,5,3,5,3,3,5,2,5,5,5,5,2,5,5,5,5,2,5,5,5,5,5,2,5,5,5,5,5,2,5,5,5,5,5,2,5,5,5,5,5,2,5,5,5,5,2,5,5,2,5,5,2,5,2,5,1,5,5,5,5,5,5,5,5,1,5,5,5,5,5,5,5,5,1,5,5,5,5,5,5,5,5,1
+D 0x7913 0x7929 partitura_86  La partitura del sonido 86
+F 0x7913 3,3,1,1,3,2,2,1,5,1
+D 0x7933 0x7940 partitura_87  La partitura del sonido 87
+F 0x7933 1,5,1,2,3,1
+D 0x7953 0x7958 partitura_88  La partitura del sonido 88
+F 0x7953 2,2,1
+D 0x796B 0x7982 partitura_89  La partitura del sonido 89
+F 0x796B 3,2,1,2,3,2,1,2,1,1,1,1,1,1,1
+D 0x799E 0x79CB partitura_8A  La partitura del sonido 8A
+F 0x799E 2,1,1,1,1,1,1,1,1,2,2,1,2,1,1,1,1,1,1,1,1,2,2,1,2,1,1,1,1,1,1,1,1,2,2,1
+D 0x79D5 0x79D8 partitura_8B  La partitura del sonido 8B
+F 0x79D5 2,1
+D 0x79EB 0x7A02 partitura_8C  La partitura del sonido 8C
+F 0x79EB 3,2,2,3,1,1,3,2,2,3,1
+D 0x7A02 0x7A22 tabla_volumenes  Dieciseis listas de volumen
+F 0x7A02 w8
+D 0x7A22 0x7A2B volumen_1  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A22 16
+D 0x7A2B 0x7A30 volumen_2  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A2B 16
+D 0x7A30 0x7A39 volumen_3  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A30 16
+D 0x7A39 0x7A3F volumen_4  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A39 16
+D 0x7A3F 0x7A50 volumen_5  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A3F 16
+D 0x7A50 0x7A59 volumen_6  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A50 16
+D 0x7A59 0x7A61 volumen_7  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A59 16
+D 0x7A61 0x7A6E volumen_8  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A61 16
+D 0x7A6E 0x7A71 volumen_9  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A6E 16
+D 0x7A71 0x7A85 volumen_10  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A71 16
+D 0x7A85 0x7A96 volumen_11  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A85 16
+D 0x7A96 0x7AAF volumen_12  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7A96 16
+D 0x7AAF 0x7AB9 volumen_13  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7AAF 16
+D 0x7AB9 0x7ABE volumen_14  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7AB9 16
+D 0x7ABE 0x7AC1 volumen_15  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7ABE 16
+D 0x7AC1 0x7AC6 volumen_16  Dos valores por byte; acaba en 0, vuelve a empezar; en 1, se queda; en 2, se calla
+F 0x7AC1 16
+D 0x7AC6 0x7ACE tabla_vibratos  Cuatro
+F 0x7AC6 w4
+D 0x7ACE 0x7AD1 vibrato_1  Lo que se resta al periodo en cada cuadro
+F 0x7ACE 16
+D 0x7AD1 0x7AD3 vibrato_2  Lo que se resta al periodo en cada cuadro
+F 0x7AD1 16
+D 0x7AD3 0x7AD8 vibrato_3  Lo que se resta al periodo en cada cuadro
+F 0x7AD3 16
+D 0x7AD8 0x7ADD vibrato_4  Lo que se resta al periodo en cada cuadro
+F 0x7AD8 16
+C 0x4010 nada de interrupciones hasta tener la pantalla
+C 0x4011 la pila, justo debajo de las fichas de los luchadores
+C 0x4014 la BIOS atiende la interrupcion en 0x38
+C 0x4016 0xC3 es jp
+C 0x4018 el gancho H.TIMI, que la BIOS llama en cada cuadro
+C 0x401B a donde salta
+C 0x401E el salto entero
+C 0x4021 el modo
+C 0x4024 el byte siguiente
+C 0x4027 512 bytes
+C 0x402A L vale cero: se borra con el mismo
+C 0x402B y se borra lo demas
+C 0x402D los valores de fabrica
+C 0x4030 el puerto del VDP que dice la BIOS
+C 0x4033 60 cuadros, mas o menos
+C 0x4035 una espera: casi un segundo
+C 0x4038 C, el puerto de ordenes
+C 0x403B ocho parejas de valor y registro
+C 0x403D datos: valores vdp
+C 0x4040 al VDP
+C 0x4042 que ranura hay puesta en cada pagina
+C 0x4045 los bits 2 y 3, los de la pagina 1: la del cartucho
+C 0x4046 dos veces: a los bits 0 y 1
+C 0x4047 se quedan en 0 a 3
+C 0x4049 para buscar en la tabla
+C 0x404C EXPTBL: el bit 7 dice si esa ranura esta ampliada
+C 0x404F la entrada de esa ranura
+C 0x4050 la ranura, con ese bit
+C 0x4051 a C
+C 0x4052 cuatro mas alla: SLTTBL, el registro de subranuras
+C 0x4056 las cuatro subranuras puestas, dos bits por pagina
+C 0x4057 FALLO: los bits 6 y 7 son la subranura de la pagina 3; la de la 1 va en el 2 y el 3 (0x0C)
+C 0x4059 ENASLT solo mira los bits 2 y 3, asi que pide siempre la subranura 0
+C 0x405A la mitad de arriba del cartucho, 0x8000
+C 0x4060 el PSG, mudo
+C 0x4063 al rotulo de Sega
+C 0x4077 la pausa: 80 mas, recien puesta
+C 0x407A no cambia A: deja Z segun valga
+C 0x407C no habia: a ponerla
+C 0x407E bit 7: acaba de ponerse y aun no la ha visto la interrupcion
+C 0x4080 aun no la ha visto
+C 0x4082 se quita
+C 0x4084 la pausa: 80 mas, recien puesta
+C 0x4089 bit 7 y los demas: recien puesta
+C 0x408B la pausa: 80 mas, recien puesta
+C 0x4093 el registro 1 del VDP
+C 0x4096 bit 5: el VDP pide la interrupcion
+C 0x4099 el valor
+C 0x409B el registro 1
+C 0x409D al registro 1
+C 0x409F IX apunta siempre a las fichas de los luchadores: la de la derecha en +00 y la de la izquierda en +40
+C 0x40A3 la ronda que se ensena en las muestras
+C 0x40A5 la ronda de la ultima partida, para la muestra
+C 0x40A8 sin musica
+C 0x40AB sin pantalla
+C 0x40AF se espera a que la interrupcion la apague
+C 0x40B1 letras, sprites, barras y puestos
+C 0x40B4 en blanco
+C 0x40B7 rotulo de Sega, titulo y eleccion; Z si nadie ha tocado nada
+C 0x40BA entonces, otra vez
+C 0x40BC empieza una partida: silencio
+C 0x40C3 hasta el cuadro siguiente
+C 0x40C5 que no se anime el rotulo
+C 0x40C7 la animacion del rotulo: 0, empezar; 1, terminada
+C 0x40CA fichas a cero
+C 0x40CD los dibujos de la sala
+C 0x40D3 los puntos de los dos, a cero
+C 0x40D6 la pared, el suelo y los rotulos
+C 0x40D9 el juez
+C 0x40DC el reloj a 2:00
+C 0x40E0 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x40E3 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x40E6 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x40E9 sonido 81: la musica del combate
+C 0x40EE el modo
+C 0x40F1 lo que se ha elegido
+C 0x40F2 la clase de combate y los jugadores
+C 0x40F4 bit 0, hay partida; bit 6, en marcha
+C 0x40F6 en marcha
+C 0x40F7 los bits 2 (un jugador) y 3 (individual)
+C 0x40F9 a los bits 0 y 1
+C 0x40FB cuatro partidas distintas
+C 0x40FE A x 2 en la tabla
+C 0x4101 el nivel elegido, del 0 al 10 de dos en dos
+C 0x4104 es la dureza del ordenador
+C 0x4107 donde empieza la partida
+C 0x4109 ronda cero
+C 0x410C escribe la ronda, si juega uno
+C 0x4110 a la partida
+C 0x4111 los combates ganados
+C 0x411E fuera de la pantalla, por la derecha
+C 0x4125 los combates que lleva, en BCD
+C 0x4128 el siguiente
+C 0x412A en BCD
+C 0x412B los combates ganados, a la derecha
+C 0x412E entran, saludan y "hajime"
+C 0x4134 sigue
+C 0x4136 los segundos que quedan
+C 0x4139 la cifra de abajo
+C 0x413B se guarda: decide quien hay debajo del casco (0x6227)
+C 0x413E nadie se cubre
+C 0x4141 sonido 8A: se acabo
+C 0x4146 quien gana, a 0xE00D
+C 0x414C el perdedor se va
+C 0x414F quien ha ganado: 1, derecha; 2, izquierda
+C 0x4152 si gana el ordenador, se quita la espada del que se ha ido
+C 0x415A el juez, de pie
+C 0x415D quien ha ganado: 1, derecha; 2, izquierda
+C 0x4160 1: gana el jugador
+C 0x4161 ha perdido: se acabo la partida
+C 0x4163 queda un minuto o mas?
+C 0x4166 los minutos
+C 0x4167 si: nada
+C 0x4169 los segundos, en BCD
+C 0x416D quedan diez segundos o mas?
+C 0x416F si: nada
+C 0x4171 solo queda la cifra de abajo
+C 0x4172 la ultima cifra
+C 0x4174 a 0:00 tampoco cuenta
+C 0x4176 SECRETO: ganar con 1 a 9 segundos por delante: el combate que viene es a oscuras
+C 0x4178 el combate siguiente, a oscuras
+C 0x417B parado mientras se cuentan puntos
+C 0x417D el reloj no corre mientras se cuentan
+C 0x4180 tiempo, energia y rondas
+C 0x4184 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x4187 si algo cruza la sala, se espera a que se vaya
+C 0x418A el nivel
+C 0x418D uno mas, hasta 10
+C 0x4190 mas duro
+C 0x4193 los rivales ganados: la ropa
+C 0x4196 otra ropa para el rival
+C 0x4198 hasta el cuadro siguiente
+C 0x419A el reloj a 2:00
+C 0x41A0 las barras, llenas
+C 0x41A7 hasta el cuadro siguiente
+C 0x41A9 los colores de la ropa nueva
+C 0x41AC el modo
+C 0x41AF en marcha
+C 0x41B1 pero el reloj, parado
+C 0x41B3 los dos mandos
+C 0x41B6 sin teclas viejas
+C 0x41BA sonido 81: la musica del combate
+C 0x41BF kote, do, kote: desde el principio
+C 0x41C0 por donde va kote, do, kote
+C 0x41C3 la ronda
+C 0x41C6 suma 1 a la ronda y la escribe
+C 0x41CC la ronda a la que se ha llegado
+C 0x41CF se vera en las muestras
+C 0x41D6 hasta el cuadro siguiente
+C 0x41D8 "SHOUBU ARI!!": hay vencedor
+C 0x41DB sonido 82: la musica del final
+C 0x41E1 hasta el cuadro siguiente
+C 0x41E3 quien ha ganado se quita el casco
+C 0x41E6 el modo
+C 0x41E9 el modo
+C 0x41EA lo que habia en juego, para la muestra que venga
+C 0x41ED la muestra es siempre de un jugador
+C 0x41EF los valores de fabrica, menos el record
+C 0x41F2 los que ha perdido el equipo de la derecha
+C 0x41F5 45 bytes, desde 0xE00B
+C 0x41F8 y se copia
+C 0x41FA la ropa del rival, la primera
+C 0x41FD vuelta a la ropa blanca
+C 0x4200 hasta el cuadro siguiente
+C 0x4203 el combate siguiente, a oscuras
+C 0x4206 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x4209 nada cruza la sala
+C 0x4218 fuera de la pantalla
+C 0x4222 sigue
+C 0x4227 sonido 8A: fin del combate
+C 0x422F quien gana
+C 0x4232 empate?
+C 0x4233 0, empate: hay prorroga
+C 0x4235 sonido 81: la musica del combate
+C 0x423A dos puntos en el reloj
+C 0x4240 las teclas del jugador 1
+C 0x4244 a sus sitios otra vez
+C 0x424F quien ha ganado: 1, derecha; 2, izquierda
+C 0x4252 el de la izquierda?
+C 0x425F se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x4262 los puntos del tiempo y de la energia
+C 0x4266 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x426F el nivel
+C 0x4272 es la ronda
+C 0x4278 los puestos, en negro sobre blanco
+C 0x427B los cinco de cada lado, a cero
+C 0x427E sin circulos ni cruces
+C 0x428A las teclas del jugador 1
+C 0x4294 sigue
+C 0x4299 sonido 8A: fin del combate
+C 0x42A1 0, empate
+C 0x42A7 otra vez la musica: prorroga hasta el primer punto
+C 0x42B1 los segundos que quedan
+C 0x42B4 la ultima cifra
+C 0x42B6 la ultima cifra de los segundos al acabar
+C 0x42B9 el juez levanta la bandera de quien gana
+C 0x42BF quien ha ganado: 1, derecha; 2, izquierda
+C 0x42C2 el de la izquierda?
+C 0x42CF se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x42D2 puntos por ganar, solo si gana el jugador
+C 0x42D6 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x42DC quien ha ganado: 1, derecha; 2, izquierda
+C 0x42DF el jugador?
+C 0x42E1 ha ganado el ordenador
+C 0x42E3 el nivel
+C 0x42E9 cada rival ganado, el siguiente es mas duro
+C 0x42ED hasta el cuadro siguiente
+C 0x42F2 un luchador menos en el equipo del ordenador
+C 0x42F5 otro rival fuera
+C 0x42F7 los combates seguidos del jugador
+C 0x42FA el que entra empieza de cero
+C 0x42FE los cinco: equipo ganado
+C 0x4300 el quinto
+C 0x4302 sonido 81: la musica del combate
+C 0x4308 los puestos no parpadean
+C 0x430B las paradas, a cero
+C 0x4313 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x4316 segun cuantos ha perdido el jugador
+C 0x431A se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x431D la ronda sube uno, hasta 10
+C 0x4323 y es la dureza con la que empieza el equipo siguiente
+C 0x4326 el nivel
+C 0x4329 el jugador se va
+C 0x4330 hasta el cuadro siguiente
+C 0x4332 60 cuadros, mas o menos
+C 0x4334 una espera
+C 0x4337 los rivales ganados: la ropa
+C 0x433A otra ropa
+C 0x433C hasta el cuadro siguiente
+C 0x4341 sonido 81: la musica del combate
+C 0x4347 los puestos no parpadean
+C 0x434A la ronda
+C 0x434D una ronda mas en la pantalla
+C 0x4357 hasta el cuadro siguiente
+C 0x435C sonido 81: la musica del combate
+C 0x4361 los que ha perdido el equipo de la derecha
+C 0x4364 un luchador menos en el suyo
+C 0x4365 los que lleva
+C 0x4366 los combates ganados, a la izquierda
+C 0x4369 los combates ganados, a la derecha
+C 0x436D los cinco: fin
+C 0x436F el quinto
+C 0x4371 el nivel
+C 0x4374 el rival vuelve a la dureza de su primer luchador
+C 0x4378 los puestos no parpadean
+C 0x437B las paradas seguidas, por equipos
+C 0x437E sonido 81: la musica del combate
+C 0x439B las teclas del jugador 1
+C 0x43A5 sigue
+C 0x43AA sonido 8A: fin del combate
+C 0x43B2 quien ha ganado: 1, derecha; 2, izquierda
+C 0x43B5 empate?
+C 0x43B6 hay ganador
+C 0x43B8 sonido 81: la musica del combate
+C 0x43C8 quien ha ganado: 1, derecha; 2, izquierda
+C 0x43CB el de la izquierda?
+C 0x43D8 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x43DB puntos por ganar
+C 0x43DF se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x43E8 sonido 81: la musica del combate
+C 0x43ED quien ha ganado: 1, derecha; 2, izquierda
+C 0x43F0 ha ganado el de la derecha?
+C 0x43F2 no
+C 0x43F4 los que ha perdido el de la izquierda
+C 0x43F7 uno menos en el equipo de la izquierda
+C 0x43F9 los combates ganados, a la derecha
+C 0x43FC los combates ganados, a la izquierda
+C 0x4402 los que ha perdido el equipo de la derecha
+C 0x4405 uno menos en el de la derecha
+C 0x4407 los combates ganados, a la izquierda
+C 0x440A los combates ganados, a la derecha
+C 0x440E los cinco?
+C 0x4412 sonido 81: la musica del combate
+C 0x4418 los puestos no parpadean
+C 0x4423 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x4429 60 cuadros, mas o menos
+C 0x4432 a cero: el reloj corre
+C 0x4435 la interrupcion puede contar
+C 0x4438 lo que traia el cuadro anterior, fuera
+C 0x443D un cuadro: la interrupcion lee el teclado
+C 0x443F las teclas del jugador 1, del cuadro anterior
+C 0x4442 lo del cuadro anterior
+C 0x4443 las del jugador 1
+C 0x4446 han cambiado?
+C 0x4447 si: se atiende
+C 0x4449 no: como si no se tocase nada
+C 0x444A las teclas del jugador 1
+C 0x444F las teclas del jugador 1, del cuadro anterior
+C 0x4452 STOP: la pausa
+C 0x4455 el modo
+C 0x4458 un jugador: ese lado lo lleva el ordenador
+C 0x445A de ese no se leen teclas
+C 0x445C las del jugador 2
+C 0x445F lo del cuadro anterior
+C 0x4460 las del jugador 2, o lo que decide el ordenador
+C 0x4463 han cambiado?
+C 0x4464 si: se atiende
+C 0x4467 las del jugador 2, o lo que decide el ordenador
+C 0x446C las del jugador 2
+C 0x446F el reloj, quieto hasta la vuelta que viene
+C 0x4471 el modo
+C 0x4474 hay partida: se sigue
+C 0x4478 en las muestras
+C 0x447B cualquiera de los dos mandos
+C 0x447C cualquiera de los dos
+C 0x447D un boton
+C 0x447F nadie toca nada
+C 0x4481 fuera las dos direcciones de vuelta
+C 0x4483 y a la eleccion
+C 0x4487 hasta el cuadro siguiente
+C 0x4489 los valores de fabrica
+C 0x4492 al titulo
+C 0x4498 la pausa: 80 mas, recien puesta
+C 0x449B hay pausa?
+C 0x449E el modo
+C 0x44A1 hay partida?
+C 0x44A3 otra vuelta sin mover a nadie
+C 0x44A6 lo que decide el ordenador
+C 0x44A9 andar, atacar y cubrirse
+C 0x44AC el golpe de la derecha
+C 0x44AF el de la izquierda
+C 0x44B2 se tocan?
+C 0x44B5 ha acabado?
+C 0x44B8 el tope
+C 0x44BA una mas
+C 0x44BB se ha pasado?
+C 0x44BE se queda en 10
+C 0x44C1 el modo
+C 0x44C4 en marcha
+C 0x44C6 el combate no corre
+C 0x44C8 parado
+C 0x44CA distinto de cero: el reloj no cuenta
+C 0x44CD los puntos del combate, a la derecha
+C 0x44D1 los puntos del combate, a la izquierda
+C 0x44D6 parado
+C 0x44D8 distinto de cero: el reloj no cuenta
+C 0x44DB bit 6, pintar las barras; bit 7, ya llenas
+C 0x44DE las barras, por llenar
+C 0x44E1 hasta el cuadro siguiente
+C 0x44E2 que se pinten las dos barras
+C 0x44E4 a la izquierda de la pantalla
+C 0x44E8 si toca, se apaga la luz
+C 0x44EB andan hasta su sitio
+C 0x44EE saludo y "hajime"
+C 0x44F1 fuera, a la derecha
+C 0x44F5 fuera, a la izquierda
+C 0x44FA luchadores perdidos por el de la derecha
+C 0x44FD y por el de la izquierda
+C 0x4500 el paso: el bit 0 es medio paso, a la derecha
+C 0x4503 el paso: el bit 0 es medio paso, a la izquierda
+C 0x4506 los puntos del encuentro, a la derecha
+C 0x4509 los puntos del encuentro, a la izquierda
+C 0x450C uno
+C 0x450D el primer combate de cada uno
+C 0x4510 los combates ganados, a la izquierda
+C 0x4513 distinto de cero: el reloj no cuenta
+C 0x4520 el modo
+C 0x4523 sin prorroga
+C 0x4526 la parada: por que cuadro va, a la derecha
+C 0x452A la parada: por que cuadro va, a la izquierda
+C 0x452F datos: valores de fabrica
+C 0x4532 el modo
+C 0x4538 y se copia
+C 0x453B la ficha del de la derecha
+C 0x453E el siguiente
+C 0x4541 a cero
+C 0x4542 las dos fichas
+C 0x4545 y se copia
+C 0x4547 desde aqui, lo que se borra en cada partida
+C 0x454A el byte siguiente
+C 0x454F 499 bytes, desde 0xE20C
+C 0x4552 y se copia
+C 0x4555 el puerto del VDP
+C 0x4558 aun no se sabe el puerto
+C 0x4559 aun no se sabe el puerto: solo se vuelve
+C 0x455C FF: el puerto se ha dado por malo
+C 0x455E el puerto del VDP
+C 0x455F el registro 1 del VDP
+C 0x4562 bit 5 fuera: que no haya otra dentro de esta
+C 0x4564 el valor que habia
+C 0x4565 el valor
+C 0x4569 al registro 1
+C 0x456B se lee el estado del VDP: si no, no vuelve a avisar
+C 0x456E el modo
+C 0x4571 cero: alguien esta montando algo
+C 0x4572 en la VRAM trabaja alguien: solo pantalla y musica
+C 0x4574 la pausa: 80 mas, recien puesta
+C 0x4577 no hay pausa
+C 0x457A ya la ha visto
+C 0x457C la pausa: 80 mas, recien puesta
+C 0x457F PSG mudo
+C 0x4582 y solo el teclado
+C 0x458A el reloj
+C 0x458D el animal
+C 0x4590 las barras de energia
+C 0x4593 los colores de la estrella
+C 0x4596 el rotulo de Sega
+C 0x4599 el puesto que parpadea
+C 0x45A6 el registro 1 del VDP
+C 0x45AB el valor
+C 0x45AC el valor
+C 0x45B0 al registro 1
+C 0x45BB el juego de registros de repuesto
+C 0x45BC el otro juego de registros
+C 0x45D5 67 caracteres y pico
+C 0x45D8 datos: letras
+C 0x45DE colores, tercio 1, caracter 00
+C 0x45E1 blanco sobre negro
+C 0x45E6 dibujos, tercio 2, caracter 00
+C 0x45E9 543 bytes
+C 0x45EC datos: letras
+C 0x45F2 colores, tercio 2, caracter 00
+C 0x45F5 blanco sobre negro
+C 0x45FA dibujos, tercio 3, caracter 00
+C 0x45FD 48 caracteres
+C 0x4600 datos: letras
+C 0x4606 colores, tercio 3, caracter 00
+C 0x4609 blanco sobre negro
+C 0x460E dos sprites de 16 x 16: las banderas
+C 0x4611 datos: sprites banderas
+C 0x4614 dibujo de sprite 00
+C 0x461A los mismos, vueltos: dos por llamada
+C 0x461C datos: sprites banderas
+C 0x461F dibujo de sprite 08
+C 0x4625 tres sprites
+C 0x4628 datos: sprites varios
+C 0x462B dibujo de sprite 1C
+C 0x4631 veintidos: la espada en todas las posturas
+C 0x4634 datos: sprites espada
+C 0x4637 dibujo de sprite 30
+C 0x463D la estrella
+C 0x4640 datos: sprites espada por pasos
+C 0x4643 64 bytes
+C 0x4649 dibujo de sprite 90
+C 0x464C datos: sprites espada por pasos
+C 0x464F y vuelta
+C 0x4654 sprite 0
+C 0x4657 los colores, en la zona de atributos
+C 0x465A fuera de la pantalla y transparentes
+C 0x465F dibujos, tercio 1, caracter E8
+C 0x4662 datos: dibujos pared
+C 0x4668 dibujos, tercio 2, caracter E8
+C 0x466B datos: dibujos pared
+C 0x4671 dibujos, tercio 3, caracter E8
+C 0x4674 datos: dibujos pared
+C 0x467A colores, tercio 1, caracter E8
+C 0x467D datos: colores pared
+C 0x4683 colores, tercio 2, caracter E8
+C 0x4686 datos: colores pared
+C 0x468C colores, tercio 3, caracter E8
+C 0x468F datos: colores pared
+C 0x4695 dibujos, tercio 3, caracter 30
+C 0x4698 nueve caracteres: de vacio a lleno
+C 0x469B datos: dibujos barra
+C 0x46A1 colores, tercio 3, caracter 30
+C 0x46A4 azul claro sobre negro
+C 0x46A6 el color de su barra, a la derecha
+C 0x46AC dibujos, tercio 3, caracter 40
+C 0x46AF 72 bytes
+C 0x46B2 datos: dibujos barra
+C 0x46B8 colores, tercio 3, caracter 40
+C 0x46BB azul claro sobre negro
+C 0x46BD el color de su barra, a la izquierda
+C 0x46C3 dibujos, tercio 3, caracter 50
+C 0x46C6 un juego para cada equipo
+C 0x46CC donde esta cada dibujo
+C 0x46D4 cuatro caracteres
+C 0x46DA 32 bytes mas alla
+C 0x46DC el puesto siguiente
+C 0x46DD diez
+C 0x46E4 colores, tercio 3, caracter 50
+C 0x46E7 640 bytes
+C 0x46EA negro sobre blanco
+C 0x46EF dibujos, tercio 1, caracter 30
+C 0x46F2 datos: dibujos titulo letras
+C 0x46F8 dibujos, tercio 2, caracter 30
+C 0x46FB datos: dibujos titulo letras
+C 0x4701 colores, tercio 1, caracter 60
+C 0x4704 360 bytes
+C 0x4707 color de repuesto
+C 0x470C colores, tercio 2, caracter 8D
+C 0x470F 720 bytes
+C 0x4712 rosa sobre transparente
+C 0x4717 dibujos, tercio 1, caracter C0
+C 0x471A 120 bytes
+C 0x471D datos: dibujos juez cabeza
+C 0x4723 datos: dibujos juez
+C 0x4726 once caracteres, vueltos
+C 0x472B dibujos, tercio 1, caracter DA
+C 0x472E datos: dibujos juez piernas
+C 0x4731 24 bytes
+C 0x4737 dibujos, tercio 2, caracter C0
+C 0x473A 120 bytes
+C 0x473D datos: dibujos juez cabeza
+C 0x4743 datos: dibujos juez
+C 0x474B dibujos, tercio 2, caracter DA
+C 0x474E datos: dibujos juez piernas
+C 0x4751 24 bytes
+C 0x4757 colores, tercio 1, caracter C0
+C 0x475A datos: colores juez
+C 0x4760 colores, tercio 2, caracter C0
+C 0x4763 datos: colores juez
+C 0x4769 dibujos, tercio 1, caracter 30
+C 0x476C datos: dibujos bocadillo
+C 0x476F 41 caracteres: el bocadillo de los gritos
+C 0x477E el luchador de la derecha
+C 0x4781 el de la izquierda
+C 0x4784 colores, tercio 1, caracter 30
+C 0x4787 datos: colores bocadillo
+C 0x4790 fila 14, columna 30
+C 0x4793 resta uno 14.814 veces
+C 0x4794 mientras no pase por cero
+C 0x4799 el modo
+C 0x479D se queda quien jugaba
+C 0x479F bits 6, 4 y 3: en marcha, en el titulo
+C 0x47A1 guardado
+C 0x47A6 0: el rotulo se anima desde el principio
+C 0x47A9 las letras de Sega
+C 0x47AD 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x47B0 sonido 83: la musica del titulo
+C 0x47B5 las teclas del jugador 1
+C 0x47B8 los dos botones del jugador 1
+C 0x47BB las del jugador 2, o lo que decide el ordenador
+C 0x47BE sus dos botones
+C 0x47C1 para saber cuando se aprieta uno nuevo
+C 0x47C5 las del jugador 2, o lo que decide el ordenador
+C 0x47C9 hasta el cuadro siguiente
+C 0x47CB los del jugador 1
+C 0x47CC las teclas del jugador 1, del cuadro anterior
+C 0x47D1 sus dos botones
+C 0x47D6 sus dos botones
+C 0x47D9 las teclas del jugador 1, del cuadro anterior
+C 0x47DD hay un boton apretado?
+C 0x47E0 y ya lo estaba?
+C 0x47E1 apretados ahora y antes
+C 0x47E5 de uno o de otro
+C 0x47E6 uno nuevo: al titulo
+C 0x47E9 la animacion del rotulo: 0, empezar; 1, terminada
+C 0x47EC ha terminado?
+C 0x47F7 hasta el cuadro siguiente
+C 0x47FA se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x47FD el modo
+C 0x4801 lo mismo que arriba
+C 0x4803 en marcha y en el titulo
+C 0x4806 lo pinta
+C 0x4809 18 cuadros, mas o menos
+C 0x4810 la animacion del rotulo: 0, empezar; 1, terminada
+C 0x4814 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x4817 otra vez la musica
+C 0x481C las teclas del jugador 1
+C 0x481F sus dos botones
+C 0x4822 las del jugador 2, o lo que decide el ordenador
+C 0x4825 sus dos botones
+C 0x4828 las teclas del jugador 1, del cuadro anterior
+C 0x482C las del jugador 2, o lo que decide el ordenador
+C 0x4830 hasta el cuadro siguiente
+C 0x4832 las teclas del jugador 1, del cuadro anterior
+C 0x4838 sus dos botones
+C 0x483D sus dos botones
+C 0x4840 las teclas del jugador 1, del cuadro anterior
+C 0x4844 alguien aprieta?
+C 0x4847 los del jugador 1 que siguen apretados
+C 0x4848 apretados ahora y antes
+C 0x484A los del 2
+C 0x484C de uno o de otro
+C 0x484D aun no ha soltado
+C 0x4850 ha sido el 2?
+C 0x4852 dos jugadores
+C 0x485A el modo
+C 0x485D el reloj baja el bit 4 a los diez segundos
+C 0x485F aun queda tiempo
+C 0x4861 una muestra
+C 0x4865 Z
+C 0x4866 quedan siete segundos para elegir
+C 0x4868 los segundos, en BCD
+C 0x486B los niveles, apagados todavia
+C 0x4875 hasta el cuadro siguiente
+C 0x4879 la animacion del rotulo: 0, empezar; 1, terminada
+C 0x487F 30 cuadros, mas o menos
+C 0x4885 el combate por equipos
+C 0x4888 el primer nivel
+C 0x488B pinta el menu
+C 0x488F 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x4892 sonido 83: la del titulo
+C 0x4897 las teclas del jugador 1
+C 0x489A sus dos botones
+C 0x489D las del jugador 2, o lo que decide el ordenador
+C 0x48A0 sus dos botones
+C 0x48A3 las teclas del jugador 1, del cuadro anterior
+C 0x48A8 hasta el cuadro siguiente
+C 0x48A9 las teclas del jugador 1, del cuadro anterior
+C 0x48AD las teclas del jugador 1
+C 0x48B0 sus dos botones
+C 0x48B3 las del jugador 2, o lo que decide el ordenador
+C 0x48B6 sus dos botones
+C 0x48B9 las teclas del jugador 1, del cuadro anterior
+C 0x48BD el modo
+C 0x48C0 bit 4: se ha acabado el tiempo
+C 0x48C2 tiempo: vale lo que marque la flecha
+C 0x48C5 un jugador
+C 0x48C9 las del jugador 1
+C 0x48CC algo apretado?
+C 0x48CD nada
+C 0x48D1 las teclas del jugador 1
+C 0x48D4 juntas con las del 2
+C 0x48D5 las del jugador 2, o lo que decide el ordenador
+C 0x48D9 nada
+C 0x48DC un boton
+C 0x48E2 izquierda y derecha no cuentan
+C 0x48E6 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x48E9 bit 7: ya se esta eligiendo el nivel
+C 0x48ED solo hay dos clases
+C 0x48EE 0 o 1
+C 0x48F0 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x48F7 medio segundo sin mirar el teclado
+C 0x48FE el nivel
+C 0x4901 arriba
+C 0x4906 menos uno?
+C 0x4908 por encima del 1
+C 0x490A esta el 6
+C 0x490C el nivel
+C 0x490F distinto de cero: la flecha pequena
+C 0x4913 el siguiente
+C 0x4914 detras del 6, el 1
+C 0x491C lo que habia antes
+C 0x491D seguia apretado: no vale
+C 0x4920 0xE000: L se habia perdido
+C 0x4922 dos jugadores: no hay nivel que elegir
+C 0x4924 dos jugadores
+C 0x4927 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x492A ya habia elegido la clase: a jugar
+C 0x492E bit 7
+C 0x4930 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x4933 la clase, en rojo
+C 0x4936 los niveles, en blanco
+C 0x4939 otros siete segundos
+C 0x493B los segundos, en BCD
+C 0x4943 los segundos, en BCD
+C 0x494D hasta el cuadro siguiente
+C 0x4951 la animacion del rotulo: 0, empezar; 1, terminada
+C 0x4957 30 cuadros, mas o menos
+C 0x495C el modo
+C 0x495F bit 2 a cero: dos jugadores
+C 0x4962 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x4969 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x496C sonido 83: la del titulo
+C 0x4971 las teclas del jugador 1
+C 0x4974 sus dos botones
+C 0x4977 las del jugador 2, o lo que decide el ordenador
+C 0x497A sus dos botones
+C 0x497D las teclas del jugador 1, del cuadro anterior
+C 0x4985 un jugador?
+C 0x4989 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x4990 otra cuenta
+C 0x4995 equipos o individual?
+C 0x4999 individual
+C 0x499D equipos
+C 0x49A3 30 cuadros, mas o menos
+C 0x49A9 el nivel
+C 0x49AE el nivel 1 es la dureza 0; el 6, la 10
+C 0x49AF el nivel
+C 0x49B2 NZ: a jugar
+C 0x49B9 30 cuadros, mas o menos
+C 0x49BF la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x49C2 equipos o individual?
+C 0x49C6 individual
+C 0x49CC distinto de cero
+C 0x49CF colores, tercio 1, caracter 0C
+C 0x49D2 16 bytes
+C 0x49D5 rosa sobre transparente
+C 0x49DA colores, tercio 2, caracter 0C
+C 0x49DD 16 bytes
+C 0x49E0 rosa sobre transparente
+C 0x49E5 magenta sobre transparente
+C 0x49ED blanco sobre transparente
+C 0x49F0 colores, tercio 2, caracter 2E
+C 0x49F3 8 bytes
+C 0x49FC colores, tercio 3, caracter 2E
+C 0x4A03 fila 6, columna 9
+C 0x4A06 cinco filas
+C 0x4A08 cual
+C 0x4A0B la de los niveles
+C 0x4A0E seis filas
+C 0x4A10 una fila de pantalla
+C 0x4A14 el caracter 2F, en blanco
+C 0x4A16 1 byte
+C 0x4A1C la de debajo
+C 0x4A21 cual era?
+C 0x4A24 fila 6, columna 9
+C 0x4A27 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x4A2A tres filas mas abajo: la segunda clase
+C 0x4A2C la segunda clase?
+C 0x4A30 tres filas mas
+C 0x4A31 2 filas de 1
+C 0x4A34 datos: nombres flecha
+C 0x4A3A fila 14, columna 10
+C 0x4A3D una fila
+C 0x4A3F el nivel
+C 0x4A44 ya esta en la suya?
+C 0x4A47 una mas abajo
+C 0x4A4B 1 byte
+C 0x4A4E la flecha
+C 0x4A55 la animacion del rotulo: 0, empezar; 1, terminada
+C 0x4A5A 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x4A5E hasta el cuadro siguiente
+C 0x4A60 en blanco
+C 0x4A6F reloj a 2:00
+C 0x4A75 la ronda a la que se llego en la ultima partida
+C 0x4A78 la ronda
+C 0x4A7B alguna?
+C 0x4A80 la clase elegida: 0, equipos; 1, individual; bit 7, ya fijada
+C 0x4A83 los cuadros del segundo
+C 0x4A86 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x4A89 el modo
+C 0x4A8C sin partida
+C 0x4A8E los combates ganados, a la derecha
+C 0x4A95 al azar
+C 0x4A98 0 a 3
+C 0x4A9A la dureza de uno
+C 0x4AA2 7 a 10
+C 0x4AA4 la del otro
+C 0x4AA7 la columna, a la derecha
+C 0x4AB1 cambiar los papeles de la muestra
+C 0x4AB4 ha habido un punto?
+C 0x4AB8 cambiar los papeles de la muestra
+C 0x4ABB las dos durezas
+C 0x4ABF se cambian
+C 0x4AC0 cambiadas
+C 0x4AC2 la dureza de la izquierda en la muestra
+C 0x4ACE los minutos del reloj
+C 0x4AD1 40 bytes
+C 0x4AD4 y se copia
+C 0x4AD7 la cuenta general de cuadros
+C 0x4ADA la cuenta general
+C 0x4ADB distinto de cero: el reloj no cuenta
+C 0x4ADE el combate no esta en marcha
+C 0x4ADF parado
+C 0x4AE0 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x4AE3 se estan contando puntos
+C 0x4AE4 se cuentan puntos
+C 0x4AE5 los cuadros del segundo
+C 0x4AE9 sesenta
+C 0x4AEB sesenta cuadros
+C 0x4AED otra vez desde cero
+C 0x4AEF el modo
+C 0x4AF2 hay partida
+C 0x4AF4 en partida
+C 0x4AF7 en las muestras, tambien
+C 0x4AF9 en la muestra
+C 0x4AFC los segundos, en BCD
+C 0x4AFF en el titulo: segundos que lleva sin que nadie toque nada
+C 0x4B00 hasta diez
+C 0x4B03 aun no
+C 0x4B04 el modo
+C 0x4B08 fuera el bit 4: se acabo el tiempo
+C 0x4B0A fuera del titulo, en marcha
+C 0x4B0E bit 7: prorroga
+C 0x4B10 los minutos del reloj
+C 0x4B1C cero segundos
+C 0x4B22 el de la derecha
+C 0x4B27 bit 7: el de la izquierda
+C 0x4B2E los segundos, en BCD
+C 0x4B31 la cifra de abajo
+C 0x4B33 un cero
+C 0x4B35 en los 5 y en los 0 se descansa
+C 0x4B37 un cinco
+C 0x4B39 bit 5: el combate esta en marcha
+C 0x4B3B parado
+C 0x4B3D los cuadros del segundo
+C 0x4B40 justo al cumplir el segundo
+C 0x4B44 el reloj sube
+C 0x4B46 los segundos, en BCD
+C 0x4B49 quedan segundos?
+C 0x4B4A quedan segundos
+C 0x4B4C los minutos del reloj
+C 0x4B50 0:00
+C 0x4B53 uno menos
+C 0x4B54 los minutos del reloj
+C 0x4B57 un minuto son sesenta
+C 0x4B5B en BCD
+C 0x4B5C los segundos, en BCD
+C 0x4B60 justo a 1:00 puede salir el gato o el perro (0x5327)
+C 0x4B63 los minutos del reloj
+C 0x4B66 queda algun minuto?
+C 0x4B69 los segundos, en BCD
+C 0x4B6C los pitidos del final
+C 0x4B70 diez
+C 0x4B74 cinco
+C 0x4B78 dos
+C 0x4B7C sonido 89
+C 0x4B83 los segundos, en BCD
+C 0x4B86 uno mas
+C 0x4B88 en BCD
+C 0x4B89 sesenta?
+C 0x4B8E los segundos, en BCD
+C 0x4B91 minuto justo?
+C 0x4B94 los minutos del reloj
+C 0x4B97 un minuto mas
+C 0x4B99 en BCD
+C 0x4B9A los minutos del reloj
+C 0x4B9D los minutos del reloj
+C 0x4BA0 fila 4, columna 22
+C 0x4BA7 la decena de los minutos, si la hay
+C 0x4BAB la cifra alta, abajo
+C 0x4BB3 1 byte
+C 0x4BB7 la unidad
+C 0x4BBC por encima de los dos puntos
+C 0x4BBE los segundos
+C 0x4BC5 la cifra alta, abajo
+C 0x4BCD 1 byte
+C 0x4BD1 la unidad
+C 0x4BD6 el modo
+C 0x4BD9 fuera el 5 y el 6
+C 0x4BDB el modo
+C 0x4BDF el caracter 2F, en blanco
+C 0x4BE1 donde estaba el rotulo de Sega
+C 0x4BE4 96 bytes
+C 0x4BEA colores a cero: las letras se encienden despues
+C 0x4BEB colores, tercio 1, caracter 30
+C 0x4BEE 384 bytes
+C 0x4BF7 fila 1, columna 6
+C 0x4BFA datos: nombres titulo 1
+C 0x4BFD "CHAMPION", en katakana
+C 0x4C03 fila 5, columna 11
+C 0x4C06 datos: nombres titulo 2
+C 0x4C09 "KENDO", en dos caracteres
+C 0x4C0F los tres textos
+C 0x4C15 dibujos, tercio 1, caracter 30
+C 0x4C18 datos: dibujos clases
+C 0x4C1B veinte caracteres
+C 0x4C21 dibujos, tercio 2, caracter 30
+C 0x4C28 colores, tercio 1, caracter 30
+C 0x4C2B blanco sobre negro
+C 0x4C31 blanco sobre negro
+C 0x4C33 colores, tercio 2, caracter 30
+C 0x4C39 datos: textos un jugador
+C 0x4C3F las dos clases de combate
+C 0x4C42 dibujos, tercio 1, caracter 30
+C 0x4C45 datos: dibujos clases
+C 0x4C48 160 bytes
+C 0x4C4E dibujos, tercio 2, caracter 30
+C 0x4C55 colores, tercio 1, caracter 30
+C 0x4C58 blanco sobre negro
+C 0x4C5E blanco sobre negro
+C 0x4C60 colores, tercio 2, caracter 30
+C 0x4C66 datos: textos dos jugadores
+C 0x4C72 sprite 26
+C 0x4C75 datos: listones
+C 0x4C78 dos sprites fijos: los que hacen de listones de la bandera
+C 0x4C7E dibujos, tercio 3, caracter A0
+C 0x4C81 datos: dibujos publico
+C 0x4C84 49 caracteres: las cabezas del publico
+C 0x4C8A colores, tercio 3, caracter A0
+C 0x4C8D datos: colores publico
+C 0x4C96 el modo
+C 0x4C99 individual: sin puestos
+C 0x4CA5 sprite 26
+C 0x4CA8 datos: listones
+C 0x4CAB 8 bytes
+C 0x4CB1 dibujos, tercio 3, caracter A0
+C 0x4CB4 datos: dibujos publico
+C 0x4CB7 392 bytes
+C 0x4CBD colores, tercio 3, caracter A0
+C 0x4CC0 datos: colores publico
+C 0x4CC6 el modo
+C 0x4CCA como era
+C 0x4CCD ninguna
+C 0x4CD0 el modo
+C 0x4CD6 los puntos
+C 0x4CD9 el modo
+C 0x4CDC un jugador: el record; dos, los puntos del 2
+C 0x4CE2 el modo
+C 0x4CEC fila 4, columna 23
+C 0x4CEF datos: texto reloj
+C 0x4CF2 1 fila de 4
+C 0x4CF8 fila 4, columna 23
+C 0x4CFE 1 fila de 1
+C 0x4D04 fila 3, columna 23
+C 0x4D07 datos: texto time
+C 0x4D0A 1 fila de 4
+C 0x4D13 fila 1, columna 8
+C 0x4D19 1 fila de 1
+C 0x4D1F fila 1, columna 28
+C 0x4D25 1 fila de 1
+C 0x4D28 el cero de detras de los puntos, que no cambia
+C 0x4D2B el modo
+C 0x4D2E un jugador?
+C 0x4D32 "HI-"
+C 0x4D35 datos: texto hi
+C 0x4D38 1 fila de 3
+C 0x4D3E "SCORE"
+C 0x4D41 datos: texto score
+C 0x4D44 1 fila de 5
+C 0x4D4A "SCORE"
+C 0x4D4D datos: texto score
+C 0x4D50 1 fila de 5
+C 0x4D56 fila 0, columna 2
+C 0x4D59 datos: texto player 2
+C 0x4D5C 1 fila de 8
+C 0x4D62 fila 0, columna 22
+C 0x4D65 datos: texto player 1
+C 0x4D68 1 fila de 8
+C 0x4D72 fila 0, columna 12
+C 0x4D75 datos: texto 2up
+C 0x4D78 1 fila de 3
+C 0x4D7E fila 0, columna 17
+C 0x4D81 datos: texto 1up
+C 0x4D84 1 fila de 3
+C 0x4D8A fila 0, columna 12
+C 0x4D8D datos: texto cpu
+C 0x4D90 1 fila de 3
+C 0x4D96 fila 0, columna 17
+C 0x4D99 datos: texto plyr
+C 0x4D9C 1 fila de 4
+C 0x4DA2 el friso
+C 0x4DA4 fila 2, columna 0
+C 0x4DA7 32 bytes
+C 0x4DAD el fondo rojo
+C 0x4DAF fila 3, columna 0
+C 0x4DB2 128 bytes
+C 0x4DB8 el suelo
+C 0x4DBA fila 7, columna 0
+C 0x4DBD 288 bytes
+C 0x4DC3 la raya de atras
+C 0x4DC5 fila 8, columna 0
+C 0x4DC8 32 bytes
+C 0x4DCE la raya de delante
+C 0x4DD0 fila 16, columna 0
+C 0x4DD3 32 bytes
+C 0x4DD9 lo verde de abajo
+C 0x4DDB fila 19, columna 0
+C 0x4DDE 160 bytes
+C 0x4DE4 la esquina
+C 0x4DE7 6 filas de 2
+C 0x4DEA datos: nombres esquina
+C 0x4DF0 fila 7, columna 30
+C 0x4DF3 1 fila de 2
+C 0x4DF6 datos: nombres esquina der
+C 0x4DFC tres ventanales
+C 0x4DFF 2 filas de 6
+C 0x4E02 datos: nombres ventanal
+C 0x4E08 fila 2, columna 13
+C 0x4E0B 2 filas de 6
+C 0x4E0E datos: nombres ventanal
+C 0x4E14 fila 2, columna 23
+C 0x4E17 2 filas de 6
+C 0x4E1A datos: nombres ventanal
+C 0x4E26 el modo
+C 0x4E29 individual: sin puestos
+C 0x4E2C taishou, el quinto, de la izquierda
+C 0x4E2F datos: nombres puestos
+C 0x4E32 4 filas de 2
+C 0x4E38 y de la derecha
+C 0x4E3E 4 filas de 2
+C 0x4E44 fukushou
+C 0x4E4A 4 filas de 2
+C 0x4E50 fila 20, columna 26
+C 0x4E56 4 filas de 2
+C 0x4E5C chuuken
+C 0x4E62 4 filas de 2
+C 0x4E68 fila 20, columna 23
+C 0x4E6E 4 filas de 2
+C 0x4E74 jihou
+C 0x4E7A 4 filas de 2
+C 0x4E80 fila 20, columna 20
+C 0x4E86 4 filas de 2
+C 0x4E8C senpou, el que sale primero
+C 0x4E92 4 filas de 2
+C 0x4E98 fila 20, columna 17
+C 0x4E9E 4 filas de 2
+C 0x4EA4 fila 8, columna 0
+C 0x4EA7 3 filas de 3
+C 0x4EAA datos: nombres raya izq
+C 0x4EB0 fila 8, columna 29
+C 0x4EB3 3 filas de 3
+C 0x4EB6 datos: nombres raya der
+C 0x4EBC los segundos, en BCD
+C 0x4EBF 0:00?
+C 0x4EC2 a los 31 segundos del reloj
+C 0x4EC6 aun no
+C 0x4ECA la energia, a la derecha
+C 0x4ECD si
+C 0x4ECE la energia, a la izquierda
+C 0x4ED2 el modo
+C 0x4ED5 hay partida?
+C 0x4ED7 en las muestras
+C 0x4ED9 bit 7: prorroga
+C 0x4EDE por equipos
+C 0x4EE3 la energia, a la derecha
+C 0x4EE6 si
+C 0x4EE8 uno de los dos, sin energia
+C 0x4EED los minutos del reloj
+C 0x4EF0 quedan minutos?
+C 0x4EF2 los segundos, en BCD
+C 0x4EF5 quedan segundos?
+C 0x4EF7 el modo
+C 0x4EFA el combate no corre
+C 0x4EFC ni esta en marcha
+C 0x4EFE el juez grita
+C 0x4F01 los dos vuelven andando
+C 0x4F04 el modo
+C 0x4F07 prorroga?
+C 0x4F09 Z: ha acabado
+C 0x4F0B la prorroga siguiente, desde 0:00
+C 0x4F11 los puntos del combate, a la derecha
+C 0x4F14 si
+C 0x4F16 los puntos del combate, a la izquierda
+C 0x4F21 los puntos del combate, a la derecha
+C 0x4F24 por equipos: el primero que puntue
+C 0x4F27 ya no van iguales
+C 0x4F29 los minutos del reloj
+C 0x4F2C dos minutos?
+C 0x4F30 NZ: sigue
+C 0x4F32 NZ
+C 0x4F3B postura 2: el saludo
+C 0x4F3F la postura, a la izquierda
+C 0x4F4A el paso: el bit 0 es medio paso, a la derecha
+C 0x4F4D el paso: el bit 0 es medio paso, a la izquierda
+C 0x4F59 el otro dibujo de la postura
+C 0x4F5C el paso: el bit 0 es medio paso, a la izquierda
+C 0x4F62 un segundo inclinados
+C 0x4F69 y de pie
+C 0x4F6C el paso: el bit 0 es medio paso, a la derecha
+C 0x4F6F el paso: el bit 0 es medio paso, a la izquierda
+C 0x4F78 el juez: "hajime"
+C 0x4F7B el modo
+C 0x4F7E por equipos no hay energia
+C 0x4F80 por equipos
+C 0x4F82 en la prorroga se sigue con la que habia
+C 0x4F84 en la prorroga
+C 0x4F86 80: la energia entera
+C 0x4F8A la energia, a la izquierda
+C 0x4F8E la postura, a la derecha
+C 0x4F92 la postura, a la izquierda
+C 0x4F99 el modo
+C 0x4F9C el reloj corre
+C 0x4F9E 60 cuadros, mas o menos
+C 0x4FA8 la palabra 5
+C 0x4FAD la palabra 4
+C 0x4FB6 tapa el que habia
+C 0x4FB8 4 bytes
+C 0x4FBB fila 4, columna 22
+C 0x4FC1 dos minutos
+C 0x4FC3 los minutos del reloj
+C 0x4FC7 los segundos, en BCD
+C 0x4FCA un cuadro: el primer segundo, casi entero
+C 0x4FCB los cuadros del segundo
+C 0x4FCF los colores de los caracteres de las barras
+C 0x4FD2 384 bytes
+C 0x4FD5 blanco sobre verde
+C 0x4FDA la de la derecha, azul
+C 0x4FDF la de la izquierda
+C 0x4FE4 fila 22, columna 18
+C 0x4FE7 diez caracteres llenos
+C 0x4FEA el caracter 38
+C 0x4FEF fila 22, columna 4
+C 0x4FF2 10 bytes
+C 0x4FF5 el caracter 48
+C 0x4FFA "PLAYER 1"
+C 0x4FFD datos: texto player 1
+C 0x5000 8 bytes
+C 0x5006 el modo
+C 0x5009 fila 20, columna 5
+C 0x500C 8 bytes
+C 0x500F "PLAYER 2"
+C 0x5016 "COMPUTER"
+C 0x501C sprite 8: color
+C 0x5025 del 1 al 15
+C 0x5027 el 0 no se veria
+C 0x5031 a la VRAM
+C 0x5033 sprite 9: color
+C 0x503C del 1 al 15
+C 0x5047 a la VRAM
+C 0x504A con las interrupciones abiertas: por aqui puede perderse una cifra (vease 0x5A1C)
+C 0x504B cien puntos por segundo que quede
+C 0x504E el modo
+C 0x5051 corre el combate
+C 0x5053 cincuenta por cada punto de energia
+C 0x5056 el modo
+C 0x5059 el combate no corre
+C 0x505B 1, 2, 3, 5 o 10 veces, segun lo que cruce la sala
+C 0x505E los combates ganados, en BCD
+C 0x5061 a la centena: mil puntos cada uno
+C 0x506B una vuelta menos
+C 0x506C ya estan todas
+C 0x5073 el modo
+C 0x5076 corre el combate
+C 0x507B el modo
+C 0x507E el combate no corre
+C 0x5081 quien ha ganado: 1, derecha; 2, izquierda
+C 0x5084 gana el ordenador?
+C 0x508C marcador 0: el de la derecha
+C 0x508D los puntos del combate, a la derecha
+C 0x5090 sus puntos
+C 0x5091 la diferencia de puntos
+C 0x5094 300 decenas
+C 0x5097 2 a 0
+C 0x509B 200
+C 0x509D ha hecho dos
+C 0x50A1 100
+C 0x50A8 a quien
+C 0x50B2 una vuelta menos
+C 0x50B6 quien ha ganado: 1, derecha; 2, izquierda
+C 0x50B9 gana el de la derecha?
+C 0x50C0 marcador 1: el de la izquierda
+C 0x50C3 los puntos del combate, a la izquierda
+C 0x50C6 sus puntos
+C 0x50C7 los puntos del combate, a la derecha
+C 0x50CC quien ha ganado: 1, derecha; 2, izquierda
+C 0x50CF gana el de la derecha?
+C 0x50D2 los que ha perdido el equipo de la derecha
+C 0x50D7 los que ha perdido el de la izquierda
+C 0x50DA datos: premios por equipo
+C 0x50E1 los miles
+C 0x50E4 quien ha ganado: 1, derecha; 2, izquierda
+C 0x50E7 gana el de la derecha?
+C 0x50EA los puntos del encuentro, a la izquierda
+C 0x50EF los puntos del encuentro, a la derecha
+C 0x50F2 alguno?
+C 0x50F5 veinte mil
+C 0x50F7 quien ha ganado: 1, derecha; 2, izquierda
+C 0x50FF el modo
+C 0x5102 un jugador?
+C 0x5106 quien ha ganado: 1, derecha; 2, izquierda
+C 0x5109 si gana el ordenador no se cuenta
+C 0x510C quien ha ganado: 1, derecha; 2, izquierda
+C 0x5110 gana el de la izquierda?
+C 0x5114 la energia, a la derecha
+C 0x5119 la energia, a la izquierda
+C 0x511C queda algo?
+C 0x511F el de la izquierda?
+C 0x5123 un punto menos de barra
+C 0x512C hasta el cuadro siguiente
+C 0x512D quien ha ganado: 1, derecha; 2, izquierda
+C 0x5130 a quien se le apuntan
+C 0x5131 cincuenta puntos
+C 0x5135 por lo que cruce la sala
+C 0x513C hasta el cuadro siguiente
+C 0x513D hasta el cuadro siguiente
+C 0x513E hasta el cuadro siguiente
+C 0x513F hasta el cuadro siguiente
+C 0x5142 el modo
+C 0x5145 prorroga?
+C 0x5147 en la prorroga no cuenta
+C 0x5148 un jugador?
+C 0x514C quien ha ganado: 1, derecha; 2, izquierda
+C 0x514F ni si gana el ordenador
+C 0x5155 no queda tiempo
+C 0x5156 quien ha ganado: 1, derecha; 2, izquierda
+C 0x5159 a quien se le apuntan
+C 0x515A cien puntos
+C 0x5166 hasta el cuadro siguiente
+C 0x5167 hasta el cuadro siguiente
+C 0x5168 hasta el cuadro siguiente
+C 0x5169 hasta el cuadro siguiente
+C 0x516D los segundos, en BCD
+C 0x5170 quedan segundos?
+C 0x5173 uno menos
+C 0x5175 en BCD
+C 0x5176 ha pasado por debajo de cero?
+C 0x517A los segundos, en BCD
+C 0x5180 NZ: queda
+C 0x5184 los minutos del reloj
+C 0x5187 un minuto menos
+C 0x5189 en BCD
+C 0x518A los minutos del reloj
+C 0x518D 59 segundos
+C 0x5191 los minutos del reloj
+C 0x5194 queda algun minuto?
+C 0x5199 fila 1, columna 12
+C 0x519C por donde se empieza a apuntar
+C 0x519F 9 bytes
+C 0x51A2 el caracter 2F, en blanco
+C 0x51A7 sprite 16
+C 0x51AA 16 bytes
+C 0x51AD cuatro sprites: las dos banderas y sus palos
+C 0x51B3 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x51B6 a oscuras
+C 0x51B8 no
+C 0x51BA fila 4, columna 14
+C 0x51BD 5 filas de 3
+C 0x51C0 datos: nombres juez a oscuras
+C 0x51C6 sprite 16
+C 0x51C9 16 bytes
+C 0x51CC datos: banderas quietas
+C 0x51D2 fila 4, columna 14
+C 0x51D5 5 filas de 3
+C 0x51D8 datos: nombres juez quieto
+C 0x51DE los cuadros del segundo
+C 0x51E1 a cero
+C 0x51E4 a diez
+C 0x51E8 a veinte
+C 0x51EC a treinta
+C 0x51F0 a cuarenta
+C 0x51F4 y a cincuenta
+C 0x51F7 por que color va el titulo
+C 0x51FA el siguiente
+C 0x51FB por que color va el titulo
+C 0x51FE uno de cuatro
+C 0x5200 datos: colores titulo
+C 0x5207 el color
+C 0x5208 colores, tercio 1, caracter 30
+C 0x520B 384 bytes
+C 0x5211 el modo
+C 0x5214 individual?
+C 0x5216 individual: no hay
+C 0x5217 los puestos no parpadean
+C 0x521A ya se han ido?
+C 0x521B ya se han ido
+C 0x521C los cuadros del segundo
+C 0x521F en el cuadro cero del segundo
+C 0x5220 solo una vez por segundo
+C 0x5221 los segundos, en BCD
+C 0x5224 un segundo si y otro no
+C 0x5228 blanco sobre negro
+C 0x522C negro sobre blanco
+C 0x522F el quinto es el primero de la tabla
+C 0x5231 los que ha perdido el de la izquierda
+C 0x5234 del ultimo al primero
+C 0x5238 por 64
+C 0x523E colores, tercio 3, caracter 50
+C 0x5242 64 bytes
+C 0x524A lo mismo con el equipo de la derecha
+C 0x524C los que ha perdido el equipo de la derecha
+C 0x524F del ultimo al primero
+C 0x5253 por 64
+C 0x5259 colores, tercio 3, caracter 78
+C 0x525D 64 bytes
+C 0x5264 sprite 0
+C 0x5267 8 bytes
+C 0x526A fuera de la pantalla
+C 0x526F sprite 2
+C 0x5272 8 bytes
+C 0x5275 fuera de la pantalla
+C 0x527A fila 6, columna 9
+C 0x527D datos: nombres equipos
+C 0x5280 2 filas de 8
+C 0x5286 fila 9, columna 11
+C 0x5289 datos: nombres individual
+C 0x528C 2 filas de 6
+C 0x5292 sus millares
+C 0x5295 los puntos del de la derecha
+C 0x529A ocho bytes mas
+C 0x529D y se copia
+C 0x52A0 quien ha ganado: 1, derecha; 2, izquierda
+C 0x52A3 gana el de la derecha
+C 0x52A5 gana el de la derecha
+C 0x52A8 dibujos, tercio 2, caracter 00
+C 0x52AB datos: dibujos vencedor
+C 0x52AE 264 bytes
+C 0x52B4 colores, tercio 2, caracter 00
+C 0x52B7 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x52BC a oscuras, sobre negro
+C 0x52BE celeste sobre gris
+C 0x52C2 celeste sobre negro
+C 0x52C7 fila 11, columna 15
+C 0x52CA 3 filas de 13
+C 0x52CD datos: nombres vencedor der
+C 0x52D3 dibujos, tercio 2, caracter 61
+C 0x52D6 datos: dibujos vencedor
+C 0x52D9 264 bytes
+C 0x52DF colores, tercio 2, caracter 61
+C 0x52E2 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x52E5 a oscuras?
+C 0x52E9 celeste sobre gris
+C 0x52ED celeste sobre negro
+C 0x52F2 fila 11, columna 3
+C 0x52F5 3 filas de 13
+C 0x52F8 datos: nombres vencedor izq
+C 0x52FE por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x5301 hay alguien?
+C 0x5303 a oscuras no hay nadie
+C 0x5306 que variable lleva a cada uno
+C 0x5307 datos: lista animales
+C 0x530D bit 5: al llegar al borde, fuera
+C 0x5310 hasta el cuadro siguiente
+C 0x5312 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x5315 se ha ido ya?
+C 0x531A datos: multiplicadores
+C 0x531D por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x5324 por cuanto
+C 0x5327 los minutos del reloj
+C 0x532A queda un minuto
+C 0x532D solo individual
+C 0x5330 y un jugador
+C 0x5333 1, ganado con toda la energia; 2, con 1:30 o mas
+C 0x5336 algo que premiar?
+C 0x5339 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x533C a oscuras se queda sin premio
+C 0x5341 como se gano el anterior: 1, con toda la energia; 2, con 1:30 o mas
+C 0x5346 con toda la energia
+C 0x534A con 1:30 o mas
+C 0x534D por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x5350 a oscuras, nadie
+C 0x5356 a cara o cruz
+C 0x535A por la izquierda
+C 0x535E por la derecha
+C 0x5360 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x5364 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x5367 a oscuras, nadie
+C 0x536A el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x536D hay perro?
+C 0x536E ya hay otro mejor
+C 0x5372 a cara o cruz
+C 0x5376 por la izquierda
+C 0x537A por la derecha
+C 0x537C el gato, con los mismos bits
+C 0x5380 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x5383 a oscuras, nadie
+C 0x5386 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x5389 hay perro?
+C 0x538B el gato, con los mismos bits
+C 0x538E hay gato?
+C 0x538F ya hay otro mejor
+C 0x5390 el raton, con los mismos bits
+C 0x5393 cruza ya?
+C 0x5395 si ya cruzaba, que no se vaya
+C 0x5397 ya no se va
+C 0x5399 ni ha salido
+C 0x539B el raton, con los mismos bits
+C 0x53A2 a cara o cruz
+C 0x53A6 por la izquierda
+C 0x53AA por la derecha
+C 0x53AC el raton, con los mismos bits
+C 0x53B1 fila 17, columna 0
+C 0x53B4 2 filas de 32
+C 0x53B7 datos: publico quieto
+C 0x53BF el modo
+C 0x53C2 hay partida?
+C 0x53C4 en las muestras, la que hubiera
+C 0x53C6 un jugador?
+C 0x53C8 dos jugadores: no hay rondas
+C 0x53C9 el nivel
+C 0x53CC 10: en BCD
+C 0x53D0 fuera diez
+C 0x53D2 y un diez en BCD
+C 0x53D4 la siguiente
+C 0x53D6 en BCD
+C 0x53D7 la ronda
+C 0x53DA fila 3, columna 4
+C 0x53DD datos: texto ronda
+C 0x53E0 3 bytes
+C 0x53E6 la ronda
+C 0x53EB la cifra alta, abajo
+C 0x53EF alguna decena?
+C 0x53F2 sin cero delante
+C 0x53F4 fila 3, columna 7
+C 0x53F7 1 byte
+C 0x53FD la ronda
+C 0x5400 la unidad
+C 0x5403 1 byte
+C 0x540A el modo
+C 0x540D solo en partida
+C 0x540F no hay partida
+C 0x5411 STOP?
+C 0x5551 la semilla
+C 0x5554 el byte alto: se revuelve y se mezcla con el bajo
+C 0x5559 con el bajo
+C 0x5560 y la desplaza con el acarreo
+C 0x5562 no es cero
+C 0x5564 cero se quedaria en cero
+C 0x5569 mezclado con la semilla
+C 0x556A la semilla no lleva el R
+C 0x5572 dos bytes por entrada
+C 0x5574 la palabra de la tabla, a HL
+C 0x5575 y el alto
+C 0x557A lee el estado para empezar de cero
+C 0x557D el byte bajo
+C 0x5581 el bit 6: escribir
+C 0x5582 a la VRAM
+C 0x5587 el registro
+C 0x558B el valor
+C 0x558F con el bit 7
+C 0x5590 a la VRAM
+C 0x5598 copia de los registros del VDP
+C 0x559D la copia
+C 0x55A6 la cuenta, a HL
+C 0x55AB el byte
+C 0x55AD a la VRAM
+C 0x55AF uno menos
+C 0x55BE cuantas veces
+C 0x55C0 cero: se acabo
+C 0x55C2 bit 7: un solo valor
+C 0x55C6 las veces
+C 0x55C7 el primero
+C 0x55CA el segundo
+C 0x55CF fuera el bit 7
+C 0x55D2 el unico
+C 0x55D6 el primero
+C 0x55D8 tiempo para el VDP
+C 0x55DA el segundo
+C 0x55E8 los rivales ganados: la ropa
+C 0x55EB cuatro ropas
+C 0x55EF blanca
+C 0x55F7 magenta
+C 0x55FF amarillo claro
+C 0x5603 verde claro
+C 0x5608 cuantas veces
+C 0x560A cero: se acabo
+C 0x560C bit 7: un valor para los dos
+C 0x5610 las veces
+C 0x5611 el primero
+C 0x5614 el segundo
+C 0x5619 fuera el bit 7
+C 0x561C el unico
+C 0x5621 el primer byte
+C 0x5622 su cifra alta
+C 0x5625 F: blanco
+C 0x5627 esta se queda como esta
+C 0x562A el color que toca
+C 0x5631 su cifra baja
+C 0x5636 esta tambien
+C 0x5639 el color que toca
+C 0x5640 las dos juntas
+C 0x5642 el segundo byte
+C 0x5643 su cifra alta
+C 0x564B el color que toca
+C 0x5652 su cifra baja
+C 0x565A el color que toca
+C 0x5661 las dos juntas
+C 0x5664 el primero
+C 0x5668 el segundo
+C 0x5676 negro
+C 0x567B cuantas veces
+C 0x567D cero: se acabo
+C 0x567F bit 7: un valor para los dos
+C 0x5683 las veces
+C 0x5684 el primero
+C 0x5687 el segundo
+C 0x568C fuera el bit 7
+C 0x568F el unico
+C 0x5694 el primer byte
+C 0x5695 su cifra alta
+C 0x5698 E: gris
+C 0x569A esta se queda como esta
+C 0x569D el color que toca
+C 0x56A4 su cifra baja
+C 0x56A9 esta tambien
+C 0x56AC el color que toca
+C 0x56B3 las dos juntas
+C 0x56B5 el segundo byte
+C 0x56B6 su cifra alta
+C 0x56BE el color que toca
+C 0x56C5 su cifra baja
+C 0x56CD el color que toca
+C 0x56D4 las dos juntas
+C 0x56D7 el primero
+C 0x56DB el segundo
+C 0x56E9 negro
+C 0x56EE cuantas veces
+C 0x56F0 cero: se acabo
+C 0x56F2 bit 7: un valor para los dos
+C 0x56F6 las veces
+C 0x56F7 el primero
+C 0x56FA el segundo
+C 0x56FF fuera el bit 7
+C 0x5702 el unico
+C 0x5707 el primer byte
+C 0x5708 su cifra alta
+C 0x570B F: se queda
+C 0x570D esta se queda como esta
+C 0x5710 el color que toca
+C 0x5717 su cifra baja
+C 0x571C esta tambien
+C 0x571F el color que toca
+C 0x5726 las dos juntas
+C 0x5728 el segundo byte
+C 0x5729 su cifra alta
+C 0x5731 el color que toca
+C 0x5738 su cifra baja
+C 0x5740 el color que toca
+C 0x5747 las dos juntas
+C 0x574A el primero
+C 0x574E el segundo
+C 0x575D lo que sigue
+C 0x575F la fila de debajo
+C 0x5762 32 mas
+C 0x5768 la cuenta, a DE
+C 0x576A el valor
+C 0x5773 uno menos
+C 0x577B una fila de pantalla
+C 0x5787 una menos
+C 0x5789 la de debajo
+C 0x5793 ocho lineas
+C 0x5795 la linea
+C 0x5797 dibujos, tercio 2, caracter 00
+C 0x579A un bit sale por la derecha
+C 0x579B y entra por la izquierda
+C 0x579D ocho veces
+C 0x57A0 ya vuelta
+C 0x57AA cero: tal cual
+C 0x57AB vuelto
+C 0x57AE la direccion
+C 0x57B4 uno
+C 0x57BA dos
+C 0x57C2 la direccion
+C 0x57C9 la mitad izquierda, a la derecha
+C 0x57CF donde se da la vuelta a los sprites
+C 0x57D6 cuantos
+C 0x57D7 solo uno
+C 0x57DC el segundo
+C 0x57E2 el segundo sprite
+C 0x57EA donde se da la vuelta a los sprites
+C 0x57F0 dieciseis lineas
+C 0x57F2 la linea
+C 0x57F4 el otro juego de registros
+C 0x57F5 ocho bits
+C 0x57F9 un bit sale por la derecha
+C 0x57FA y entra por la izquierda
+C 0x5800 el otro juego de registros
+C 0x5801 ya vuelta
+C 0x5806 sprite 0
+C 0x5809 256 bytes de atributos
+C 0x580C fuera de la pantalla
+C 0x5811 fila 0, columna 0
+C 0x5814 768 bytes
+C 0x5817 el caracter 2F, en blanco
+C 0x5821 bits 7, 5 y 1: apagada, con interrupcion
+C 0x5823 a la VRAM
+C 0x5825 el registro 1 del VDP
+C 0x5828 el registro 1
+C 0x582A al registro 1
+C 0x582D la interrupcion no la enciende
+C 0x582F 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x5833 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x5837 aun no
+C 0x583C lo mismo y el bit 6
+C 0x583E a la VRAM
+C 0x5840 el registro 1 del VDP
+C 0x5843 el registro 1
+C 0x5845 al registro 1
+C 0x5848 ya esta
+C 0x584A 1, la pantalla ya esta encendida; FF, que no se encienda
+C 0x584E la BIOS dice cual es
+C 0x5851 el puerto del VDP
+C 0x5855 cuantos textos
+C 0x5858 donde, el byte bajo
+C 0x585C una fila
+C 0x585E cuantas letras
+C 0x5869 el puerto del VDP
+C 0x586C sin puerto no hay nada
+C 0x5871 el modo
+C 0x5875 bits 4 y 0: en el titulo, y sin partida
+C 0x5879 en el titulo
+C 0x587C en ninguna parte
+C 0x587E el combate no ha empezado: no se tocan
+C 0x5881 un jugador: el 2 lo escribe el ordenador
+C 0x5886 las del jugador 2, o lo que decide el ordenador
+C 0x588A las teclas del jugador 1
+C 0x588E nada apretado
+C 0x5891 la fila 8 del teclado
+C 0x5897 flecha derecha
+C 0x589B bit 3: derecha
+C 0x58A1 bit 1: abajo
+C 0x58A7 bit 0: arriba
+C 0x58AD bit 2: izquierda
+C 0x58B3 bit 5: atacar
+C 0x58B5 la fila 7
+C 0x58BB STOP
+C 0x58BF bit 7: STOP
+C 0x58C5 bit 5: atacar
+C 0x58C7 la fila 6
+C 0x58CD GRAPH: cubrirse
+C 0x58D1 bit 4: cubrirse
+C 0x58D7 bit 4: cubrirse
+C 0x58D9 la fila 5
+C 0x58DF X: abajo
+C 0x58E3 bit 1: abajo
+C 0x58E9 bit 2: izquierda
+C 0x58EB la fila 3
+C 0x58F1 F: derecha
+C 0x58F5 bit 3: derecha
+C 0x58FB bit 0: arriba
+C 0x58FE registro 15: puerto 1
+C 0x5906 registro 14: lo que hay apretado, a cero
+C 0x590B solo seis bits
+C 0x590D al reves
+C 0x590E junto con las teclas
+C 0x5911 y el puerto 2
+C 0x5919 el registro 14
+C 0x5921 junto con las teclas
+C 0x5924 el modo
+C 0x5927 hay partida?
+C 0x5929 en partida, nada mas
+C 0x592A la fila 0
+C 0x592F tecla 2: como los dos botones del jugador 2
+C 0x5933 los dos botones
+C 0x593B los dos botones
+C 0x5942 el modo
+C 0x5945 hay partida?
+C 0x5947 en las muestras no
+C 0x5948 cual de los dos
+C 0x594B un jugador?
+C 0x594D el ordenador no tiene marcador
+C 0x594F sonido 8B: el pitido
+C 0x5956 los puntos del de la derecha
+C 0x595C los puntos del de la izquierda
+C 0x595F lo que se suma
+C 0x5960 decenas y centenas
+C 0x5961 en BCD
+C 0x5964 y la parte alta
+C 0x5965 millares
+C 0x5966 en BCD
+C 0x5969 el byte de arriba, solo lo que se lleve
+C 0x596B y lo que se lleva; pasado de 9.999.990 vuelve a cero
+C 0x596C en BCD
+C 0x5970 cual de los dos
+C 0x597C el byte alto de sus puntos
+C 0x597F cual de los dos
+C 0x5982 el byte alto
+C 0x5985 el byte alto del record
+C 0x5988 el del record
+C 0x598A mejor
+C 0x598E peor
+C 0x5992 el segundo
+C 0x599B el ultimo
+C 0x59A3 tres bytes
+C 0x59A6 y se copia
+C 0x59A8 el modo
+C 0x59AB un jugador?
+C 0x59AD a dos jugadores no se ensena
+C 0x59AE el record, tres bytes en BCD
+C 0x59B1 fila 1, columna 7
+C 0x59B7 los puntos del de la derecha
+C 0x59BA fila 1, columna 27
+C 0x59C0 los puntos del de la izquierda
+C 0x59C3 fila 1, columna 7
+C 0x59C7 tres bytes
+C 0x59CD cero: se queda el cero que hay
+C 0x59CF la cifra baja
+C 0x59D1 1 byte
+C 0x59D9 la cifra alta, abajo
+C 0x59DF 1 byte
+C 0x59E5 el byte siguiente
+C 0x59E8 uno menos
+C 0x59F3 la cifra de la izquierda
+C 0x59F5 no es cero: ya esta
+C 0x59FB la otra
+C 0x59FD no es cero: ya esta
+C 0x5A03 1 byte
+C 0x5A06 el blanco
+C 0x5A0D los tres bytes
+C 0x5A18 el puerto de ordenes es el siguiente
+C 0x5A19 el estado del VDP
+C 0x5A1C el puerto del VDP
+C 0x5A21 postura 1: andar hacia dentro
+C 0x5A25 la postura, a la izquierda
+C 0x5A29 0: no ha llegado
+C 0x5A2D FF, ha llegado a su sitio, a la izquierda
+C 0x5A32 hasta el cuadro siguiente
+C 0x5A34 la cuenta general de cuadros
+C 0x5A37 uno de cada ocho cuadros
+C 0x5A3E ha llegado el de la derecha?
+C 0x5A41 la columna 21
+C 0x5A45 su paso
+C 0x5A4D FF, ha llegado a su sitio, a la derecha
+C 0x5A54 la columna, a la izquierda
+C 0x5A57 la columna 8
+C 0x5A5B su paso
+C 0x5A63 FF, ha llegado a su sitio, a la izquierda
+C 0x5A6B hasta el cuadro siguiente
+C 0x5A6D FF, ha llegado a su sitio, a la derecha
+C 0x5A70 el de la derecha, en su sitio?
+C 0x5A75 FF, ha llegado a su sitio, a la izquierda
+C 0x5A78 y el otro?
+C 0x5A7A la cuenta general de cuadros
+C 0x5A7D uno de cada ocho cuadros
+C 0x5A85 el paso: el bit 0 es medio paso, a la derecha
+C 0x5A88 el paso: el bit 0 es medio paso, a la izquierda
+C 0x5A97 la columna, a la izquierda
+C 0x5A9A en medio paso ocupa una columna mas
+C 0x5A9E cuatro columnas
+C 0x5AA2 tres
+C 0x5AA3 una columna negativa?
+C 0x5AA7 una menos
+C 0x5AAB nada a la vista
+C 0x5AB8 fila 0, columna 0
+C 0x5ABB la columna
+C 0x5ABC dibujos, tercio 1, caracter 24
+C 0x5ABF nueve filas mas abajo
+C 0x5AC0 seis filas de alto
+C 0x5AC2 el suelo
+C 0x5AC7 la columna, a la izquierda
+C 0x5ACC si tapaba la raya de la izquierda, se repone
+C 0x5ACF la raya blanca
+C 0x5AD5 la columna, a la derecha
+C 0x5AD8 esta fuera del todo
+C 0x5ADC el paso: el bit 0 es medio paso, a la derecha
+C 0x5AE0 cuatro columnas
+C 0x5AE4 tres
+C 0x5AE6 cabe?
+C 0x5AEA una menos
+C 0x5AEE nada a la vista
+C 0x5AF7 fila 0, columna 0
+C 0x5AFA la columna
+C 0x5AFB dibujos, tercio 1, caracter 24
+C 0x5AFE nueve filas mas abajo
+C 0x5AFF 6 filas
+C 0x5B01 el suelo
+C 0x5B06 la columna, a la derecha
+C 0x5B09 la raya blanca
+C 0x5B0C repone la raya de la derecha
+C 0x5B11 seis filas
+C 0x5B16 la parada: por que cuadro va, a la izquierda
+C 0x5B19 se esta cubriendo?
+C 0x5B1B cubriendose, la espada es otra
+C 0x5B24 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x5B27 a oscuras, solo la silueta
+C 0x5B2B la postura, a la izquierda
+C 0x5B2F dos dibujos por postura
+C 0x5B31 el paso: el bit 0 es medio paso, a la izquierda
+C 0x5B34 el paso
+C 0x5B37 datos: tabla figuras izq
+C 0x5B3C la postura, a la izquierda
+C 0x5B40 dos dibujos por postura
+C 0x5B42 el paso: el bit 0 es medio paso, a la izquierda
+C 0x5B45 el paso
+C 0x5B48 datos: tabla figuras a oscuras
+C 0x5B4F la columna, a la izquierda
+C 0x5B52 cuatro columnas
+C 0x5B54 una columna negativa?
+C 0x5B59 una menos
+C 0x5B5E nada a la vista
+C 0x5B6A fila 0, columna 0
+C 0x5B6D la columna
+C 0x5B6E dibujos, tercio 1, caracter 24
+C 0x5B71 nueve filas mas abajo
+C 0x5B73 el ancho
+C 0x5B76 cuatro?
+C 0x5B7A no: una menos
+C 0x5B7C tres o cuatro columnas
+C 0x5B7E donde estan los nombres
+C 0x5B86 lo que no se ve
+C 0x5B8A seis filas
+C 0x5B92 se salta lo que no se ve
+C 0x5B9A y la fila
+C 0x5B9F la de debajo
+C 0x5BA5 la parada: por que cuadro va, a la derecha
+C 0x5BA8 se esta cubriendo?
+C 0x5BB3 la postura, a la derecha
+C 0x5BB7 dos dibujos por postura
+C 0x5BB9 el paso: el bit 0 es medio paso, a la derecha
+C 0x5BBC el paso
+C 0x5BBF datos: tabla figuras der
+C 0x5BC6 la columna, a la derecha
+C 0x5BC9 la columna 32
+C 0x5BCB esta fuera
+C 0x5BCF cuatro columnas
+C 0x5BD2 cabe?
+C 0x5BD6 una menos
+C 0x5BDA nada a la vista
+C 0x5BE7 fila 0, columna 0
+C 0x5BEA la columna
+C 0x5BEB dibujos, tercio 1, caracter 24
+C 0x5BEE nueve filas mas abajo
+C 0x5BF0 el ancho
+C 0x5BF3 cuatro?
+C 0x5BF6 por eso los de tres pierden una columna de mas al salir
+C 0x5BF7 no: una menos
+C 0x5BFB donde estan los nombres
+C 0x5C03 lo que no se ve
+C 0x5C07 seis filas
+C 0x5C14 la fila
+C 0x5C16 y lo que no se ve
+C 0x5C1B la de debajo
+C 0x5C23 el golpe: por que cuadro va, a la derecha
+C 0x5C27 ya esta atacando
+C 0x5C28 las teclas del jugador 1
+C 0x5C2B sus dos botones
+C 0x5C2D un boton: atacar o cubrirse
+C 0x5C30 el golpe: por que cuadro va, a la izquierda
+C 0x5C33 el otro da en el cuadro siguiente: quieto
+C 0x5C38 la cuenta general de cuadros
+C 0x5C3B uno de cada ocho cuadros
+C 0x5C3E la parada: por que cuadro va, a la derecha
+C 0x5C41 se esta cubriendo?
+C 0x5C42 cubriendose no se anda
+C 0x5C46 la columna, a la izquierda
+C 0x5C49 la columna, a la derecha
+C 0x5C4C cerca del borde izquierdo
+C 0x5C50 cerca del derecho
+C 0x5C54 la distancia
+C 0x5C55 diez columnas o mas: se acerca
+C 0x5C59 su paso
+C 0x5C62 menos de seis: se aparta
+C 0x5C64 menos de seis
+C 0x5C6A cuantas vueltas
+C 0x5C73 uno: se acerca
+C 0x5C75 su paso
+C 0x5C81 el paso: el bit 0 es medio paso, a la derecha
+C 0x5C8B el paso: el bit 0 es medio paso, a la izquierda
+C 0x5C92 el golpe: por que cuadro va, a la izquierda
+C 0x5C95 esta dando?
+C 0x5C97 las del jugador 2, o lo que decide el ordenador
+C 0x5C9A sus dos botones
+C 0x5C9F el golpe: por que cuadro va, a la derecha
+C 0x5CA2 cuadro 29
+C 0x5CA6 la cuenta general de cuadros
+C 0x5CA9 uno de cada ocho cuadros
+C 0x5CAC la parada: por que cuadro va, a la izquierda
+C 0x5CAF se esta cubriendo?
+C 0x5CB4 la distancia entre los dos
+C 0x5CB7 pegados: se aparta
+C 0x5CB9 cuatro o menos
+C 0x5CBD nueve o mas: se acerca
+C 0x5CBF nueve o mas
+C 0x5CC2 a media distancia manda donde este en la sala
+C 0x5CC5 a la izquierda del todo
+C 0x5CC9 hasta la 8
+C 0x5CCD hasta la 13
+C 0x5CD1 hasta la 20
+C 0x5CD7 cuanto lleva junto a un borde
+C 0x5CDA lo que lleva alli
+C 0x5CDC diez veces
+C 0x5CE0 harto
+C 0x5CE4 cuanto lleva junto a un borde
+C 0x5CE7 harto?
+C 0x5CEB lo que lleva alli
+C 0x5CF3 cuanto lleva junto a un borde, a la izquierda
+C 0x5CFB cuantas vueltas
+C 0x5D04 uno: se acerca
+C 0x5D08 cuanto lleva junto a un borde
+C 0x5D0B harto?
+C 0x5D0F lo que lleva alli
+C 0x5D15 harto
+C 0x5D19 cuanto lleva junto a un borde
+C 0x5D1C lo que lleva alli
+C 0x5D24 la ficha del de la izquierda
+C 0x5D28 la columna 21
+C 0x5D2C cuanto mas nivel, mas veces se queda quieto
+C 0x5D2F de 0 a 15
+C 0x5D32 el nivel
+C 0x5D36 la dureza, entre dos
+C 0x5D39 se queda quieto
+C 0x5D43 la ficha del de la izquierda
+C 0x5D47 la columna 2
+C 0x5D52 el golpe: por que cuadro va, a la derecha
+C 0x5D55 ya esta dando?
+C 0x5D57 las teclas del jugador 1
+C 0x5D5B las direcciones
+C 0x5D5D sin direccion no hay golpe
+C 0x5D60 el otro esta dando: solo puede cubrirse
+C 0x5D63 puede atacar?
+C 0x5D6E la direccion apretada
+C 0x5D75 bit 6: parada
+C 0x5D78 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x5D7B ha cambiado?
+C 0x5D7C ya la tenia
+C 0x5D7D la parada: por que cuadro va, a la derecha
+C 0x5D81 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x5D8B el boton de atacar
+C 0x5D90 la parada: por que cuadro va, a la derecha
+C 0x5D97 la direccion apretada
+C 0x5D9E bit 7: golpe
+C 0x5DA0 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x5DA3 posturas 4 a 7
+C 0x5DA6 la postura, a la derecha
+C 0x5DA9 empieza
+C 0x5DAE el golpe: por que cuadro va, a la izquierda
+C 0x5DB1 ya esta dando?
+C 0x5DB3 las del jugador 2, o lo que decide el ordenador
+C 0x5DB7 las direcciones
+C 0x5DBC bit 7: no puede empezar un golpe, a la izquierda
+C 0x5DBF puede atacar?
+C 0x5DCA la direccion apretada
+C 0x5DD1 bit 6: parada
+C 0x5DD4 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x5DD7 ha cambiado?
+C 0x5DD9 la parada: por que cuadro va, a la izquierda
+C 0x5DDD que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x5DE7 el boton de atacar
+C 0x5DEC la parada: por que cuadro va, a la izquierda
+C 0x5DF3 la direccion apretada
+C 0x5DFA bit 7: golpe
+C 0x5DFC que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x5DFF posturas 4 a 7
+C 0x5E02 la postura, a la izquierda
+C 0x5E05 el golpe: por que cuadro va, a la izquierda
+C 0x5E0A medio paso
+C 0x5E0F una columna a la izquierda
+C 0x5E11 medio paso
+C 0x5E16 una columna a la izquierda
+C 0x5E18 medio paso
+C 0x5E1D una columna a la derecha
+C 0x5E1F la postura, a la derecha
+C 0x5E22 estaba dando un men?
+C 0x5E24 el men lleva dibujos aparte: se reponen
+C 0x5E27 la postura, a la izquierda
+C 0x5E2A estaba dando un men?
+C 0x5E2F FF, ha llegado a su sitio, a la izquierda
+C 0x5E33 FF, ha llegado a su sitio, a la derecha
+C 0x5E37 postura 8
+C 0x5E3B la postura, a la izquierda
+C 0x5E40 hasta el cuadro siguiente
+C 0x5E42 la cuenta general de cuadros
+C 0x5E45 uno de cada ocho cuadros
+C 0x5E4C la columna, a la derecha
+C 0x5E4F la columna 21
+C 0x5E53 su paso
+C 0x5E62 FF, ha llegado a su sitio, a la derecha
+C 0x5E69 la columna, a la izquierda
+C 0x5E6C la columna 8
+C 0x5E70 su paso
+C 0x5E7F FF, ha llegado a su sitio, a la izquierda
+C 0x5E87 hasta el cuadro siguiente
+C 0x5E89 FF, ha llegado a su sitio, a la derecha
+C 0x5E8C el de la derecha, en su sitio?
+C 0x5E91 FF, ha llegado a su sitio, a la izquierda
+C 0x5E96 la cuenta general de cuadros
+C 0x5E99 uno de cada ocho cuadros
+C 0x5EA1 el paso: el bit 0 es medio paso, a la derecha
+C 0x5EA4 el paso: el bit 0 es medio paso, a la izquierda
+C 0x5EAA sonido 85: se va el perdedor
+C 0x5EAF al acabar, los dibujos de siempre
+C 0x5EB3 la postura, a la derecha
+C 0x5EB8 hasta el cuadro siguiente
+C 0x5EB9 hasta el cuadro siguiente
+C 0x5EC3 quien ha ganado: 1, derecha; 2, izquierda
+C 0x5EC9 FF, ha llegado a su sitio, a la izquierda
+C 0x5ECC FF, ha llegado a su sitio, a la derecha
+C 0x5ECF quien se va
+C 0x5ED0 ha perdido el de la izquierda
+C 0x5ED6 postura 9
+C 0x5EDA la postura, a la izquierda
+C 0x5EDE el modo
+C 0x5EE1 si gana el ordenador, sin musica
+C 0x5EE7 la peticion de sonido
+C 0x5EEB hasta el cuadro siguiente
+C 0x5EEC hasta el cuadro siguiente
+C 0x5EF1 el paso: el bit 0 es medio paso, a la derecha
+C 0x5EF7 la columna, a la derecha
+C 0x5EFA fuera de la pantalla
+C 0x5F01 su paso
+C 0x5F0A el publico
+C 0x5F12 sonido 85: se va el perdedor
+C 0x5F1B la postura, a la izquierda
+C 0x5F1F la postura, a la derecha
+C 0x5F23 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x5F26 a oscuras?
+C 0x5F28 a oscuras desaparece de golpe
+C 0x5F2C hasta el cuadro siguiente
+C 0x5F2D hasta el cuadro siguiente
+C 0x5F32 el paso: el bit 0 es medio paso, a la izquierda
+C 0x5F38 la columna, a la izquierda
+C 0x5F3B la columna -4
+C 0x5F42 su paso
+C 0x5F56 el modo
+C 0x5F59 individual?
+C 0x5F5C los que ha perdido el de la izquierda
+C 0x5F5F era el ultimo
+C 0x5F61 era el ultimo
+C 0x5F62 que no parpadee
+C 0x5F64 los puestos no parpadean
+C 0x5F67 los que ha perdido el equipo de la derecha
+C 0x5F6D magenta: ha perdido
+C 0x5F72 los que ha perdido el de la izquierda
+C 0x5F78 blanco sobre negro: sigue
+C 0x5F80 el modo
+C 0x5F83 individual?
+C 0x5F86 los que ha perdido el equipo de la derecha
+C 0x5F89 era el ultimo
+C 0x5F8E los puestos no parpadean
+C 0x5F91 los que ha perdido el de la izquierda
+C 0x5F97 magenta: ha perdido
+C 0x5F9C los que ha perdido el equipo de la derecha
+C 0x5FA2 blanco sobre negro: sigue
+C 0x5FAB colores, tercio 3, caracter 98
+C 0x5FAE hacia atras: el quinto es el primero
+C 0x5FB0 64 bytes
+C 0x5FBA colores, tercio 3, caracter 70
+C 0x5FBD hacia atras
+C 0x5FBF 64 bytes
+C 0x5FC5 por 64
+C 0x5FD5 el golpe: por que cuadro va, a la derecha
+C 0x5FD8 hay golpe?
+C 0x5FDE acaba de empezar
+C 0x5FE0 un cuadro mas
+C 0x5FE1 el golpe: por que cuadro va, a la derecha
+C 0x5FE4 cuadro 15: el grito
+C 0x5FE9 cuadro 30: el golpe
+C 0x5FEF la postura, a la derecha
+C 0x5FF2 el men lleva dibujos aparte
+C 0x5FF7 el segundo dibujo, con el pie adelantado
+C 0x5FFB la columna, a la derecha
+C 0x5FFE cuantas columnas avanza cada golpe
+C 0x6001 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x6004 que golpe
+C 0x600A cuantas columnas
+C 0x600C hacia la izquierda
+C 0x600E la columna, a la izquierda
+C 0x6011 lo que se ha pasado, con el signo cambiado
+C 0x6014 de una a tres columnas al otro lado
+C 0x6018 la columna, a la derecha
+C 0x601E una columna menos de avance
+C 0x601F FALLO: dec no toca el acarreo, que el cp 04 acaba de dejar a uno; salta siempre y no frena nunca
+C 0x6025 el primer cuadro
+C 0x6026 el golpe: por que cuadro va, a la derecha
+C 0x602C el paso: el bit 0 es medio paso, a la derecha
+C 0x6030 la postura, a la derecha
+C 0x6033 men
+C 0x6038 datos: dibujos men
+C 0x603B dibujos, tercio 2, caracter 00
+C 0x603E 18 caracteres
+C 0x6043 colores, tercio 2, caracter 00
+C 0x6046 datos: colores men
+C 0x604C datos: colores men der
+C 0x604F colores, tercio 2, caracter 09
+C 0x6058 la parada: por que cuadro va, a la derecha
+C 0x605B se esta cubriendo?
+C 0x605D un cuadro mas
+C 0x605E se acabo
+C 0x6063 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x6066 la parada: por que cuadro va, a la derecha
+C 0x606A la parada: por que cuadro va, a la derecha
+C 0x606D la cuenta general de cuadros
+C 0x6070 uno de cada ocho cuadros
+C 0x6073 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x607B el paso: el bit 0 es medio paso, a la derecha
+C 0x6081 el golpe: por que cuadro va, a la izquierda
+C 0x6084 hay golpe?
+C 0x608D un cuadro mas
+C 0x608E el golpe: por que cuadro va, a la izquierda
+C 0x6091 cuadro 15: el grito
+C 0x6096 cuadro 30: el golpe
+C 0x609C el men
+C 0x60A4 el paso: el bit 0 es medio paso, a la izquierda
+C 0x60A8 la columna, a la izquierda
+C 0x60AB datos: avance izq
+C 0x60AE que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x60B1 que golpe
+C 0x60B7 cuantas columnas
+C 0x60B9 en la columna 21 no avanza mas
+C 0x60BD hacia la derecha
+C 0x60BE la columna, a la izquierda
+C 0x60C4 el modo
+C 0x60C7 juegan dos
+C 0x60CA el ordenador, sin teclas
+C 0x60CB las del jugador 2, o lo que decide el ordenador
+C 0x60CF el primer cuadro
+C 0x60D0 el golpe: por que cuadro va, a la izquierda
+C 0x60D6 el paso: el bit 0 es medio paso, a la izquierda
+C 0x60DA men
+C 0x60E2 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x60E5 a oscuras?
+C 0x60E9 datos: dibujos men
+C 0x60EC dibujos, tercio 2, caracter 61
+C 0x60EF 144 bytes
+C 0x60F5 colores, tercio 2, caracter 61
+C 0x60F8 datos: colores men
+C 0x6101 dibujos, tercio 2, caracter 61
+C 0x6104 datos: dibujos men silueta
+C 0x6107 136 bytes
+C 0x6110 la parada: por que cuadro va, a la izquierda
+C 0x6113 se esta cubriendo?
+C 0x6115 un cuadro mas
+C 0x6116 sesenta
+C 0x611B que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x611E la parada: por que cuadro va, a la izquierda
+C 0x6122 la parada: por que cuadro va, a la izquierda
+C 0x6125 la cuenta general de cuadros
+C 0x6128 uno de cada ocho cuadros
+C 0x612B que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x6133 el paso: el bit 0 es medio paso, a la izquierda
+C 0x6139 el modo
+C 0x613C un jugador?
+C 0x6140 las del jugador 2, o lo que decide el ordenador
+C 0x6144 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x6147 a oscuras no se quita el casco nadie
+C 0x614C 128 cuadros de rotulo
+C 0x614E la cuenta general de cuadros
+C 0x6152 hasta el cuadro siguiente
+C 0x6154 la cuenta general de cuadros
+C 0x6157 se ha acabado este rato?
+C 0x615C uno de cada ocho cuadros
+C 0x6161 cada ocho cuadros, un color
+C 0x6162 un color cada ocho cuadros
+C 0x6164 cuatro colores
+C 0x6169 datos: colores final a oscuras
+C 0x616D el que toca
+C 0x6175 la cuenta general de cuadros
+C 0x6179 hasta el cuadro siguiente
+C 0x617B la cuenta general de cuadros
+C 0x617E se ha acabado este rato?
+C 0x6182 uno de cada ocho cuadros
+C 0x6187 cada ocho cuadros, un color
+C 0x618A cuatro colores
+C 0x618F datos: colores final a oscuras
+C 0x6193 el que toca
+C 0x6199 colores, tercio 2, caracter 00
+C 0x619C 264 bytes
+C 0x61A2 colores, tercio 2, caracter 61
+C 0x61A5 264 bytes
+C 0x61AB dibujo de sprite 10
+C 0x61AE medio sprite de la espada
+C 0x61B1 32 bytes
+C 0x61B7 quien ha ganado: 1, derecha; 2, izquierda
+C 0x61BA el de la derecha
+C 0x61C2 dibujos, tercio 2, caracter 61
+C 0x61C5 datos: dibujos sin casco
+C 0x61C8 368 bytes
+C 0x61CE a donde sigue despues de pintar los colores
+C 0x61D2 colores, tercio 2, caracter 61
+C 0x61D5 datos: colores sin casco
+C 0x61DB el modo
+C 0x61DE un jugador?
+C 0x61E0 dos jugadores: ropa blanca
+C 0x61E1 colores, tercio 2, caracter 7C
+C 0x61E4 datos: colores sin casco rival
+C 0x61E7 la ropa del rival
+C 0x61EA la postura, a la izquierda
+C 0x61F3 la cuenta general de cuadros
+C 0x61F7 hasta el cuadro siguiente
+C 0x61F9 la cuenta general de cuadros
+C 0x61FC se ha acabado este rato?
+C 0x6201 uno de cada ocho cuadros
+C 0x6206 cada ocho cuadros, un color
+C 0x6209 cuatro colores
+C 0x620E datos: colores final
+C 0x6212 el que toca
+C 0x6218 el modo
+C 0x621B dos jugadores: siempre chico
+C 0x6221 los millares de los puntos del jugador
+C 0x6224 la cifra de los millares
+C 0x6227 la ultima cifra de los segundos que quedaban en el combate
+C 0x622A son la misma?
+C 0x622B SECRETO: si coinciden, una chica
+C 0x6231 la chica
+C 0x6233 la postura, a la izquierda
+C 0x6237 hasta el cuadro siguiente
+C 0x6239 la cuenta general de cuadros
+C 0x623C se ha acabado este rato?
+C 0x6241 uno de cada ocho cuadros
+C 0x6246 cada ocho cuadros, un color
+C 0x6249 cuatro colores
+C 0x624E datos: colores final
+C 0x6252 el que toca
+C 0x6256 la cuenta general de cuadros
+C 0x6259 uno de cada dieciseis
+C 0x6260 el paso: el bit 0 es medio paso, a la izquierda
+C 0x626A la cuenta general de cuadros
+C 0x626E hasta el cuadro siguiente
+C 0x6270 la cuenta general de cuadros
+C 0x6273 se ha acabado este rato?
+C 0x6277 uno de cada ocho cuadros
+C 0x627C cada ocho cuadros, un color
+C 0x627F cuatro colores
+C 0x6284 datos: colores final
+C 0x6288 el que toca
+C 0x628C la cuenta general de cuadros
+C 0x628F uno de cada dieciseis
+C 0x6296 el paso: el bit 0 es medio paso, a la izquierda
+C 0x62A1 dibujos, tercio 2, caracter 00
+C 0x62A4 datos: dibujos sin casco
+C 0x62A7 368 bytes
+C 0x62AD colores, tercio 2, caracter 00
+C 0x62B0 datos: colores sin casco
+C 0x62B6 colores, tercio 2, caracter 26
+C 0x62B9 datos: colores chica der
+C 0x62BF la postura, a la derecha
+C 0x62C8 la cuenta general de cuadros
+C 0x62CC hasta el cuadro siguiente
+C 0x62CE la cuenta general de cuadros
+C 0x62D1 se ha acabado este rato?
+C 0x62D6 uno de cada ocho cuadros
+C 0x62DB cada ocho cuadros, un color
+C 0x62DE cuatro colores
+C 0x62E3 datos: colores final
+C 0x62E7 el que toca
+C 0x62EF la postura, a la derecha
+C 0x62F3 hasta el cuadro siguiente
+C 0x62F5 la cuenta general de cuadros
+C 0x62F8 se ha acabado este rato?
+C 0x62FD uno de cada ocho cuadros
+C 0x6302 cada ocho cuadros, un color
+C 0x6305 cuatro colores
+C 0x630A datos: colores final
+C 0x630E el que toca
+C 0x6312 la cuenta general de cuadros
+C 0x6315 uno de cada dieciseis
+C 0x631C el paso: el bit 0 es medio paso, a la derecha
+C 0x6326 la cuenta general de cuadros
+C 0x632A hasta el cuadro siguiente
+C 0x632C la cuenta general de cuadros
+C 0x632F se ha acabado este rato?
+C 0x6333 uno de cada ocho cuadros
+C 0x6338 cada ocho cuadros, un color
+C 0x633B cuatro colores
+C 0x6340 datos: colores final
+C 0x6344 el que toca
+C 0x6348 la cuenta general de cuadros
+C 0x634B uno de cada dieciseis
+C 0x6352 el paso: el bit 0 es medio paso, a la derecha
+C 0x635A que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x635D que golpe
+C 0x635F fila 5, columna 19
+C 0x6364 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x6367 que golpe
+C 0x6369 fila 5, columna 6
+C 0x636C datos: tabla gritos
+C 0x6373 3 filas de 7
+C 0x6379 el modo
+C 0x637C individual?
+C 0x637E por equipos vuelven a su sitio
+C 0x6382 un cuadro de reloj
+C 0x6386 hasta el cuadro siguiente
+C 0x638A distinto de cero: el reloj no cuenta
+C 0x638D la columna, a la derecha
+C 0x6390 la columna 24
+C 0x6392 uno esta contra la derecha
+C 0x6395 la columna, a la izquierda
+C 0x6398 la columna 5
+C 0x639A o contra la izquierda
+C 0x63A2 la cuenta general de cuadros
+C 0x63A5 uno de cada ocho cuadros
+C 0x63AF su paso
+C 0x63B2 la columna, a la derecha
+C 0x63B5 la 27: no puede mas
+C 0x63BA su paso
+C 0x63BD la columna, a la izquierda
+C 0x63C0 la 2: no puede mas
+C 0x63CA la columna, a la derecha
+C 0x63CD la columna, a la izquierda
+C 0x63D1 nueve columnas
+C 0x63D5 distinto de cero: el reloj no cuenta
+C 0x63D9 hasta el cuadro siguiente
+C 0x63DD distinto de cero: el reloj no cuenta
+C 0x63E2 la cuenta general de cuadros
+C 0x63E5 uno de cada ocho cuadros
+C 0x63EC su paso
+C 0x63EF la columna, a la derecha
+C 0x63F2 la 24
+C 0x63F7 su paso
+C 0x63FA la columna, a la izquierda
+C 0x6403 la columna, a la derecha
+C 0x6406 la columna, a la izquierda
+C 0x640A nueve columnas
+C 0x640E distinto de cero: el reloj no cuenta
+C 0x6412 hasta el cuadro siguiente
+C 0x6416 distinto de cero: el reloj no cuenta
+C 0x641B la cuenta general de cuadros
+C 0x641E uno de cada ocho cuadros
+C 0x6425 su paso
+C 0x6428 la columna, a la derecha
+C 0x642E su paso
+C 0x6431 la columna, a la izquierda
+C 0x6434 la 5
+C 0x643C la columna, a la derecha
+C 0x643F la columna, a la izquierda
+C 0x6443 nueve columnas
+C 0x6447 distinto de cero: el reloj no cuenta
+C 0x644B hasta el cuadro siguiente
+C 0x644F distinto de cero: el reloj no cuenta
+C 0x6457 la postura, a la derecha
+C 0x645B la postura, a la izquierda
+C 0x6460 6 cuadros, mas o menos
+C 0x6467 datos: tabla espadas der
+C 0x646A la postura, a la derecha
+C 0x6470 dos por postura
+C 0x6472 el paso: el bit 0 es medio paso, a la derecha
+C 0x6475 el paso
+C 0x647B el primer byte
+C 0x647D 0: hay que subir el dibujo
+C 0x6482 sprite 0
+C 0x6485 la columna, a la derecha
+C 0x6492 la linea
+C 0x6496 nueve bits: puede salirse
+C 0x6498 a la izquierda del cero?
+C 0x649C negativa
+C 0x649D por ocho
+C 0x64A6 negativa?
+C 0x64AB la columna del sprite
+C 0x64AE se sale?
+C 0x64AF fuera de la pantalla
+C 0x64B7 el dibujo
+C 0x64BB el color
+C 0x64C8 negativa?
+C 0x64CD la columna del segundo
+C 0x64D1 se sale?
+C 0x64D9 el dibujo
+C 0x64DD el color
+C 0x64E1 datos: sprite fuera
+C 0x64E5 a la VRAM
+C 0x64F0 datos: sprite fuera
+C 0x64F4 a la VRAM
+C 0x64F8 datos: tabla espadas izq
+C 0x64FB la postura, a la izquierda
+C 0x6501 dos por postura
+C 0x6503 el paso: el bit 0 es medio paso, a la izquierda
+C 0x6506 el paso
+C 0x650E hay que subirlo?
+C 0x6513 sprite 2
+C 0x6516 la columna, a la izquierda
+C 0x651C dibujos, tercio 2, caracter 00
+C 0x651F datos: dibujos luchador der
+C 0x6522 776 bytes
+C 0x6528 colores, tercio 2, caracter 00
+C 0x652B datos: colores luchador der
+C 0x652E por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x6531 a oscuras?
+C 0x6539 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x653C a oscuras?
+C 0x6541 a oscuras, la silueta
+C 0x6544 dibujos, tercio 2, caracter 61
+C 0x6547 datos: dibujos luchador izq
+C 0x654A 736 bytes
+C 0x6550 colores, tercio 2, caracter 61
+C 0x6553 datos: colores luchador izq
+C 0x6559 dibujos, tercio 2, caracter 00
+C 0x655C datos: dibujos se va izq
+C 0x655F 34 caracteres
+C 0x6564 dibujos, tercio 2, caracter 22
+C 0x6567 datos: dibujos se va der 2
+C 0x656A 280 bytes
+C 0x6570 colores, tercio 2, caracter 00
+C 0x6573 datos: colores se va der
+C 0x6576 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x6579 a oscuras?
+C 0x6581 dibujos, tercio 2, caracter 61
+C 0x6584 datos: dibujos se va izq
+C 0x6587 272 bytes
+C 0x658D colores, tercio 2, caracter 61
+C 0x6590 datos: colores se va izq
+C 0x6596 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x6599 bit 6: parada
+C 0x659B no se cubre
+C 0x659C datos: tabla guardia der
+C 0x659F sprite 0
+C 0x65A2 paso y columna
+C 0x65A8 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x65AB bit 6: parada
+C 0x65AE datos: tabla guardia izq
+C 0x65B1 sprite 2
+C 0x65B4 la ficha del de la izquierda
+C 0x65B8 que golpe para
+C 0x65BE el paso
+C 0x65C5 sube el dibujo
+C 0x65CF la postura, a la derecha
+C 0x65D2 el jugador, tras ganar a un equipo
+C 0x65D6 el modo
+C 0x65D9 un jugador?
+C 0x65DB si gana el ordenador, no
+C 0x65DC cual de los dos dibujos del publico
+C 0x65E0 cual de los dos dibujos del publico
+C 0x65E3 fila 17, columna 0
+C 0x65E6 2 filas de 32
+C 0x65E9 datos: publico salta 1
+C 0x65EC par o impar
+C 0x65F0 datos: publico salta 2
+C 0x65F6 tal cual o vuelta
+C 0x65F8 tal cual
+C 0x65FB el dibujo
+C 0x65FF que pareja
+C 0x6602 los sprites 98 y 9C
+C 0x6608 los A0 y A4
+C 0x6612 el dibujo
+C 0x6616 que pareja
+C 0x6619 dibujo de sprite 98
+C 0x661F dibujo de sprite A0
+C 0x6622 64 bytes
+C 0x69DF la dureza de la izquierda en la muestra
+C 0x69E2 la dureza del ordenador
+C 0x69E5 la ficha de la izquierda hace de propia
+C 0x69E9 la ficha del de la derecha
+C 0x69EC y detras, una copia de la otra
+C 0x69EF 64 bytes
+C 0x69F2 y se copia
+C 0x69F4 las teclas del jugador 1
+C 0x69F7 cambia de sitio las teclas de uno y otro
+C 0x69F8 las de uno a las del otro
+C 0x69FA las teclas del jugador 1
+C 0x6A00 las teclas del jugador 1
+C 0x6A06 las teclas del jugador 1
+C 0x6A09 y deshace el cambio
+C 0x6A0D la dureza del segundo
+C 0x6A10 la dureza del ordenador
+C 0x6A14 el golpe: por que cuadro va, a la izquierda
+C 0x6A17 ya da
+C 0x6A18 ya esta dando
+C 0x6A19 el golpe: por que cuadro va, a la derecha
+C 0x6A1C el otro va por la mitad del golpe: momento de cubrirse
+C 0x6A21 la columna, a la izquierda
+C 0x6A24 la columna, a la derecha
+C 0x6A27 columnas entre los dos
+C 0x6A2A siempre positiva
+C 0x6A2C la distancia entre los dos
+C 0x6A2F la misma?
+C 0x6A33 distancia nueva: desde cero
+C 0x6A38 un cuadro mas
+C 0x6A39 el modo
+C 0x6A3C un jugador?
+C 0x6A3E dos jugadores: no hay nada que pensar
+C 0x6A3F a los diez cuadros sin cambiar
+C 0x6A41 diez?
+C 0x6A44 aun no
+C 0x6A45 datos: tabla ataque
+C 0x6A48 la dureza del ordenador
+C 0x6A4B de 11 en adelante, todas igual
+C 0x6A4F la ultima vale para todo lo que venga
+C 0x6A51 rutina que decide
+C 0x6A58 0 a 31
+C 0x6A5B la dureza del ordenador
+C 0x6A61 cuantos de esos 32 son atacar
+C 0x6A65 cuantas de 32
+C 0x6A67 le toca?
+C 0x6A6F de 0 a 31
+C 0x6A71 una de cada 32
+C 0x6A73 la distancia entre los dos
+C 0x6A76 tres o menos: no
+C 0x6A7A diez o mas: no
+C 0x6A81 nueve columnas: cualquiera de los cuatro
+C 0x6A85 ocho: tsuki
+C 0x6A8A seis: kote
+C 0x6A8F menos: no
+C 0x6A92 siete: men o do
+C 0x6A95 a cara o cruz
+C 0x6AA0 uno de cuatro
+C 0x6AA2 datos: tabla cualquier golpe
+C 0x6AAA la distancia entre los dos
+C 0x6AAD los cuadros que lleva igual
+C 0x6AB0 las del jugador 2, o lo que decide el ordenador
+C 0x6AB5 las del jugador 2, o lo que decide el ordenador
+C 0x6AB8 el modo
+C 0x6ABB en las muestras lo piensa en cada cuadro
+C 0x6ABD en la muestra
+C 0x6ABE bit 7: ya ha pensado que hacer con este golpe, a la izquierda
+C 0x6AC3 el modo
+C 0x6AC6 un jugador?
+C 0x6AC8 a dos jugadores no
+C 0x6ACB que golpe es
+C 0x6ACF es un golpe?
+C 0x6AD3 ya se cubre
+C 0x6AD8 ya lo ha pensado para este golpe
+C 0x6ADF datos: tabla parada
+C 0x6AE2 la dureza del ordenador
+C 0x6AE5 de 11 en adelante, todas igual
+C 0x6AF2 de 0 a 31
+C 0x6AF5 la dureza del ordenador
+C 0x6B01 datos: se da cuenta
+C 0x6B05 cuantas de 32
+C 0x6B07 le toca?
+C 0x6B08 si: a cubrirse; los siete bytes de detras no se ejecutan
+C 0x6B17 de 0 a 31
+C 0x6B1A la dureza del ordenador
+C 0x6B20 cuantas de 32
+C 0x6B24 cuantas de 32
+C 0x6B2B que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x6B2E sigue el golpe?
+C 0x6B33 cual
+C 0x6B3C bit 4: cubrirse
+C 0x6B3E las del jugador 2, o lo que decide el ordenador
+C 0x6B42 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x6B45 sigue el golpe?
+C 0x6B4A la direccion anterior
+C 0x6B4B cual
+C 0x6B56 las del jugador 2, o lo que decide el ordenador
+C 0x6B5A 0x20, atacar; 0x01, arriba
+C 0x6B5E 0x20, atacar; 0x02, abajo
+C 0x6B62 0x20, atacar; 0x04, izquierda
+C 0x6B66 desde la tabla de nueve columnas llega con A de 0 a 3
+C 0x6B69 0x20, atacar; 0x08, derecha
+C 0x6B6D el modo
+C 0x6B70 un jugador?
+C 0x6B72 solo un jugador
+C 0x6B73 individual?
+C 0x6B75 e individual
+C 0x6B76 el combate siguiente, a oscuras
+C 0x6B79 toca a oscuras?
+C 0x6B7A el anterior no se gano en los ultimos nueve segundos
+C 0x6B7C 4: a oscuras, puntos por diez
+C 0x6B7E por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x6B82 el combate siguiente, a oscuras
+C 0x6B8F colores, tercio 2, caracter 00
+C 0x6B92 datos: colores luchador der
+C 0x6B98 colores, tercio 1, caracter 30
+C 0x6B9B datos: colores bocadillo
+C 0x6B9E los bocadillos, negros con letra blanca
+C 0x6BA1 el publico, negro
+C 0x6BA4 negro sobre negro
+C 0x6BA6 392 bytes
+C 0x6BAE por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x6BB1 venia de uno a oscuras?
+C 0x6BB5 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x6BC2 colores, tercio 2, caracter 00
+C 0x6BC5 datos: colores luchador der
+C 0x6BCE colores, tercio 3, caracter A0
+C 0x6BD1 datos: colores publico
+C 0x6BD9 colores, tercio 1, caracter E8
+C 0x6BDC 192 bytes
+C 0x6BDF negro sobre negro
+C 0x6BE4 colores, tercio 2, caracter E8
+C 0x6BE7 192 bytes
+C 0x6BEA negro sobre negro
+C 0x6BEF colores, tercio 3, caracter E8
+C 0x6BF2 96 bytes
+C 0x6BF5 negro sobre negro
+C 0x6BFA dibujos, tercio 2, caracter C0
+C 0x6BFD datos: dibujos juez cabeza
+C 0x6C00 144 bytes
+C 0x6C06 colores, tercio 1, caracter E8
+C 0x6C09 datos: colores pared
+C 0x6C12 colores, tercio 2, caracter E8
+C 0x6C15 datos: colores pared
+C 0x6C1B colores, tercio 3, caracter E8
+C 0x6C1E datos: colores pared
+C 0x6C24 dibujos, tercio 2, caracter 61
+C 0x6C27 datos: dibujos silueta
+C 0x6C2A 840 bytes
+C 0x6C30 colores, tercio 2, caracter 61
+C 0x6C33 blanco sobre negro
+C 0x6C91 la que tenia mas esto
+C 0x6C92 el tope
+C 0x6C96 80
+C 0x6C9E se resta
+C 0x6CA0 la que tenia menos esto
+C 0x6CA1 por debajo
+C 0x6CA5 el modo
+C 0x6CA8 por equipos no hay energia
+C 0x6CAC hay partida
+C 0x6CB0 en el titulo tampoco
+C 0x6CB5 guardada
+C 0x6CB6 bit 6, pintar las barras; bit 7, ya llenas
+C 0x6CC0 su energia
+C 0x6CC3 el de la izquierda?
+C 0x6CC6 su energia
+C 0x6CCC al acabar, el aviso de poca energia
+C 0x6CD0 el modo
+C 0x6CD3 hay partida?
+C 0x6CD7 en el titulo?
+C 0x6CDC por equipos no hay
+C 0x6CDF el combate no esta en marcha
+C 0x6CE0 bit 6, pintar las barras; bit 7, ya llenas
+C 0x6CE5 el bit 7: ya se ha llenado
+C 0x6CE9 80
+C 0x6CEB su energia
+C 0x6CEE su energia
+C 0x6CF2 ha cambiado?
+C 0x6CF5 ya se pinta
+C 0x6CF7 su energia
+C 0x6CFA fila 22, columna 4
+C 0x6D00 su energia
+C 0x6D03 fila 22, columna 18
+C 0x6D0B diez caracteres; el primero cuenta de 73 en adelante
+C 0x6D0F llega hasta aqui?
+C 0x6D12 vacio
+C 0x6D17 lleno?
+C 0x6D1B lleno
+C 0x6D1F el 31 es un punto
+C 0x6D27 a la VRAM
+C 0x6D2C ocho menos
+C 0x6D39 diez caracteres
+C 0x6D3D llega hasta aqui?
+C 0x6D45 lleno?
+C 0x6D4D el 41 es un punto
+C 0x6D55 a la VRAM
+C 0x6D62 la energia, a la derecha
+C 0x6D65 azul claro
+C 0x6D67 cuarenta
+C 0x6D6B amarillo
+C 0x6D6D quince
+C 0x6D71 rojo
+C 0x6D73 el color de su barra, a la derecha
+C 0x6D77 ya es de ese color
+C 0x6D78 el color de su barra, a la derecha
+C 0x6D7B se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x6D81 colores, tercio 3, caracter 30
+C 0x6D84 72 bytes
+C 0x6D8A la energia, a la izquierda
+C 0x6D8D azul claro
+C 0x6D8F cuarenta
+C 0x6D93 amarillo
+C 0x6D95 quince
+C 0x6D99 rojo
+C 0x6D9B el color de su barra, a la izquierda
+C 0x6DA0 el color de su barra, a la izquierda
+C 0x6DA3 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x6DA9 colores, tercio 3, caracter 40
+C 0x6DAC 72 bytes
+C 0x6DB2 se estan contando puntos: el reloj no corre ni suena el aviso
+C 0x6DB5 se estan contando?
+C 0x6DB6 se estan contando puntos
+C 0x6DB7 el modo
+C 0x6DBA individual?
+C 0x6DBC por equipos no
+C 0x6DBD la energia, a la derecha
+C 0x6DC0 ya no le queda
+C 0x6DC2 quince
+C 0x6DC6 la energia del ultimo aviso, a la derecha
+C 0x6DC9 la misma que en el ultimo aviso?
+C 0x6DCB la energia del ultimo aviso, a la derecha
+C 0x6DCE sonido 88: poca energia
+C 0x6DD4 el modo
+C 0x6DD7 un jugador?
+C 0x6DDA la energia, a la izquierda
+C 0x6DDD ya no le queda
+C 0x6DDF quince
+C 0x6DE2 la energia del ultimo aviso, a la izquierda
+C 0x6DE5 la misma que en el ultimo aviso?
+C 0x6DE7 la energia del ultimo aviso, a la izquierda
+C 0x6DEA sonido 88: poca energia
+C 0x6DF0 datos: dibujos sega
+C 0x6DF3 dibujos, tercio 2, caracter C8
+C 0x6DF6 192 bytes
+C 0x6DFC datos: nombres sega
+C 0x6DFF fila 9, columna 11
+C 0x6E02 3 filas de 8
+C 0x6E08 la animacion del rotulo: 0, empezar; 1, terminada
+C 0x6E0C vale 1?
+C 0x6E0D ya ha terminado
+C 0x6E0F sigue
+C 0x6E12 se acabo
+C 0x6E15 por que color va
+C 0x6E1A 72
+C 0x6E23 datos: colores sega
+C 0x6E27 colores, tercio 2, caracter C8
+C 0x6E31 tres filas
+C 0x6E34 ocho caracteres
+C 0x6E3C a la VRAM
+C 0x6E44 la fila siguiente empieza ocho colores mas alla
+C 0x6F88 los efectos callan a la musica de su canal
+C 0x6F8B la primera ficha de voz
+C 0x6F8F cinco fichas de 28 bytes
+C 0x6F92 las marcas de la voz
+C 0x6F99 28 bytes
+C 0x6FA6 dos fichas de 28 bytes antes de la cuarta voz
+C 0x6FAD suena el efecto?
+C 0x6FB8 dos fichas antes
+C 0x6FBA la voz de musica vuelve a oirse
+C 0x6FC5 dos fichas antes
+C 0x6FC7 la musica se calla
+C 0x6FCE la peticion de sonido
+C 0x6FD1 sin el bit 7: silencio
+C 0x6FD6 no hay mas de doce
+C 0x6FDB cual
+C 0x6FDF la prioridad
+C 0x6FE6 la rutina de cada uno
+C 0x6FE9 dos bytes por entrada
+C 0x6FEB la palabra de la tabla, a HL
+C 0x6FEF a su rutina
+C 0x6FF0 hasta el 4 son musicas
+C 0x6FF5 tono en los tres canales, sin ruido
+C 0x7003 datos: prioridades
+C 0x7007 la suya
+C 0x7008 la prioridad del efecto que suena
+C 0x700C cero: siempre
+C 0x700F el que suena vale mas?
+C 0x703F datos: ficha 81 combate
+C 0x7045 datos: ficha 82 final
+C 0x704B datos: ficha 83 titulo
+C 0x7051 datos: ficha 84 se van
+C 0x705A datos: ficha 84 se van
+C 0x7060 datos: ficha 86 punto
+C 0x7066 datos: ficha 87 falla
+C 0x706C sin ruido
+C 0x7071 datos: ficha 88 poca energia
+C 0x707C datos: ficha 89 quedan segundos
+C 0x708A datos: ficha 8A fin del combate
+C 0x7095 datos: ficha 8B cuenta puntos
+C 0x709B datos: ficha 8C espadas
+C 0x70A1 la primera ficha de voz
+C 0x70A6 la cuarta ficha: los efectos
+C 0x70AB la quinta
+C 0x70AE cuantas voces
+C 0x70B4 los nueve bytes
+C 0x70B6 la pila de la voz empieza en 28
+C 0x70BA dura un cuadro: en el siguiente se lee
+C 0x70C8 sonido 80: nada
+C 0x70CA pedido atendido
+C 0x70CE los cuadros que lleva
+C 0x70D1 su byte alto
+C 0x70D4 los cuadros que lleva la nota
+C 0x70D5 los cuadros que lleva
+C 0x70D8 su byte alto
+C 0x70DB lo que dura la nota
+C 0x70DE su byte alto
+C 0x70E2 ha llegado al final?
+C 0x70E4 se acaba: otra
+C 0x70E7 el periodo de la nota
+C 0x70EA su byte alto
+C 0x70ED periodo cero: silencio
+C 0x70EF silencio
+C 0x70F1 el volumen de este cuadro
+C 0x70F8 las marcas de la voz
+C 0x70FC bit 5: se desliza de una nota a otra
+C 0x70FE la lista de vibrato
+C 0x7101 lleva vibrato?
+C 0x7104 el periodo de este cuadro
+C 0x7107 su byte alto
+C 0x7111 dos bytes por entrada
+C 0x7113 la palabra de la tabla, a HL
+C 0x7118 datos: tabla vibratos
+C 0x7124 el periodo al que va
+C 0x7127 su byte alto
+C 0x712B la diferencia
+C 0x7132 sin signo
+C 0x7135 los cuadros que lleva
+C 0x713B lo que dura la nota
+C 0x7142 y otra vez con signo
+C 0x7150 sumada a la nota
+C 0x7152 el periodo de este cuadro
+C 0x7155 su byte alto
+C 0x7158 la lista de vibrato
+C 0x715F la lista de volumen
+C 0x7162 lista o fijo?
+C 0x7165 el volumen
+C 0x716A el volumen de este cuadro
+C 0x7171 datos: tabla volumenes
+C 0x717A las marcas de la voz
+C 0x717E la voz de ruido no lo escribe
+C 0x7180 datos: reg periodo bajo
+C 0x7186 el periodo de este cuadro
+C 0x718E datos: reg periodo alto
+C 0x7195 el canal de ruido solo tiene un byte
+C 0x7199 su byte alto
+C 0x719C cuatro bits
+C 0x71A3 datos: reg volumen
+C 0x71A9 el volumen de este cuadro
+C 0x71BF por donde va la lista de volumen
+C 0x71C3 por donde va la lista de volumen
+C 0x71C6 dos valores por byte
+C 0x71CE la pareja
+C 0x71D0 el segundo
+C 0x71D2 la cifra alta, abajo
+C 0x71D7 0: vuelve a empezar
+C 0x71D9 1: quieta
+C 0x71DB 1: se queda en el anterior
+C 0x71DD por donde va la lista de volumen
+C 0x71E2 2: muda
+C 0x71E6 por donde va la lista de volumen
+C 0x71E9 el valor, en negativo
+C 0x71EB el volumen
+C 0x71F2 el volumen de este cuadro
+C 0x71F6 por donde va la de vibrato
+C 0x71FA por donde va la de vibrato
+C 0x71FD dos valores por byte
+C 0x7205 la pareja
+C 0x7207 el segundo
+C 0x7209 la cifra alta, abajo
+C 0x7211 1: quieto
+C 0x7213 FALLO: por aqui se salta la comprobacion del 2, que en la lista de volumen si se hace
+C 0x7215 por donde va la de vibrato
+C 0x721D por donde va la de vibrato
+C 0x7220 el valor, en negativo
+C 0x7227 el periodo, menos eso
+C 0x7228 el periodo de este cuadro
+C 0x722B su byte alto
+C 0x722F por donde lee
+C 0x7232 su byte alto
+C 0x7235 el byte
+C 0x7237 de E0 en adelante, una orden
+C 0x7239 E0 o mas: una orden
+C 0x723C las marcas de la voz
+C 0x7240 bit 3: periodos en crudo
+C 0x7243 menos de 80: solo una duracion nueva
+C 0x7246 80: silencio; de 81 en adelante, una nota
+C 0x724A el transporte
+C 0x724D datos: notas
+C 0x7253 dos bytes por nota
+C 0x7256 el periodo de la nota
+C 0x725B su byte alto
+C 0x725E las marcas de la voz
+C 0x7262 sin deslizar
+C 0x7264 la nota a la que va
+C 0x7268 el transporte
+C 0x726B datos: notas
+C 0x7271 dos bytes por nota
+C 0x7274 el periodo al que va
+C 0x7279 su byte alto
+C 0x7280 el compas
+C 0x7287 lo que dura la nota
+C 0x728A su byte alto
+C 0x728E por donde va la lista de volumen
+C 0x7291 por donde va la de vibrato
+C 0x7294 por donde lee
+C 0x7297 su byte alto
+C 0x729B los cuadros que lleva
+C 0x729E su byte alto
+C 0x72A2 su byte alto
+C 0x72A7 el periodo de la nota
+C 0x72AA las marcas de la voz
+C 0x72AE sin deslizar
+C 0x72B2 su byte alto
+C 0x72B7 el periodo al que va
+C 0x72BC lo que viene
+C 0x72C6 al acabar
+C 0x72C7 cual
+C 0x72C9 datos: tabla ordenes
+C 0x72D1 la palabra de la tabla, a HL
+C 0x72D5 a su rutina
+C 0x72F7 el compas
+C 0x72FC el volumen
+C 0x7300 ruido en el canal C, tono en A y B
+C 0x7308 la lista de volumen
+C 0x730D la lista de vibrato
+C 0x7312 la direccion
+C 0x7317 las marcas de la voz
+C 0x731D las marcas de la voz
+C 0x7323 las marcas de la voz
+C 0x7329 las marcas de la voz
+C 0x7333 la prioridad del efecto que suena
+C 0x7336 las marcas de la voz
+C 0x7339 sin ruido
+C 0x733F no vuelve a la voz
+C 0x7349 la pila de la voz baja dos
+C 0x734A la pila de la voz
+C 0x734D la pila de la voz
+C 0x7350 la pila de la voz
+C 0x7356 donde seguir a la vuelta
+C 0x735F la pila de la voz
+C 0x7365 donde seguir
+C 0x7368 la pila de la voz
+C 0x736B la pila de la voz
+C 0x7371 cada repeticion tiene su cuenta
+C 0x737A la primera vez
+C 0x737B empezada?
+C 0x7381 una menos
+C 0x7382 aun quedan: salta
+C 0x7390 el canal
+C 0x7393 cuatro bits
+C 0x7399 el que toca
+C 0x739B datos: reg volumen
+C 0x73A4 las marcas de la voz
+C 0x73AE la primera ficha de voz
+C 0x73B1 el byte siguiente
+C 0x73B9 y se copia
+C 0x73BD del 8 al 10
+C 0x7474 por ocho
+C 0x747D un bit mas
+C 0x7482 cabe?
+C 0x7485 se resta
+C 0x748C el cociente, del reves
+C 0x7ADD quien ha ganado: 1, derecha; 2, izquierda
+C 0x7AE0 el modo
+C 0x7AE3 individual?
+C 0x7AE9 sin premio de momento
+C 0x7AEC la energia, a la derecha
+C 0x7AF0 la energia, a la izquierda
+C 0x7AF3 quien tiene mas
+C 0x7AF6 el de la derecha
+C 0x7AFA mas energia
+C 0x7AFD ha perdido el jugador: nada que premiar
+C 0x7B00 a dos jugadores
+C 0x7B05 con toda la energia
+C 0x7B07 no
+C 0x7B0B 1: en el combate siguiente cruzara el gato
+C 0x7B0E los minutos del reloj
+C 0x7B11 un minuto y pico?
+C 0x7B13 los segundos, en BCD
+C 0x7B16 treinta segundos
+C 0x7B18 menos de treinta segundos
+C 0x7B1B 2: cruzara el perro
+C 0x7B20 iguales?
+C 0x7B24 los puntos del combate, a la derecha
+C 0x7B27 los puntos del combate, a la izquierda
+C 0x7B2B iguales
+C 0x7B2F el de la derecha
+C 0x7B33 el de la izquierda
+C 0x7B3F bit 7: no puede empezar un golpe, a la derecha
+C 0x7B49 no llega a pasar: 0x7BB6 solo pone el bit 7
+C 0x7B4F bit 7: no puede empezar un golpe, a la derecha
+C 0x7B54 bit 7: no puede empezar un golpe, a la izquierda
+C 0x7B57 da el otro tambien?
+C 0x7B5A bit 7: no puede empezar un golpe, a la derecha
+C 0x7B5E bit 7: no puede empezar un golpe, a la izquierda
+C 0x7B6E bit 7: no puede empezar un golpe, a la izquierda
+C 0x7B73 bit 7: no puede empezar un golpe, a la derecha
+C 0x7B76 da el otro tambien?
+C 0x7B79 bit 7: no puede empezar un golpe, a la izquierda
+C 0x7B7D el golpe: por que cuadro va, a la derecha
+C 0x7B81 el de la derecha no
+C 0x7B85 el golpe: por que cuadro va, a la izquierda
+C 0x7B88 y el de la izquierda?
+C 0x7B89 solo el
+C 0x7B8B los dos a la vez: el mas adelantado espera al otro
+C 0x7B90 el golpe: por que cuadro va, a la izquierda
+C 0x7B94 el golpe: por que cuadro va, a la derecha
+C 0x7B98 treinta?
+C 0x7B9B la columna, a la derecha
+C 0x7B9E la columna, a la izquierda
+C 0x7BA1 a menos de cinco columnas no pasa nada
+C 0x7BA3 demasiado cerca
+C 0x7BA6 a siete o mas fallan los dos
+C 0x7BA8 demasiado lejos
+C 0x7BAB el otro juego de registros
+C 0x7BAC la distancia, a B del otro juego
+C 0x7BAD el otro juego de registros
+C 0x7BB2 cuadro 10: el otro ya no puede empezar un golpe
+C 0x7BB6 bit 7: no puede empezar un golpe, a la izquierda
+C 0x7BBB treinta?
+C 0x7BBE bit 7: no puede empezar un golpe, a la izquierda
+C 0x7BC2 la columna, a la derecha
+C 0x7BC5 la distancia, ya con el paso dado
+C 0x7BC8 a menos de cuatro no vale
+C 0x7BCA demasiado cerca
+C 0x7BCD a seis o mas no llega
+C 0x7BCF demasiado lejos
+C 0x7BD2 el otro juego de registros
+C 0x7BD4 el otro juego de registros
+C 0x7BD5 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7BDB kote o tsuki
+C 0x7BDF el otro juego de registros
+C 0x7BE1 el otro juego de registros
+C 0x7BE2 men y do, a cuatro columnas
+C 0x7BE4 a cinco no llega
+C 0x7BE7 el otro en medio paso
+C 0x7BF1 el otro juego de registros
+C 0x7BF3 el otro juego de registros
+C 0x7BF4 cuatro
+C 0x7BF6 demasiado cerca
+C 0x7BF9 el paso: el bit 0 es medio paso, a la izquierda
+C 0x7C03 el golpe: por que cuadro va, a la izquierda
+C 0x7C06 el de la izquierda?
+C 0x7C08 cuadro 10
+C 0x7C0C bit 7: no puede empezar un golpe, a la derecha
+C 0x7C11 treinta?
+C 0x7C14 bit 7: no puede empezar un golpe, a la derecha
+C 0x7C18 la columna, a la derecha
+C 0x7C1B la columna, a la izquierda
+C 0x7C1E a menos de cinco no vale
+C 0x7C20 demasiado cerca
+C 0x7C23 a siete o mas no llega
+C 0x7C25 demasiado lejos
+C 0x7C28 el otro juego de registros
+C 0x7C2A el otro juego de registros
+C 0x7C2B que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7C31 kote o tsuki
+C 0x7C35 el otro juego de registros
+C 0x7C37 el otro juego de registros
+C 0x7C38 men y do, a cinco columnas
+C 0x7C3A a seis no llega
+C 0x7C3D el paso: el bit 0 es medio paso, a la derecha
+C 0x7C47 el otro juego de registros
+C 0x7C49 el otro juego de registros
+C 0x7C4A cinco
+C 0x7C4C demasiado cerca
+C 0x7C4F el paso: el bit 0 es medio paso, a la derecha
+C 0x7C59 la parada: por que cuadro va, a la izquierda
+C 0x7C5C se esta cubriendo?
+C 0x7C5D no
+C 0x7C5F que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7C62 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7C65 la misma direccion, uno con el bit 7 y otro con el 6
+C 0x7C67 se cubre de otro golpe
+C 0x7C69 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7C6C que golpe
+C 0x7C6E parada: puntos para quien para
+C 0x7C74 el cartel
+C 0x7C76 que cartel de puntos
+C 0x7C79 la palabra de la tabla, a HL
+C 0x7C7B los puntos, en BCD
+C 0x7C7E el cartel con los puntos
+C 0x7C81 ya no se cubre
+C 0x7C85 sonido 8C: chocan las espadas
+C 0x7C9C y cartel fuera
+C 0x7CA5 el modo
+C 0x7CA8 en partida
+C 0x7CAA en partida, no
+C 0x7CAB en la muestra, cambio de papeles
+C 0x7CAD en la muestra se cambian los papeles
+C 0x7CB1 sonido 86: un punto
+C 0x7CB9 la bandera roja
+C 0x7CBC la energia que quita
+C 0x7CBF que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7CC2 que golpe
+C 0x7CC5 kote, do, kote
+C 0x7CC9 los puntos que da
+C 0x7CCF el cartel
+C 0x7CD1 que cartel de puntos
+C 0x7CD4 la palabra de la tabla, a HL
+C 0x7CD6 los puntos, en BCD
+C 0x7CD9 el cartel
+C 0x7CDC un punto mas en el combate
+C 0x7CDF y en todo el encuentro
+C 0x7CE2 la columna, a la izquierda
+C 0x7CE5 la estrella
+C 0x7CE8 circulo y cruz
+C 0x7CEB el otro se encoge
+C 0x7CEE la bandera, abajo
+C 0x7CF1 la parada: por que cuadro va, a la izquierda
+C 0x7D09 la dureza sube con cada golpe que entra
+C 0x7D0C el modo
+C 0x7D0F individual?
+C 0x7D16 y dos por equipos
+C 0x7D19 el modo
+C 0x7D1C hay partida?
+C 0x7D1E en partida, no
+C 0x7D1F en la muestra, cambio de papeles
+C 0x7D21 cambiar los papeles de la muestra
+C 0x7D25 la columna, a la derecha
+C 0x7D28 la columna, a la izquierda
+C 0x7D2F la parada: por que cuadro va, a la izquierda
+C 0x7D33 sonido 8C: chocan las espadas
+C 0x7D47 el modo
+C 0x7D4A hay partida?
+C 0x7D4C en partida, no
+C 0x7D4D en la muestra, cambio de papeles
+C 0x7D4F cambiar los papeles de la muestra
+C 0x7D53 sonido 87: no llega
+C 0x7D5B que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7D61 la suya
+C 0x7D6F la parada: por que cuadro va, a la derecha
+C 0x7D72 se esta cubriendo?
+C 0x7D75 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7D78 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7D7B la misma direccion
+C 0x7D7F que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7D82 que golpe
+C 0x7D84 parada: puntos para el de la derecha
+C 0x7D8A el cartel
+C 0x7D8C que cartel de puntos
+C 0x7D8F la palabra de la tabla, a HL
+C 0x7D91 los puntos, en BCD
+C 0x7D97 la parada: por que cuadro va, a la derecha
+C 0x7D9B sonido 8C: chocan las espadas
+C 0x7DB1 por equipos, dos, tres y cinco paradas hacen cruzar al raton, al gato y al perro
+C 0x7DBD el modo
+C 0x7DC0 hay partida?
+C 0x7DC2 en partida, no
+C 0x7DC3 en la muestra, cambio de papeles
+C 0x7DC5 cambiar los papeles de la muestra
+C 0x7DC9 sonido 86: un punto
+C 0x7DD1 la bandera blanca
+C 0x7DD7 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7DDA que golpe
+C 0x7DDC datos: tabla puntos
+C 0x7DE2 el cartel
+C 0x7DE4 que cartel de puntos
+C 0x7DE7 la palabra de la tabla, a HL
+C 0x7DE9 los puntos, en BCD
+C 0x7DEF los puntos del combate, a la izquierda
+C 0x7DF2 los puntos del encuentro, a la izquierda
+C 0x7DF5 la columna, a la derecha
+C 0x7E04 la parada: por que cuadro va, a la derecha
+C 0x7E14 el jugador pierde la cuenta de kote, do, kote
+C 0x7E17 y la de paradas
+C 0x7E23 el modo
+C 0x7E26 hay partida?
+C 0x7E28 en partida, no
+C 0x7E29 en la muestra, cambio de papeles
+C 0x7E2B cambiar los papeles de la muestra
+C 0x7E2F la columna, a la derecha
+C 0x7E32 la columna, a la izquierda
+C 0x7E39 la parada: por que cuadro va, a la derecha
+C 0x7E40 sonido 87: no llega
+C 0x7E48 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7E4E bit 7: la de la izquierda
+C 0x7E5C sonido 87: no llega
+C 0x7E64 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7E6A la del de la derecha
+C 0x7E72 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7E78 la del de la izquierda
+C 0x7E86 que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7E8C 1, men; 2, do; 4, kote; 8, tsuki
+C 0x7E8D que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7E94 dos iguales
+C 0x7E97 men y do
+C 0x7E9B men y kote
+C 0x7E9F do y kote
+C 0x7EA3 men y tsuki
+C 0x7EA7 do y tsuki
+C 0x7EAB kote y tsuki
+C 0x7EAE dos kote o dos tsuki
+C 0x7EB2 el otro juego de registros
+C 0x7EB4 el otro juego de registros
+C 0x7EB5 cinco columnas
+C 0x7EBC el otro juego de registros
+C 0x7EBE el otro juego de registros
+C 0x7EBF cinco columnas
+C 0x7EC4 el men es del de la derecha?
+C 0x7ECD el kote es del de la derecha?
+C 0x7ED1 el otro juego de registros
+C 0x7ED3 el otro juego de registros
+C 0x7ED4 cinco columnas
+C 0x7ED9 el do es del de la derecha?
+C 0x7EDD el otro juego de registros
+C 0x7EDF el otro juego de registros
+C 0x7EE0 cinco columnas
+C 0x7EE5 el men es del de la derecha?
+C 0x7EEA el tsuki es del de la derecha?
+C 0x7EEE el otro juego de registros
+C 0x7EF0 el otro juego de registros
+C 0x7EF1 cinco columnas
+C 0x7EF6 el do es del de la derecha?
+C 0x7EFA el otro juego de registros
+C 0x7EFC el otro juego de registros
+C 0x7EFD seis columnas
+C 0x7F02 sonido 8C: chocan las espadas
+C 0x7F13 el modo
+C 0x7F16 hay partida?
+C 0x7F18 en partida, no
+C 0x7F19 en la muestra, cambio de papeles
+C 0x7F1B cambiar los papeles de la muestra
+C 0x7F1F sonido 8C: chocan las espadas
+C 0x7F33 el modo
+C 0x7F36 hay partida?
+C 0x7F38 en partida, no
+C 0x7F39 en la muestra, cambio de papeles
+C 0x7F3B cambiar los papeles de la muestra
+C 0x7F40 la parada: por que cuadro va, a la derecha
+C 0x7F43 el golpe: por que cuadro va, a la izquierda
+C 0x7F46 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7F49 la postura, a la izquierda
+C 0x7F4D bit 7: ya ha pensado que hacer con este golpe, a la izquierda
+C 0x7F55 la parada: por que cuadro va, a la izquierda
+C 0x7F58 el golpe: por que cuadro va, a la derecha
+C 0x7F5B que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7F5E la postura, a la derecha
+C 0x7F63 fila 5, columna 6
+C 0x7F69 fila 5, columna 19
+C 0x7F6C datos: sin bocadillo
+C 0x7F6F 3 filas de 7
+C 0x7F75 que golpe
+C 0x7F77 datos: cansa
+C 0x7F7E cuanto
+C 0x7F80 que golpe (bit 7) o que parada (bit 6), a la izquierda
+C 0x7F86 la del de la derecha
+C 0x7F8B la energia, a la derecha
+C 0x7F90 justo 15: el aviso
+C 0x7F91 sonido 88: poca energia
+C 0x7F9A que golpe (bit 7) o que parada (bit 6), a la derecha
+C 0x7FA0 la del de la izquierda
+C 0x7FA5 el modo
+C 0x7FA8 un jugador?
+C 0x7FAA el ordenador no avisa
+C 0x7FAB la energia, a la izquierda
+C 0x7FAE justo quince
+C 0x7FB1 sonido 88: poca energia
+C 0x7FBA que golpe
+C 0x7FBC datos: duele
+C 0x7FC3 cuanto
+C 0x7FC6 hasta el cuadro siguiente
+C 0x7FC9 el modo
+C 0x7FCC individual?
+C 0x7FCE individual: no hay
+C 0x7FCF donde va el circulo siguiente
+C 0x7FD2 1 byte
+C 0x7FD5 una cruz
+C 0x7FDB donde va el circulo siguiente
+C 0x7FDE seis casillas mas alla
+C 0x7FE2 1 byte
+C 0x7FE5 un circulo
+C 0x7FEB hasta el cuadro siguiente
+C 0x7FEE el modo
+C 0x7FF1 individual?
+C 0x7FF4 donde va el circulo siguiente
+C 0x7FF7 1 byte
+C 0x7FFA un circulo
+C 0x8000 donde va el circulo siguiente
+C 0x8003 seis casillas mas alla
+C 0x8007 1 byte
+C 0x800A una cruz
+C 0x800F que golpe
+C 0x8014 el bit que va a subir
+C 0x801A quien ha ganado: 1, derecha; 2, izquierda
+C 0x801D empate
+C 0x801F 1, el de la derecha
+C 0x8022 2, el de la izquierda
+C 0x8024 sprite 16
+C 0x8027 4 bytes
+C 0x802A datos: bandera izq arriba
+C 0x8030 sprite 18
+C 0x8033 datos: palo izq arriba
+C 0x8039 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x803C a oscuras?
+C 0x8041 fila 4, columna 14
+C 0x8044 5 filas de 3
+C 0x8047 datos: nombres juez izquierda
+C 0x804D sprite 17
+C 0x8050 4 bytes
+C 0x8053 datos: bandera der arriba
+C 0x8059 sprite 19
+C 0x805C datos: palo der arriba
+C 0x8062 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x8065 a oscuras?
+C 0x806A fila 4, columna 14
+C 0x806D 5 filas de 3
+C 0x8070 datos: nombres juez derecha
+C 0x8076 datos: sprites estrella
+C 0x8079 sprite 8
+C 0x8082 sprite 8
+C 0x8085 8 bytes
+C 0x8088 fuera de la pantalla
+C 0x808D por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x8090 cruza alguien?
+C 0x8091 nada
+C 0x8096 datos: tabla por
+C 0x809D dibujo de sprite 14
+C 0x80A0 32 bytes
+C 0x80A6 que cartel de puntos
+C 0x80A9 datos: tabla carteles
+C 0x80B0 dibujo de sprite 10
+C 0x80B3 32 bytes
+C 0x80B9 fuera de la pantalla
+C 0x80BB 8 bytes
+C 0x80BE sprite 24
+C 0x80C7 el modo
+C 0x80CA hay partida?
+C 0x80CC en las muestras no
+C 0x80CD la columna, a la derecha
+C 0x80D0 sprite 24
+C 0x80D3 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x80D6 cruza alguien?
+C 0x80D9 datos: sprites cartel por
+C 0x80DF datos: sprite cartel
+C 0x80E8 el modo
+C 0x80EB hay partida?
+C 0x80EE un jugador?
+C 0x80F0 el ordenador no puntua
+C 0x80F1 la columna, a la izquierda
+C 0x80F4 sprite 24
+C 0x80F7 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x80FA cruza alguien?
+C 0x80FD datos: sprites cartel por
+C 0x8103 datos: sprite cartel
+C 0x8110 la linea
+C 0x8116 a la izquierda del cero?
+C 0x811B por ocho
+C 0x8123 negativa?
+C 0x812C se sale?
+C 0x8130 la columna
+C 0x8135 el dibujo
+C 0x8139 el color
+C 0x813C por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x813F nada: por uno
+C 0x8141 el raton
+C 0x8145 el gato
+C 0x8149 el perro
+C 0x814D 4: a oscuras
+C 0x8152 la parte baja
+C 0x8153 en BCD
+C 0x8156 la alta
+C 0x8157 en BCD
+C 0x816F el modo
+C 0x8172 un jugador?
+C 0x8174 solo un jugador
+C 0x8175 individual?
+C 0x8177 e individual
+C 0x8178 men
+C 0x817B men y tsuki rompen la cuenta
+C 0x817D tsuki
+C 0x817F do
+C 0x8183 segundo kote?
+C 0x8186 kote y do antes?
+C 0x818B el primero
+C 0x818D por donde va kote, do, kote
+C 0x8191 por donde va kote, do, kote
+C 0x8194 venia de un kote?
+C 0x819B van dos
+C 0x819C por donde va kote, do, kote
+C 0x81A1 por donde va kote, do, kote
+C 0x81A5 el modo
+C 0x81A8 un jugador?
+C 0x81AB individual?
+C 0x81AE el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x81B1 cruza el perro?
+C 0x81B5 que se vaya
+C 0x81B8 cruza el gato?
+C 0x81BC que se vaya
+C 0x81BF cruza el raton?
+C 0x81C3 que se vaya
+C 0x81CA el modo
+C 0x81CD un jugador?
+C 0x81D0 individual?
+C 0x81D2 individual: no
+C 0x81D3 las paradas seguidas, por equipos
+C 0x81D6 una mas
+C 0x81D8 dos
+C 0x81DD tres
+C 0x81E2 cinco
+C 0x81E8 el paso: el bit 0 es medio paso, a la derecha
+C 0x81EF dibujos, tercio 2, caracter 00
+C 0x81F2 datos: dibujos recibe
+C 0x81F5 59 caracteres
+C 0x81FA colores, tercio 2, caracter 00
+C 0x81FD datos: colores recibe
+C 0x8203 el resto de los colores, en otra tabla
+C 0x8206 datos: colores recibe der
+C 0x820C la postura, a la izquierda
+C 0x820F segun el golpe
+C 0x8211 que golpe
+C 0x8214 datos: tabla recibe der
+C 0x821E diez pasos
+C 0x8221 el paso: el bit 0 es medio paso, a la derecha
+C 0x8225 sprite 0
+C 0x8228 datos: tabla espada recibe der
+C 0x822B la ficha del de la derecha
+C 0x823A al tercero, fuera la estrella
+C 0x8243 el paso: el bit 0 es medio paso, a la derecha
+C 0x8253 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x8256 a oscuras?
+C 0x8258 a oscuras no
+C 0x8259 el paso: el bit 0 es medio paso, a la izquierda
+C 0x8260 dibujos, tercio 2, caracter 61
+C 0x8263 datos: dibujos recibe
+C 0x8266 472 bytes
+C 0x826C colores, tercio 2, caracter 61
+C 0x826F datos: colores recibe
+C 0x8275 la postura, a la derecha
+C 0x827A que golpe
+C 0x827D datos: tabla recibe izq
+C 0x8287 diez pasos
+C 0x828A el paso: el bit 0 es medio paso, a la izquierda
+C 0x828E sprite 2
+C 0x8291 datos: tabla espada recibe izq
+C 0x8294 la ficha del de la izquierda
+C 0x82A3 el tercero
+C 0x82AC el paso: el bit 0 es medio paso, a la izquierda
+C 0x83F7 el modo
+C 0x83FA hay partida?
+C 0x83FC en las muestras no
+C 0x83FD los cuadros del que cruza
+C 0x8400 un cuadro mas
+C 0x8401 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x8406 a oscuras tampoco
+C 0x8407 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x840A cruza?
+C 0x840B el perro
+C 0x840D el gato, con los mismos bits
+C 0x8410 cruza?
+C 0x8411 el gato
+C 0x8414 el raton, con los mismos bits
+C 0x8417 cruza?
+C 0x8418 el raton
+C 0x841C el gato, con los mismos bits
+C 0x8422 que se vaya
+C 0x8424 el gato, con los mismos bits
+C 0x842A el raton, con los mismos bits
+C 0x8430 que se vaya
+C 0x8432 el raton, con los mismos bits
+C 0x8438 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x843B bit 4: ha salido
+C 0x8440 los de ahora
+C 0x8442 los cuadros que lleva
+C 0x8443 uno de cada ocho
+C 0x8447 este no
+C 0x8448 hacia la izquierda
+C 0x844D el otro dibujo
+C 0x8451 el otro
+C 0x8457 el dibujo que viene
+C 0x8458 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x845B el que toca ahora
+C 0x845F datos: tabla perro
+C 0x8466 dibujo de sprite F8
+C 0x8469 dos sprites
+C 0x846E los dos sprites del que cruza: su linea
+C 0x8471 esta ya en la sala?
+C 0x8472 aun no ha entrado
+C 0x8476 uno de los dibujos va mas arriba
+C 0x8478 un salto
+C 0x847C en el suelo
+C 0x847E los dos sprites del que cruza: su linea
+C 0x8481 la linea del segundo
+C 0x8484 su columna
+C 0x8487 cuatro puntos a la derecha
+C 0x8489 su columna
+C 0x848C la columna del segundo
+C 0x848F el borde
+C 0x8491 aun no ha llegado al borde
+C 0x8494 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x8497 le han echado?
+C 0x8499 si no le han echado, da la vuelta
+C 0x849B no: de vuelta hacia la izquierda
+C 0x84A0 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x84A6 su columna
+C 0x84A9 fuera del todo
+C 0x84AC ya esta fuera
+C 0x84AF que dibujo llevaba
+C 0x84B3 el otro
+C 0x84B9 el dibujo que viene
+C 0x84BA el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x84BD el que toca ahora
+C 0x84C1 datos: tabla perro vuelto
+C 0x84C8 dibujo de sprite F8
+C 0x84CB dos sprites
+C 0x84D0 los dos sprites del que cruza: su linea
+C 0x84D3 esta ya en la sala?
+C 0x84D4 no: entra por la derecha
+C 0x84D8 uno de los dibujos va mas arriba
+C 0x84DA un salto
+C 0x84DE en el suelo
+C 0x84E0 los dos sprites del que cruza: su linea
+C 0x84E3 la linea del segundo
+C 0x84E6 su columna
+C 0x84E9 cuatro puntos a la izquierda
+C 0x84EB su columna
+C 0x84EE la columna del segundo
+C 0x84F1 el borde
+C 0x84F3 aun no ha llegado al borde
+C 0x84F6 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x84F9 le han echado?
+C 0x84FD no: de vuelta hacia la derecha
+C 0x8502 el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x8508 su columna
+C 0x850B fuera del todo
+C 0x8510 el raton, con los mismos bits
+C 0x8516 que se vaya
+C 0x8518 el raton, con los mismos bits
+C 0x851E el gato, con los mismos bits
+C 0x8526 los de ahora
+C 0x8528 los cuadros que lleva
+C 0x8529 uno de cada ocho
+C 0x852D este no
+C 0x852E hacia la izquierda
+C 0x8533 que dibujo llevaba
+C 0x8537 el otro
+C 0x853D el dibujo que viene
+C 0x853E el gato, con los mismos bits
+C 0x8541 el que toca ahora
+C 0x8545 datos: tabla gato
+C 0x854C dibujo de sprite F8
+C 0x854F dos sprites
+C 0x8554 los dos sprites del que cruza: su linea
+C 0x8557 esta ya en la sala?
+C 0x8558 no: entra por la izquierda
+C 0x855C uno de los dibujos va mas arriba
+C 0x855E un salto
+C 0x8562 en el suelo
+C 0x8564 los dos sprites del que cruza: su linea
+C 0x8567 la linea del segundo
+C 0x856A su columna
+C 0x856F su columna
+C 0x8572 la columna del segundo
+C 0x8577 aun no ha llegado al borde
+C 0x857A el gato, con los mismos bits
+C 0x857D le han echado?
+C 0x8581 no: de vuelta hacia la izquierda
+C 0x8586 el gato, con los mismos bits
+C 0x858C su columna
+C 0x858F fuera del todo
+C 0x8595 que dibujo llevaba
+C 0x8599 el otro
+C 0x859F el dibujo que viene
+C 0x85A0 el gato, con los mismos bits
+C 0x85A3 el que toca ahora
+C 0x85A7 datos: tabla gato vuelto
+C 0x85AE dibujo de sprite F8
+C 0x85B1 dos sprites
+C 0x85B6 los dos sprites del que cruza: su linea
+C 0x85B9 esta ya en la sala?
+C 0x85BA no: entra por la derecha
+C 0x85BE uno de los dibujos va mas arriba
+C 0x85C0 un salto
+C 0x85C4 en el suelo
+C 0x85C6 los dos sprites del que cruza: su linea
+C 0x85C9 la linea del segundo
+C 0x85CC su columna
+C 0x85CF cuatro puntos a la izquierda
+C 0x85D1 su columna
+C 0x85D4 la columna del segundo
+C 0x85D9 aun no ha llegado al borde
+C 0x85DC el gato, con los mismos bits
+C 0x85DF le han echado?
+C 0x85E3 no: de vuelta hacia la derecha
+C 0x85E8 el gato, con los mismos bits
+C 0x85EE su columna
+C 0x85F1 fuera del todo
+C 0x85F6 el raton, con los mismos bits
+C 0x85FE los de ahora
+C 0x8600 los cuadros que lleva
+C 0x8601 uno de cada ocho
+C 0x8605 este no
+C 0x860B que dibujo llevaba
+C 0x860F el otro
+C 0x8615 el dibujo que viene
+C 0x8616 el raton, con los mismos bits
+C 0x8619 el que toca ahora
+C 0x861D datos: tabla raton
+C 0x8624 dibujo de sprite F8
+C 0x8627 dos sprites
+C 0x862C los dos sprites del que cruza: su linea
+C 0x862F esta ya en la sala?
+C 0x8630 no: entra por la izquierda
+C 0x8634 uno de los dibujos va mas arriba
+C 0x8636 un salto
+C 0x863A en el suelo
+C 0x863C los dos sprites del que cruza: su linea
+C 0x863F la linea del segundo
+C 0x8642 su columna
+C 0x8647 su columna
+C 0x864A la columna del segundo
+C 0x864F aun no ha llegado al borde
+C 0x8652 el raton, con los mismos bits
+C 0x8655 le han echado?
+C 0x8659 no: de vuelta hacia la izquierda
+C 0x865E el raton, con los mismos bits
+C 0x8664 su columna
+C 0x8667 fuera del todo
+C 0x866D que dibujo llevaba
+C 0x8671 el otro
+C 0x8677 el dibujo que viene
+C 0x8678 el raton, con los mismos bits
+C 0x867B el que toca ahora
+C 0x867F datos: tabla raton vuelto
+C 0x8686 dibujo de sprite F8
+C 0x8689 dos sprites
+C 0x868E los dos sprites del que cruza: su linea
+C 0x8691 esta ya en la sala?
+C 0x8692 no: entra por la derecha
+C 0x8696 uno de los dibujos va mas arriba
+C 0x8698 un salto
+C 0x869C en el suelo
+C 0x869E los dos sprites del que cruza: su linea
+C 0x86A1 la linea del segundo
+C 0x86A4 su columna
+C 0x86A7 cuatro puntos a la izquierda
+C 0x86A9 su columna
+C 0x86AC la columna del segundo
+C 0x86B1 aun no ha llegado al borde
+C 0x86B4 el raton, con los mismos bits
+C 0x86B7 le han echado?
+C 0x86BB no: de vuelta hacia la derecha
+C 0x86C0 el raton, con los mismos bits
+C 0x86C6 su columna
+C 0x86C9 fuera del todo
+C 0x86D0 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x86D3 datos: sprites raton
+C 0x86DA por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x86DD datos: sprites gato
+C 0x86E4 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x86E7 datos: sprites perro
+C 0x86EA los dos sprites del que cruza: su linea
+C 0x86ED ocho bytes
+C 0x86F0 y se copia
+C 0x86F8 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x86FB datos: sprites raton por la derecha
+C 0x8702 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x8705 datos: sprites gato por la derecha
+C 0x870C por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x870F datos: sprites perro por la derecha
+C 0x8712 los dos sprites del que cruza: su linea
+C 0x8715 ocho bytes
+C 0x8718 y se copia
+C 0x871F el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x8722 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x8728 el gato, con los mismos bits
+C 0x872B por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x8731 el raton, con los mismos bits
+C 0x8734 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x873A el perro: bit 7, cruza; 6, hacia la izquierda; 5, que se vaya; 4, ya ha salido; 0, el dibujo
+C 0x873D el gato, con los mismos bits
+C 0x8740 el raton, con los mismos bits
+C 0x8743 por cuanto se multiplican los puntos: 1, raton; 2, gato; 3, perro; 4, a oscuras
+C 0x8746 los dos sprites del que cruza: su linea
+C 0x8749 su columna
+C 0x874E los ocho
+C 0x8751 y se copia
+C 0x8753 sprite 28
+C 0x8756 8 bytes
+C 0x8759 fuera de la pantalla
+C 0x875E sprite 28
+C 0x8761 los dos sprites del que cruza: su linea
+C 0x8764 8 bytes

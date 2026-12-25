@@ -1,0 +1,51 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x4010   # INIT (cabecera del cartucho)
+0x4555   # gancho de interrupcion: INIT escribe JP 4555 en H.TIMI (0x4016)
+0x4111   # tabla 0x5479, modo 3 (jp (hl) de 0x4110)
+0x420F   # tabla 0x5479, modo 2
+0x426F   # tabla 0x5479, modo 1
+0x438C   # tabla 0x5479, modo 0
+0x6B5E   # tabla 0x6C38
+0x6B66   # tabla 0x6C38
+0x6B62   # tabla 0x6C38
+0x6B5A   # tabla 0x6C38
+0x6A55   # tabla 0x6C40, niveles 0 a 9
+0x6A6C   # tabla 0x6C40, nivel 10 o mas
+0x6AEF   # tabla 0x6C6C
+0x6DB2   # 0x6CCC la mete en la pila como regreso
+0x72D6   # regreso de las ordenes de la partitura (0x72C3)
+0x72F6   # tabla 0x72DA, orden E0 de la partitura
+0x72FB   # tabla 0x72DA, orden E1 de la partitura
+0x732F   # tabla 0x72DA, orden E2 de la partitura
+0x7300   # tabla 0x72DA, orden E3 de la partitura
+0x7307   # tabla 0x72DA, orden E4 de la partitura
+0x7311   # tabla 0x72DA, orden E5 de la partitura
+0x7317   # tabla 0x72DA, orden E6 de la partitura
+0x731D   # tabla 0x72DA, orden E7 de la partitura
+0x7323   # tabla 0x72DA, orden E8 de la partitura
+0x7329   # tabla 0x72DA, orden E9 de la partitura
+0x7341   # tabla 0x72DA, orden EA de la partitura
+0x735C   # tabla 0x72DA, orden EB de la partitura
+0x736F   # tabla 0x72DA, orden EC de la partitura
+0x730C   # tabla 0x72DA, orden ED de la partitura
+0x70C8   # tabla 0x7025, sonido 00
+0x703F   # tabla 0x7025, sonido 01
+0x7045   # tabla 0x7025, sonido 02
+0x704B   # tabla 0x7025, sonido 03
+0x7051   # tabla 0x7025, sonido 04
+0x7057   # tabla 0x7025, sonido 05
+0x7060   # tabla 0x7025, sonido 06
+0x7066   # tabla 0x7025, sonido 07
+0x706C   # tabla 0x7025, sonido 08
+0x7077   # tabla 0x7025, sonido 09
+0x7082   # tabla 0x7025, sonido 0A
+0x7090   # tabla 0x7025, sonido 0B
+0x709B   # tabla 0x7025, sonido 0C
+0x61EA   # 0x61CE la mete en la pila como regreso de 0x55B8 o 0x55E2
+0x5586   # nadie llega: escribe un registro del VDP y lo guarda en 0xE030
+0x6B0D   # nadie llega: el salto de 0x6B08 pasa por encima
+0x721A   # nadie llega: el salto de 0x7213 pasa por encima
+0x739B   # nadie llega: calla un canal
+0x73CA   # nadie llega: otra copia de 0x73BB
+0x7D25   # nadie llega: detras del ret de 0x7D24
+0x7E2F   # nadie llega: detras del ret de 0x7E2E
